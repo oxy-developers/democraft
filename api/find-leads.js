@@ -3,73 +3,63 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
-
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Sadece POST isteği kabul edilir.' });
-  }
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Sadece POST isteği kabul edilir.' });
 
   const { sector, location } = req.body || {};
-  const GEMINI_KEY = process.env.GEMINI_API_KEY;
+  const GEMINI_KEY = (process.env.GEMINI_API_KEY || '').trim();
 
   if (!GEMINI_KEY) {
-    return res.status(500).json({
-      error: 'GEMINI_API_KEY tanımlı değil. Vercel Environment Variables kısmından ekleyin.'
-    });
+    return res.status(500).json({ error: 'GEMINI_API_KEY tanımlı değil.' });
   }
 
-  if (!sector || !location) {
-    return res.status(400).json({ error: 'Sektör ve konum bilgisi zorunludur.' });
-  }
+  const prompt = `
+    "${location}" bölgesindeki gerçek "${sector}" işletmelerini bul.
+    Özellikle kendi resmi web sitesi OLMAYAN 5 işletme listele.
+    Elimdeki şablonlar SADECE şunlardır: ["Modern Minimal", "Klasik Lüks", "Prestige Dark", "Hızlı Randevu", "Sıcak Butik"].
 
-  try {
-    const prompt = `
-      Google Arama'yı kullanarak "${location}" bölgesindeki gerçek "${sector}" işletmelerini araştır.
-      Özellikle kendi resmi web sitesi OLMAYAN (veya sadece Instagram/Google Haritalar kaydı olan) 5 gerçek işletme bul.
+    Yanıtı SADECE geçerli bir JSON dizisi olarak ver, başka hiçbir yazı ekleme:
+    [
+      {
+        "name": "İşletme Adı",
+        "address": "Adres",
+        "phone": "Telefon veya Belirtilmemiş",
+        "rating": "4.8",
+        "recommendedTemplate": "Modern Minimal",
+        "reason": "1 kısa cümleyle neden bu şablon?",
+        "whatsappMessage": "Kısa, samimi WhatsApp satış mesajı"
+      }
+    ]
+  `;
 
-      Elimdeki web sitesi şablonları SADECE şunlardır:
-      ["Modern Minimal", "Klasik Lüks", "Prestige Dark", "Hızlı Randevu", "Sıcak Butik"]
+  async function callGemini(useSearch) {
+    const body = { contents: [{ parts: [{ text: prompt }] }] };
+    if (useSearch) body.tools = [{ google_search: {} }];
 
-      Her işletme için:
-      - Gerçek adını, adresini, telefon numarasını (bulabiliyorsan, yoksa "Belirtilmemiş" yaz) ve Google puanını ekle.
-      - Yukarıdaki 5 şablondan en uygununu seç ve nedenini 1 kısa cümleyle yaz.
-      - İşletme sahibine WhatsApp'tan atılacak samimi, kısa, doğal ve ikna edici bir satış mesajı yaz (mesajda kendileri için ücretsiz bir site taslağı hazırladığından bahset).
-
-      Yanıtı SADECE geçerli bir JSON dizisi olarak ver, başına veya sonuna başka hiçbir açıklama veya markdown işareti ekleme:
-      [
-        {
-          "name": "İşletme Adı",
-          "address": "Adres",
-          "phone": "05XX XXX XX XX",
-          "rating": "4.8",
-          "recommendedTemplate": "Modern Minimal",
-          "reason": "Neden bu şablon?",
-          "whatsappMessage": "Merhaba..."
-        }
-      ]
-    `;
-
-    const geminiRes = await fetch(
+    const r = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          tools: [{ google_search: {} }]
-        })
+        body: JSON.stringify(body)
       }
     );
+    return { ok: r.ok, data: await r.json() };
+  }
 
-    const geminiData = await geminiRes.json();
-
-    if (!geminiRes.ok) {
-      return res.status(500).json({ error: 'Gemini API hatası', details: geminiData });
+  try {
+    // Önce Google Arama destekli dene, hata verirse normal moda düş
+    let result = await callGemini(true);
+    if (!result.ok) {
+      result = await callGemini(false);
     }
 
-    let textResult = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+    if (!result.ok) {
+      const exactMsg = result.data?.error?.message || JSON.stringify(result.data);
+      return res.status(500).json({ error: `Gemini: ${exactMsg}` });
+    }
+
+    let textResult = result.data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
     textResult = textResult.replace(/```json/gi, '').replace(/```/g, '').trim();
 
     const startIndex = textResult.indexOf('[');
@@ -78,12 +68,8 @@ export default async function handler(req, res) {
       textResult = textResult.substring(startIndex, endIndex + 1);
     }
 
-    const finalLeads = JSON.parse(textResult);
-    return res.status(200).json({ leads: finalLeads });
+    return res.status(200).json({ leads: JSON.parse(textResult) });
   } catch (error) {
-    return res.status(500).json({
-      error: 'Veri işlenirken hata oluştu.',
-      details: error.message
-    });
+    return res.status(500).json({ error: `İşlem hatası: ${error.message}` });
   }
 }
