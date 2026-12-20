@@ -37,7 +37,7 @@ export default async function handler(req, res) {
     if (useSearch) body.tools = [{ google_search: {} }];
 
     const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_KEY}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -48,7 +48,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Önce Google Arama destekli dene, hata verirse normal moda düş
     let result = await callGemini(true);
     if (!result.ok) {
       result = await callGemini(false);
