@@ -32,786 +32,216 @@
       line-height: 1.5;
     }
 
-    /* AUTH GATE (GİRİŞ EKRANI) */
+    /* AUTH GATE */
     .auth-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.25), transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.16), transparent 40%),
-        #090c12;
+      position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.25), transparent 40%),
+                  radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.16), transparent 40%), #090c12;
     }
-
     .auth-card {
-      width: 100%;
-      max-width: 400px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
-      border-radius: 26px;
-      padding: 32px 26px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      width: 100%; max-width: 400px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); border-radius: 26px; padding: 32px 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; gap: 18px;
     }
-
     .auth-head { text-align: center; }
     .auth-head .brand-icon { margin: 0 auto 12px; width: 46px; height: 46px; font-size: 1.25rem; border-radius: 15px; }
-    .auth-head h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .auth-head h1 { font-size: 1.35rem; font-weight: 800; }
     .auth-head p { font-size: 0.86rem; color: var(--text-muted); margin-top: 4px; }
-
-    .auth-error {
-      display: none;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.38);
-      color: #fca5a5;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.83rem;
-      text-align: center;
-    }
-
+    .auth-error { display: none; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.38); color: #fca5a5; padding: 10px 12px; border-radius: 12px; font-size: 0.83rem; text-align: center; }
     .auth-error.show { display: block; }
 
-    /* MODAL (KULLANICI OLUŞTUR) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 400;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
+    /* MODAL */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 400; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 500px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #121620;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-close {
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .user-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .user-row {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .user-row-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .user-row-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .modal-card { width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; background: #121620; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; }
+    .modal-close { background: rgba(255, 255, 255, 0.08); border: none; color: #fff; width: 32px; height: 32px; border-radius: 10px; font-size: 1.1rem; cursor: pointer; }
+    .user-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .user-row { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .user-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .user-row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* ADMIN TOPBAR */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      background: rgba(11, 14, 20, 0.78);
-      border-bottom: 1px solid var(--glass-border);
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      background: rgba(11, 14, 20, 0.78); border-bottom: 1px solid var(--glass-border); padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.05rem; }
+    .brand-icon { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #3b82f6, #06b6d4); display: grid; place-items: center; font-weight: 800; color: #fff; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .session-pill { font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.35); color: #93c5fd; }
+    .nav-tabs { display: flex; background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 4px; border-radius: 999px; gap: 4px; }
+    .nav-tab { border: none; background: transparent; color: var(--text-muted); padding: 8px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .nav-tab.active { background: rgba(255, 255, 255, 0.94); color: #0b0e14; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-    }
+    .container { max-width: 1360px; margin: 0 auto; padding: 28px 20px 60px; }
+    .glass-card { background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); border-radius: var(--radius-lg); padding: 24px; }
+    .section-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; }
+    .section-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .search-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+    @media (max-width: 780px) { .search-grid { grid-template-columns: 1fr; } }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #3b82f6, #06b6d4);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .session-pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #93c5fd;
-    }
-
-    .nav-tabs {
-      display: flex;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      padding: 4px;
-      border-radius: 999px;
-      gap: 4px;
-    }
-
-    .nav-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .nav-tab.active {
-      background: rgba(255, 255, 255, 0.94);
-      color: #0b0e14;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    }
-
-    .container {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-
-    .glass-card {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 20px;
-    }
-
-    .search-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 12px;
-      align-items: end;
-    }
-
-    @media (max-width: 780px) {
-      .search-grid { grid-template-columns: 1fr; }
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
     input[type="text"], input[type="password"], textarea, select {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--glass-border);
-      color: var(--text-main);
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      font-family: inherit;
-      font-size: 0.94rem;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s;
+      width: 100%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border);
+      color: var(--text-main); padding: 12px 14px; border-radius: var(--radius-md); font-family: inherit; font-size: 0.94rem; outline: none;
     }
 
-    input[type="text"]:focus, input[type="password"]:focus, textarea:focus, select:focus {
-      border-color: rgba(255, 255, 255, 0.42);
-      background: rgba(255, 255, 255, 0.09);
-    }
-
-    /* ANIMATED DROPDOWNS */
+    /* DROPDOWNS */
     .custom-dropdown { position: relative; width: 100%; }
-
     .dropdown-trigger {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--glass-border);
-      color: var(--text-main);
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-      text-align: left;
+      width: 100%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border); color: var(--text-main);
+      padding: 12px 14px; border-radius: var(--radius-md); font-family: inherit; font-size: 0.94rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left;
     }
-
-    .dropdown-trigger:hover,
-    .custom-dropdown.open .dropdown-trigger {
-      border-color: rgba(255, 255, 255, 0.38);
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .dropdown-arrow {
-      width: 16px;
-      height: 16px;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      opacity: 0.75;
-      flex-shrink: 0;
-    }
-
+    .dropdown-arrow { width: 16px; height: 16px; transition: transform 0.28s ease; opacity: 0.75; }
     .custom-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
-
     .dropdown-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      right: 0;
-      background: rgba(18, 22, 31, 0.96);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 6px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
-      z-index: 100;
-      max-height: 260px;
-      overflow-y: auto;
-      opacity: 0;
-      transform: translateY(-10px) scale(0.98);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: rgba(18, 22, 31, 0.96);
+      backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 16px; padding: 6px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55); z-index: 100; max-height: 260px; overflow-y: auto;
+      opacity: 0; transform: translateY(-10px) scale(0.98); pointer-events: none; transition: 0.22s ease;
     }
+    .custom-dropdown.open .dropdown-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .dropdown-item { width: 100%; border: none; background: transparent; color: var(--text-main); padding: 10px 12px; border-radius: 10px; font-family: inherit; font-size: 0.9rem; text-align: left; cursor: pointer; transition: 0.15s; }
+    .dropdown-item:hover { background: rgba(255, 255, 255, 0.1); transform: translateX(3px); }
+    .dropdown-item.selected { background: rgba(59, 130, 246, 0.22); color: #93c5fd; font-weight: 600; }
 
-    .custom-dropdown.open .dropdown-menu {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .dropdown-menu::-webkit-scrollbar { width: 6px; }
-    .dropdown-menu::-webkit-scrollbar-thumb {
-      background: rgba(255,255,255,0.2);
-      border-radius: 999px;
-    }
-
-    .dropdown-item {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .dropdown-item:hover {
-      background: rgba(255, 255, 255, 0.1);
-      transform: translateX(3px);
-    }
-
-    .dropdown-item.selected {
-      background: rgba(59, 130, 246, 0.22);
-      color: #93c5fd;
-      font-weight: 600;
-    }
-
-    .btn {
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 12px 20px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
-      height: 46px;
-    }
-
-    .btn-sm {
-      height: 36px;
-      padding: 0 14px;
-      font-size: 0.82rem;
-      border-radius: 10px;
-    }
-
-    .btn:active { transform: scale(0.98); }
+    .btn { border: none; border-radius: var(--radius-md); padding: 12px 20px; font-family: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 0.82rem; border-radius: 10px; }
     .btn-primary { background: #ffffff; color: #0b0e14; }
-    .btn-primary:hover { opacity: 0.92; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-whatsapp { background: #22c55e; color: #052e16; }
     .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid var(--glass-border);
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text-main); border: 1px solid var(--glass-border); }
 
-    .status-banner {
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.88rem;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .status-banner { margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.88rem; display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .status-banner.info { display: flex; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.35); color: #bfdbfe; }
+    .status-banner.warn { display: flex; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; }
 
-    .status-banner.info {
-      display: flex;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #bfdbfe;
-    }
-
-    .status-banner.warn {
-      display: flex;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-    }
-
-    .leads-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 18px;
-      margin-top: 24px;
-    }
-
-    @media (max-width: 480px) {
-      .leads-grid { grid-template-columns: 1fr; }
-    }
-
-    .lead-card {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: border-color 0.2s;
-    }
-
-    .lead-card:hover { border-color: rgba(255, 255, 255, 0.28); }
-
-    .lead-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
+    .leads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; margin-top: 24px; }
+    @media (max-width: 480px) { .leads-grid { grid-template-columns: 1fr; } }
+    .lead-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .lead-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .lead-name { font-size: 1.08rem; font-weight: 700; }
     .lead-meta { font-size: 0.84rem; color: var(--text-muted); margin-top: 4px; }
-
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .badge-rating {
-      background: rgba(250, 204, 21, 0.16);
-      color: #fde047;
-      border: 1px solid rgba(250, 204, 21, 0.3);
-    }
-
-    .ai-box {
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      font-size: 0.85rem;
-    }
-
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+    .badge-rating { background: rgba(250, 204, 21, 0.16); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.3); }
+    .ai-box { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: var(--radius-md); padding: 12px; font-size: 0.85rem; }
     .ai-box strong { color: #93c5fd; }
-
-    .lead-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: auto;
-    }
-
+    .lead-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
     .lead-actions .btn { height: auto; padding: 11px 14px; }
     .lead-actions .btn-full { grid-column: 1 / -1; }
 
-    /* BUILDER LAYOUT */
-    .builder-grid {
-      display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .builder-grid { grid-template-columns: 1fr; }
-    }
-
+    /* BUILDER */
+    .builder-grid { display: grid; grid-template-columns: 390px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 980px) { .builder-grid { grid-template-columns: 1fr; } }
     .form-stack { display: flex; flex-direction: column; gap: 13px; }
+    .template-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .tpl-btn { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; text-align: left; }
+    .tpl-btn.active { background: #fff; color: #0b0e14; border-color: #fff; }
+    .preview-shell { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .preview-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .device-toggle { display: flex; gap: 6px; background: rgba(255,255,255,0.06); padding: 4px; border-radius: 10px; }
+    .device-btn { border: none; background: transparent; color: var(--text-muted); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .device-btn.active { background: rgba(255,255,255,0.16); color: #fff; }
+    .preview-stage { display: flex; justify-content: center; background: rgba(0, 0, 0, 0.42); border-radius: 16px; padding: 20px; min-height: 760px; overflow: hidden; }
+    .preview-frame { width: 100%; max-width: 100%; border-radius: 18px; overflow-y: auto; max-height: 820px; transition: width 0.3s ease; box-shadow: 0 28px 70px rgba(0,0,0,0.55); position: relative; }
+    .preview-frame.mobile { width: 396px; border: 7px solid #1d222e; border-radius: 38px; }
 
-    .template-pills {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .tpl-btn {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--glass-border);
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.2s;
-    }
-
-    .tpl-btn.active {
-      background: #fff;
-      color: #0b0e14;
-      border-color: #fff;
-    }
-
-    .preview-shell {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .preview-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .device-toggle {
-      display: flex;
-      gap: 6px;
-      background: rgba(255,255,255,0.06);
-      padding: 4px;
-      border-radius: 10px;
-    }
-
-    .device-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .device-btn.active {
-      background: rgba(255,255,255,0.16);
-      color: #fff;
-    }
-
-    .preview-stage {
-      display: flex;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 16px;
-      padding: 20px;
-      min-height: 760px;
-      overflow: hidden;
-    }
-
-    .preview-frame {
-      width: 100%;
-      max-width: 100%;
-      border-radius: 18px;
-      overflow-y: auto;
-      max-height: 820px;
-      transition: width 0.3s ease;
-      box-shadow: 0 28px 70px rgba(0,0,0,0.55);
-      position: relative;
-    }
-
-    .preview-frame::-webkit-scrollbar { width: 6px; }
-    .preview-frame::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.35); border-radius: 999px; }
-
-    .preview-frame.mobile {
-      width: 396px;
-      border: 7px solid #1d222e;
-      border-radius: 38px;
-    }
-
-    /* FULLSCREEN CUSTOMER MODE */
-    body.customer-mode #authGate,
-    body.customer-mode .topbar,
-    body.customer-mode #adminView,
-    body.customer-mode .builder-sidebar,
-    body.customer-mode .preview-toolbar {
-      display: none !important;
-    }
-
+    body.customer-mode #authGate, body.customer-mode .topbar, body.customer-mode #adminView,
+    body.customer-mode .builder-sidebar, body.customer-mode .preview-toolbar { display: none !important; }
     body.customer-mode .container { max-width: 100%; padding: 0; }
     body.customer-mode .builder-grid { display: block; }
-    body.customer-mode .preview-shell,
-    body.customer-mode .preview-stage {
-      padding: 0; border: none; border-radius: 0; background: transparent; min-height: 100vh;
-    }
-    body.customer-mode .preview-frame {
-      border-radius: 0; width: 100% !important; border: none !important; max-height: none; min-height: 100vh; box-shadow: none;
-    }
+    body.customer-mode .preview-shell, body.customer-mode .preview-stage { padding: 0; border: none; border-radius: 0; background: transparent; min-height: 100vh; }
+    body.customer-mode .preview-frame { border-radius: 0; width: 100% !important; border: none !important; max-height: none; min-height: 100vh; box-shadow: none; }
 
-    /* PREMIUM AGENCY DEMO SITE STYLES */
-    .site-root {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      min-height: 100%;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
+    /* =====================================================================
+       5 COMPLETELY DIFFERENT TEMPLATE ARCHITECTURES
+       ===================================================================== */
 
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      padding: 13px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
+    /* --- 1. MODERN MINIMAL (APPLE / BENTO ARCHITECTURE) --- */
+    .t1-wrap { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; min-height: 100%; padding-bottom: 40px; }
+    .t1-nav { position: sticky; top: 12px; z-index: 20; margin: 0 16px; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,0.82); backdrop-filter: blur(18px); border: 1px solid rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
+    .t1-hero { max-width: 860px; margin: 0 auto; padding: 34px 20px 20px; text-align: center; }
+    .t1-pill { display: inline-block; background: #e8e8ed; color: #1d1d1f; font-size: 0.72rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+    .t1-title { font-size: clamp(1.9rem, 4.5vw, 2.9rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 12px; }
+    .t1-sub { color: #6e6e73; font-size: 0.98rem; max-width: 520px; margin: 0 auto 20px; }
+    .t1-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .t1-btn-dark { background: #1d1d1f; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; }
+    .t1-btn-light { background: #fff; color: #1d1d1f; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid #d2d2d7; }
+    .t1-hero-img { width: 100%; height: 260px; object-fit: cover; border-radius: 26px; display: block; box-shadow: 0 18px 40px rgba(0,0,0,0.1); }
+    .t1-body { max-width: 860px; margin: 0 auto; padding: 12px 20px; display: flex; flex-direction: column; gap: 22px; }
+    .t1-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .t1-bento-card { background: #fff; border-radius: 20px; padding: 16px; border: 1px solid rgba(0,0,0,0.05); }
+    .t1-list { background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid rgba(0,0,0,0.05); }
+    .t1-list-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; text-decoration: none; color: inherit; border-bottom: 1px solid #f0f0f3; font-weight: 600; font-size: 0.92rem; }
+    .t1-list-row:last-child { border-bottom: none; }
+    .t1-gal { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    .t1-gal img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; }
+    .t1-gal-col { display: flex; flex-direction: column; gap: 10px; }
 
-    .site-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .site-monogram {
-      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-      font-weight: 800; font-size: 0.95rem; flex-shrink: 0;
-    }
-    .site-brand-text { display: flex; flex-direction: column; min-width: 0; }
-    .site-brand-name { font-weight: 800; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
-    .site-live-status { font-size: 0.7rem; display: inline-flex; align-items: center; gap: 5px; opacity: 0.78; font-weight: 600; }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
-    .site-nav-call { text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+    /* --- 2. KLASİK LÜKS (EDITORIAL / MAGAZINE ARCHITECTURE) --- */
+    .t2-wrap { font-family: 'Inter', sans-serif; background: #f8f4ec; color: #1e1915; min-height: 100%; padding-bottom: 44px; }
+    .t2-serif { font-family: 'Playfair Display', serif; }
+    .t2-top { text-align: center; padding: 22px 20px 16px; border-bottom: 1px solid #dfd3c0; }
+    .t2-kicker { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: #9c7640; font-weight: 700; }
+    .t2-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+    .t2-hero { max-width: 820px; margin: 0 auto; padding: 28px 22px; text-align: center; }
+    .t2-frame { padding: 8px; border: 1px solid #d5c5ad; border-radius: 4px; background: #fffdf9; margin-bottom: 22px; }
+    .t2-frame img { width: 100%; height: 270px; object-fit: cover; display: block; }
+    .t2-slogan { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.15rem; color: #4a3f35; max-width: 520px; margin: 0 auto 20px; }
+    .t2-cta { display: inline-block; background: #1e1915; color: #f8f4ec; text-decoration: none; padding: 13px 28px; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+    .t2-body { max-width: 780px; margin: 0 auto; padding: 12px 22px; display: flex; flex-direction: column; gap: 32px; }
+    .t2-sec-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 1.4rem; padding-bottom: 10px; border-bottom: 1px solid #dfd3c0; margin-bottom: 16px; }
+    .t2-menu-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px dashed #d5c5ad; text-decoration: none; color: inherit; }
+    .t2-num { font-family: 'Playfair Display', serif; color: #9c7640; font-size: 1rem; font-weight: 700; margin-right: 10px; }
+    .t2-quote { text-align: center; padding: 24px 18px; background: #fffdf9; border-top: 2px solid #9c7640; border-bottom: 1px solid #dfd3c0; }
+    .t2-quote p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; margin-bottom: 8px; }
 
-    .site-hero {
-      position: relative; padding: 64px 24px 36px; min-height: 360px; display: flex;
-      flex-direction: column; justify-content: flex-end; background-size: cover; background-position: center;
-    }
-    .site-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.52) 48%, rgba(0,0,0,0.9) 100%); }
-    .site-hero-inner { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; width: 100%; color: #ffffff; }
-    .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
-    .site-tag { padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-    .hero-rating {
-      background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.24); padding: 5px 11px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 700; color: #fde047;
-    }
-    .site-title { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 10px; }
-    .site-slogan { font-size: 0.98rem; opacity: 0.9; max-width: 560px; line-height: 1.55; }
-    .site-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .site-cta {
-      text-decoration: none; padding: 13px 20px; border-radius: 14px; font-weight: 700; font-size: 0.88rem;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    }
+    /* --- 3. PRESTIGE DARK (CINEMATIC VIP ARCHITECTURE) --- */
+    .t3-wrap { font-family: 'Plus Jakarta Sans', sans-serif; background: #07080c; color: #f4f4f5; min-height: 100%; padding-bottom: 90px; position: relative; }
+    .t3-hero { position: relative; min-height: 410px; background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 22px 48px; }
+    .t3-ov { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,8,12,0.3) 0%, rgba(7,8,12,0.65) 55%, #07080c 100%); }
+    .t3-hero-in { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; width: 100%; }
+    .t3-gold { color: #eab308; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+    .t3-title { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin: 8px 0 10px; }
+    .t3-glass-bar { position: relative; z-index: 3; max-width: 820px; margin: -26px auto 24px; padding: 14px; border-radius: 18px; background: rgba(24, 27, 38, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(234, 179, 8, 0.25); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .t3-body { max-width: 860px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; gap: 28px; }
+    .t3-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .t3-card { background: #11141e; border: 1px solid #202638; border-radius: 16px; padding: 16px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; }
+    .t3-dock { position: sticky; bottom: 14px; margin: 0 18px; padding: 8px; border-radius: 16px; background: rgba(17, 20, 30, 0.92); border: 1px solid #2b3248; backdrop-filter: blur(14px); display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; z-index: 30; }
 
-    .site-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 18px 20px; max-width: 920px; margin: 0 auto; width: 100%; }
-    .trust-item { padding: 14px 10px; border-radius: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .trust-val { font-weight: 800; font-size: 0.94rem; line-height: 1.2; }
-    .trust-lbl { font-size: 0.72rem; opacity: 0.72; font-weight: 500; }
+    /* --- 4. HIZLI RANDEVU (APP / BOOKING PROFILE ARCHITECTURE) --- */
+    .t4-wrap { font-family: 'Inter', sans-serif; background: #eef2f6; color: #0f172a; min-height: 100%; padding-bottom: 36px; }
+    .t4-banner { height: 150px; background-size: cover; background-position: center; position: relative; }
+    .t4-profile { max-width: 760px; margin: -38px auto 16px; padding: 0 16px; position: relative; z-index: 2; }
+    .t4-pcard { background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }
+    .t4-phead { display: flex; align-items: center; gap: 14px; }
+    .t4-avatar { width: 58px; height: 58px; border-radius: 18px; background: #0284c7; color: #fff; font-size: 1.5rem; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .t4-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+    .t4-qbtn { text-decoration: none; padding: 11px 8px; border-radius: 12px; text-align: center; font-weight: 700; font-size: 0.8rem; }
+    .t4-body { max-width: 760px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+    .t4-box { background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
+    .t4-svc-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9; gap: 10px; }
+    .t4-svc-row:last-child { border-bottom: none; }
+    .t4-book-btn { background: #16a34a; color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
 
-    .site-body { max-width: 920px; margin: 0 auto; width: 100%; padding: 10px 20px 96px; display: flex; flex-direction: column; gap: 32px; }
-    .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
-    .sec-head h3 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; }
-    .sec-head span { font-size: 0.76rem; font-weight: 600; opacity: 0.65; }
+    /* --- 5. SICAK BUTİK (ORGANIC / ARCH STUDIO ARCHITECTURE) --- */
+    .t5-wrap { font-family: 'Plus Jakarta Sans', sans-serif; background: #fdf6f2; color: #3a2621; min-height: 100%; padding-bottom: 44px; }
+    .t5-hero { max-width: 820px; margin: 0 auto; padding: 28px 20px 18px; text-align: center; }
+    .t5-arch { width: 230px; height: 260px; margin: 0 auto 20px; border-radius: 140px 140px 24px 24px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 18px 40px rgba(180, 90, 60, 0.14); }
+    .t5-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .t5-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.12; margin-bottom: 8px; }
+    .t5-body { max-width: 820px; margin: 0 auto; padding: 10px 20px; display: flex; flex-direction: column; gap: 24px; }
+    .t5-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .t5-pill-card { background: #fff; border: 1px solid #f2d5ca; padding: 11px 16px; border-radius: 999px; text-decoration: none; color: #3a2621; font-weight: 600; font-size: 0.86rem; }
+    .t5-bubble { background: #fff; border-radius: 24px 24px 24px 6px; padding: 16px 18px; border: 1px solid #f2d5ca; }
+    .t5-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .t5-gal img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 20px; border: 4px solid #fff; }
 
-    .site-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .site-service-card { padding: 16px; border-radius: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; text-decoration: none; color: inherit; }
-    .svc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .svc-name { font-weight: 700; font-size: 0.94rem; }
-    .svc-pill { font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; opacity: 0.85; }
-    .svc-action { font-size: 0.76rem; font-weight: 700; opacity: 0.72; }
-
-    .site-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .gallery-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; }
-
-    .site-reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .review-card { padding: 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .review-stars { color: #f59e0b; font-size: 0.85rem; letter-spacing: 1px; }
-    .review-text { font-size: 0.86rem; line-height: 1.5; opacity: 0.88; }
-    .review-author { font-size: 0.78rem; font-weight: 700; opacity: 0.7; }
-
-    .site-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .site-info-box { padding: 16px; border-radius: 16px; font-size: 0.86rem; display: flex; flex-direction: column; gap: 6px; }
-    .info-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; opacity: 0.6; }
-    .info-val { font-weight: 700; font-size: 0.92rem; }
-    .map-btn { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 0.82rem; }
-    .site-footer { text-align: center; font-size: 0.75rem; opacity: 0.55; padding-top: 8px; }
-
-    .sticky-bar {
-      position: sticky; bottom: 14px; z-index: 40; margin: 0 16px 14px; padding: 8px; border-radius: 18px;
-      display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px; backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-    }
-    .sticky-btn { text-decoration: none; padding: 12px 14px; border-radius: 12px; font-weight: 700; font-size: 0.84rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px; }
-
-    /* 5 THEMES */
-    .tpl-minimal { background: #f8fafc; color: #0f172a; }
-    .tpl-minimal .site-nav { background: rgba(248, 250, 252, 0.86); border-bottom: 1px solid #e2e8f0; color: #0f172a; }
-    .tpl-minimal .site-monogram, .tpl-minimal .site-nav-call, .tpl-minimal .sticky-wa { background: #0f172a; color: #fff; }
-    .tpl-minimal .site-tag { background: rgba(255,255,255,0.22); backdrop-filter: blur(8px); color: #fff; }
-    .tpl-minimal .cta-main { background: #ffffff; color: #0f172a; }
-    .tpl-minimal .cta-sub { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); color: #fff; }
-    .tpl-minimal .trust-item, .tpl-minimal .site-service-card, .tpl-minimal .review-card, .tpl-minimal .site-info-box { background: #ffffff; border: 1px solid #e2e8f0; }
-    .tpl-minimal .svc-pill, .tpl-minimal .sticky-call { background: #f1f5f9; color: #0f172a; }
-    .tpl-minimal .sticky-bar { background: rgba(255,255,255,0.92); border: 1px solid #e2e8f0; }
-
-    .tpl-classic { background: #faf6f0; color: #2a2118; }
-    .tpl-classic .site-title, .tpl-classic .sec-head h3 { font-family: 'Playfair Display', serif; }
-    .tpl-classic .site-nav { background: rgba(250, 246, 240, 0.9); border-bottom: 1px solid #e6d8c5; color: #2a2118; }
-    .tpl-classic .site-monogram { background: #a87c43; color: #fff; font-family: 'Playfair Display', serif; }
-    .tpl-classic .site-nav-call { background: #2a2118; color: #faf6f0; }
-    .tpl-classic .site-tag, .tpl-classic .cta-main, .tpl-classic .sticky-wa { background: #b48a54; color: #fff; }
-    .tpl-classic .cta-sub { background: rgba(255,255,255,0.9); color: #2a2118; }
-    .tpl-classic .trust-item, .tpl-classic .site-service-card, .tpl-classic .review-card, .tpl-classic .site-info-box { background: #fffdf9; border: 1px solid #e6d8c5; }
-    .tpl-classic .svc-pill { background: #f4eadc; color: #8c622e; }
-    .tpl-classic .sticky-bar { background: rgba(42, 33, 24, 0.92); border: 1px solid rgba(180, 138, 84, 0.35); }
-    .tpl-classic .sticky-call { background: rgba(255,255,255,0.12); color: #faf6f0; }
-
-    .tpl-dark { background: #090b10; color: #f3f4f6; }
-    .tpl-dark .site-nav { background: rgba(9, 11, 16, 0.85); border-bottom: 1px solid #1f2433; color: #f3f4f6; }
-    .tpl-dark .site-monogram { background: linear-gradient(135deg, #eab308, #ca8a04); color: #090b10; }
-    .tpl-dark .site-nav-call, .tpl-dark .site-tag, .tpl-dark .cta-main, .tpl-dark .sticky-wa { background: #eab308; color: #090b10; }
-    .tpl-dark .cta-sub { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff; }
-    .tpl-dark .trust-item, .tpl-dark .site-service-card, .tpl-dark .review-card, .tpl-dark .site-info-box { background: #131722; border: 1px solid #22293a; color: #f3f4f6; }
-    .tpl-dark .svc-pill { background: rgba(234, 179, 8, 0.16); color: #facc15; }
-    .tpl-dark .sticky-bar { background: rgba(19, 23, 34, 0.92); border: 1px solid #2a3247; }
-    .tpl-dark .sticky-call { background: #1f2638; color: #fff; }
-
-    .tpl-fast { background: #f0f9ff; color: #0c4a6e; }
-    .tpl-fast .site-nav { background: rgba(240, 249, 255, 0.9); border-bottom: 1px solid #bae6fd; color: #0c4a6e; }
-    .tpl-fast .site-monogram, .tpl-fast .site-nav-call, .tpl-fast .site-tag, .tpl-fast .cta-sub, .tpl-fast .sticky-call { background: #0284c7; color: #fff; }
-    .tpl-fast .cta-main, .tpl-fast .sticky-wa { background: #16a34a; color: #fff; }
-    .tpl-fast .trust-item, .tpl-fast .site-service-card, .tpl-fast .review-card, .tpl-fast .site-info-box { background: #ffffff; border: 1px solid #bae6fd; color: #0f172a; }
-    .tpl-fast .svc-pill { background: #e0f2fe; color: #0369a1; }
-    .tpl-fast .sticky-bar { background: rgba(255,255,255,0.94); border: 1px solid #bae6fd; }
-
-    .tpl-boutique { background: #fff7f5; color: #3d2420; }
-    .tpl-boutique .site-title, .tpl-boutique .sec-head h3 { font-family: 'Playfair Display', serif; }
-    .tpl-boutique .site-nav { background: rgba(255, 247, 245, 0.9); border-bottom: 1px solid #f4d5cc; color: #3d2420; }
-    .tpl-boutique .site-monogram, .tpl-boutique .site-nav-call, .tpl-boutique .site-tag, .tpl-boutique .cta-main, .tpl-boutique .sticky-wa { background: #d46b4b; color: #fff; }
-    .tpl-boutique .cta-sub { background: rgba(255,255,255,0.92); color: #3d2420; }
-    .tpl-boutique .trust-item, .tpl-boutique .site-service-card, .tpl-boutique .review-card, .tpl-boutique .site-info-box { background: #ffffff; border: 1px solid #f4d5cc; }
-    .tpl-boutique .svc-pill, .tpl-boutique .sticky-call { background: #fdebe6; color: #3d2420; }
-    .tpl-boutique .sticky-bar { background: rgba(255, 255, 255, 0.94); border: 1px solid #f4d5cc; }
-
-    .toast {
-      position: fixed; bottom: 24px; right: 24px; background: rgba(255, 255, 255, 0.96); color: #0b0e14;
-      padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.35); opacity: 0; transform: translateY(12px);
-      pointer-events: none; transition: all 0.25s ease; z-index: 999;
-    }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: rgba(255, 255, 255, 0.96); color: #0b0e14; padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 12px 32px rgba(0,0,0,0.35); opacity: 0; transform: translateY(12px); pointer-events: none; transition: 0.25s ease; z-index: 999; }
     .toast.show { opacity: 1; transform: translateY(0); }
     .hidden { display: none !important; }
   </style>
@@ -839,7 +269,7 @@
     </form>
   </div>
 
-  <!-- KULLANICI OLUŞTURMA MODALI (SADECE ADMIN) -->
+  <!-- KULLANICI OLUŞTURMA MODALI -->
   <div id="userModal" class="modal-backdrop" onclick="if(event.target===this) closeUserModal()">
     <div class="modal-card">
       <div class="modal-header">
@@ -849,16 +279,9 @@
         </div>
         <button class="modal-close" onclick="closeUserModal()">×</button>
       </div>
-
       <div class="form-stack">
-        <div>
-          <label>Kullanıcı Adı</label>
-          <input type="text" id="newUsername" placeholder="Örn: ahmet55" />
-        </div>
-        <div>
-          <label>Şifre</label>
-          <input type="text" id="newPassword" placeholder="Örn: 123456" />
-        </div>
+        <div><label>Kullanıcı Adı</label><input type="text" id="newUsername" placeholder="Örn: ahmet55" /></div>
+        <div><label>Şifre</label><input type="text" id="newPassword" placeholder="Örn: 123456" /></div>
         <div>
           <label>Üyelik Süresi</label>
           <select id="newDuration" style="background:#191f2e; cursor:pointer;">
@@ -870,7 +293,6 @@
         </div>
         <button class="btn btn-accent" onclick="createUser()">Kullanıcı Oluştur</button>
       </div>
-
       <div style="border-top:1px solid var(--glass-border); padding-top:14px;">
         <label>Oluşturulan Kullanıcılar</label>
         <div id="userList" class="user-list"></div>
@@ -878,18 +300,15 @@
     </div>
   </div>
 
-  <!-- ÜST MENÜ -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">D</div>
       <span>DemoCraft Studio</span>
     </div>
-
     <nav class="nav-tabs">
       <button class="nav-tab active" id="tabAdmin" onclick="switchTab('admin')">AI Satış Asistanı</button>
       <button class="nav-tab" id="tabBuilder" onclick="switchTab('builder')">Canlı Demo Oluşturucu</button>
     </nav>
-
     <div class="topbar-right">
       <span id="sessionInfo" class="session-pill hidden"></span>
       <button id="btnCreateUser" class="btn btn-accent btn-sm hidden" onclick="openUserModal()">+ Kullanıcı Oluştur</button>
@@ -901,39 +320,32 @@
     <section id="adminView">
       <div class="glass-card" style="overflow: visible;">
         <h1 class="section-title">Samsun'da Web Sitesi Olmayan İşletmeleri Bul</h1>
-        <p class="section-sub">Sektör ve Samsun ilçesini seç; Gemini AI işletmeleri tarasın, sektöre özel premium demo ve WhatsApp mesajı hazırlasın.</p>
-
+        <p class="section-sub">Sektör ve Samsun ilçesini seç; Gemini AI işletmeleri tarasın, sektöre özel benzersiz demo ve WhatsApp mesajı hazırlasın.</p>
         <div class="search-grid">
           <div>
             <label>Sektör Seç</label>
             <div class="custom-dropdown" id="sectorDropdown">
               <button type="button" class="dropdown-trigger" onclick="toggleDropdown('sectorDropdown')">
                 <span id="sectorSelectedText">Berber</span>
-                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
               <div class="dropdown-menu" id="sectorMenu"></div>
             </div>
           </div>
-
           <div>
             <label>Konum (Samsun İlçeleri)</label>
             <div class="custom-dropdown" id="locationDropdown">
               <button type="button" class="dropdown-trigger" onclick="toggleDropdown('locationDropdown')">
                 <span id="locationSelectedText">Atakum, Samsun</span>
-                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
               <div class="dropdown-menu" id="locationMenu"></div>
             </div>
           </div>
-
-          <button class="btn btn-primary" id="searchBtn" onclick="findLeads()">
-            İşletmeleri Bul & Analiz Et
-          </button>
+          <button class="btn btn-primary" id="searchBtn" onclick="findLeads()">İşletmeleri Bul & Analiz Et</button>
         </div>
-
         <div id="statusBanner" class="status-banner"></div>
       </div>
-
       <div id="leadsGrid" class="leads-grid"></div>
     </section>
 
@@ -941,16 +353,14 @@
       <div class="builder-grid">
         <aside class="glass-card builder-sidebar">
           <h2 class="section-title" style="font-size:1.15rem;">İşletme Bilgileri</h2>
-          <p class="section-sub" style="margin-bottom:14px;">Sektör ve şablon seç; galeri, yorumlar ve hizmetler otomatik uyarlansın.</p>
-
+          <p class="section-sub" style="margin-bottom:14px;">Her şablon tamamen farklı bir sayfa mimarisi sunar.</p>
           <div class="form-stack">
             <div>
               <label>Sektör Hazır Paketi</label>
               <select id="bSectorPreset" onchange="applySectorPreset(this.value)" style="background:#161b26; cursor:pointer;"></select>
             </div>
-
             <div>
-              <label>Şablon Seç (5 Premium Tasarım)</label>
+              <label>Şablon Seç (5 Farklı Mimari)</label>
               <div class="template-pills" id="templatePills">
                 <button class="tpl-btn active" data-tpl="Modern Minimal" onclick="selectTemplate('Modern Minimal')">Modern Minimal</button>
                 <button class="tpl-btn" data-tpl="Klasik Lüks" onclick="selectTemplate('Klasik Lüks')">Klasik Lüks</button>
@@ -959,50 +369,15 @@
                 <button class="tpl-btn" data-tpl="Sıcak Butik" onclick="selectTemplate('Sıcak Butik')">Sıcak Butik</button>
               </div>
             </div>
-
-            <div>
-              <label>İşletme Adı</label>
-              <input type="text" id="bName" value="Makas & Stil Erkek Kuaförü" oninput="renderPreview()" />
-            </div>
-
-            <div>
-              <label>Sektör Etiketi</label>
-              <input type="text" id="bSector" value="Erkek Kuaförü & Bakım" oninput="renderPreview()" />
-            </div>
-
-            <div>
-              <label>Slogan / Kısa Açıklama</label>
-              <input type="text" id="bSlogan" value="Modern kesim, kişisel bakım ve randevulu hizmet anlayışı." oninput="renderPreview()" />
-            </div>
-
-            <div>
-              <label>Telefon / WhatsApp</label>
-              <input type="text" id="bPhone" value="0555 000 00 00" oninput="renderPreview()" />
-            </div>
-
-            <div>
-              <label>Adres</label>
-              <input type="text" id="bAddress" value="Cumhuriyet Mah. Atakum / Samsun" oninput="renderPreview()" />
-            </div>
-
-            <div>
-              <label>Çalışma Saatleri</label>
-              <input type="text" id="bHours" value="Her Gün 09:00 - 21:00" oninput="renderPreview()" />
-            </div>
-
-            <div>
-              <label>Hizmetler (Virgülle ayır)</label>
-              <textarea id="bServices" rows="2" oninput="renderPreview()">Saç Kesimi, Sakal Tasarımı, Cilt Bakımı, Damat Tıraşı</textarea>
-            </div>
-
-            <div>
-              <label>Kapak Fotoğrafı Yükle (İsteğe Bağlı)</label>
-              <input type="file" id="bPhoto" accept="image/*" onchange="handlePhotoUpload(event)" style="color:var(--text-muted); font-size:0.85rem;" />
-            </div>
-
-            <button class="btn btn-accent" onclick="copyCustomerLink()">
-              Müşteri Demo Linkini Kopyala
-            </button>
+            <div><label>İşletme Adı</label><input type="text" id="bName" value="Makas & Stil Erkek Kuaförü" oninput="renderPreview()" /></div>
+            <div><label>Sektör Etiketi</label><input type="text" id="bSector" value="Erkek Kuaförü & Bakım" oninput="renderPreview()" /></div>
+            <div><label>Slogan</label><input type="text" id="bSlogan" value="Yüz hatlarınıza özel modern kesim, sakal tasarımı ve VIP bakım deneyimi." oninput="renderPreview()" /></div>
+            <div><label>Telefon / WhatsApp</label><input type="text" id="bPhone" value="0555 000 00 00" oninput="renderPreview()" /></div>
+            <div><label>Adres</label><input type="text" id="bAddress" value="Cumhuriyet Mah. Atakum / Samsun" oninput="renderPreview()" /></div>
+            <div><label>Çalışma Saatleri</label><input type="text" id="bHours" value="Her Gün 09:00 - 21:00" oninput="renderPreview()" /></div>
+            <div><label>Hizmetler (Virgülle ayır)</label><textarea id="bServices" rows="2" oninput="renderPreview()">Modern Saç Kesimi, Sakal & Fön Tasarımı, Siyah Maske & Cilt Bakımı, Damat Tıraşı Paketi</textarea></div>
+            <div><label>Kapak Fotoğrafı Yükle</label><input type="file" id="bPhoto" accept="image/*" onchange="handlePhotoUpload(event)" style="color:var(--text-muted); font-size:0.85rem;" /></div>
+            <button class="btn btn-accent" onclick="copyCustomerLink()">Müşteri Demo Linkini Kopyala</button>
           </div>
         </aside>
 
@@ -1014,7 +389,6 @@
               <button class="device-btn" id="btnDesktop" onclick="setDevice('desktop')">Masaüstü</button>
             </div>
           </div>
-
           <div class="preview-stage">
             <div id="previewFrame" class="preview-frame mobile"></div>
           </div>
@@ -1026,39 +400,20 @@
   <div id="toast" class="toast">Kopyalandı!</div>
 
   <script>
-    /* ================= AUTH & USER MANAGEMENT ================= */
     const ADMIN_USER = 'admin';
     const ADMIN_PASS = 'samsun55';
     const USERS_KEY = 'democraft_users_v1';
     const SESSION_KEY = 'democraft_session_v1';
 
-    function encodeToken(obj) {
-      return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
-    }
-
-    function decodeToken(str) {
-      try {
-        return JSON.parse(decodeURIComponent(escape(atob(str))));
-      } catch {
-        return null;
-      }
-    }
-
-    function getUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
-      catch { return []; }
-    }
-
-    function saveUsers(list) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(list));
-    }
+    function encodeToken(obj) { return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); }
+    function decodeToken(str) { try { return JSON.parse(decodeURIComponent(escape(atob(str)))); } catch { return null; } }
+    function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } }
+    function saveUsers(list) { localStorage.setItem(USERS_KEY, JSON.stringify(list)); }
 
     function formatRemaining(expMs) {
       const diff = expMs - Date.now();
       if (diff <= 0) return 'Süresi Doldu';
-      const mins = Math.floor(diff / 60000);
-      const hrs = Math.floor(mins / 60);
-      const days = Math.floor(hrs / 24);
+      const mins = Math.floor(diff / 60000), hrs = Math.floor(mins / 60), days = Math.floor(hrs / 24);
       if (days >= 1) return `${days} gün ${hrs % 24} saat`;
       if (hrs >= 1) return `${hrs} saat ${mins % 60} dk`;
       return `${Math.max(1, mins)} dk`;
@@ -1070,13 +425,11 @@
       if (!invite) return;
       const data = decodeToken(invite);
       if (!data || !data.u || !data.p || !data.exp) return;
-
       const users = getUsers().filter(x => x.u !== data.u);
       users.push(data);
       saveUsers(users);
-
       document.getElementById('loginUser').value = data.u;
-      showToast('Hesabınız cihaza tanımlandı, şifrenizle giriş yapın.');
+      showToast('Hesabınız tanımlandı, şifrenizle giriş yapın.');
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
@@ -1086,369 +439,239 @@
       const p = document.getElementById('loginPass').value.trim();
       const errEl = document.getElementById('authError');
       errEl.classList.remove('show');
-
       if (u === ADMIN_USER && p === ADMIN_PASS) {
         localStorage.setItem(SESSION_KEY, JSON.stringify({ u, role: 'admin', exp: null }));
-        applyAuthUI();
-        return;
+        applyAuthUI(); return;
       }
-
       const found = getUsers().find(x => x.u === u && x.p === p);
-      if (!found) {
-        errEl.textContent = 'Kullanıcı adı veya şifre hatalı.';
-        errEl.classList.add('show');
-        return;
-      }
-
-      if (Date.now() > found.exp) {
-        errEl.textContent = 'Üyelik süreniz dolmuştur. Yönetici ile iletişime geçin.';
-        errEl.classList.add('show');
-        return;
-      }
-
+      if (!found) { errEl.textContent = 'Kullanıcı adı veya şifre hatalı.'; errEl.classList.add('show'); return; }
+      if (Date.now() > found.exp) { errEl.textContent = 'Üyelik süreniz dolmuştur.'; errEl.classList.add('show'); return; }
       localStorage.setItem(SESSION_KEY, JSON.stringify({ u: found.u, role: 'user', exp: found.exp }));
       applyAuthUI();
     }
 
     function applyAuthUI() {
       if (document.body.classList.contains('customer-mode')) return;
-
       const raw = localStorage.getItem(SESSION_KEY);
       const gate = document.getElementById('authGate');
       const btnCreate = document.getElementById('btnCreateUser');
       const infoPill = document.getElementById('sessionInfo');
-
-      if (!raw) {
-        gate.classList.remove('hidden');
-        return;
-      }
-
+      if (!raw) { gate.classList.remove('hidden'); return; }
       const session = JSON.parse(raw);
-      if (session.role === 'user' && session.exp && Date.now() > session.exp) {
-        logout('Üyelik süreniz doldu.');
-        return;
-      }
-
+      if (session.role === 'user' && session.exp && Date.now() > session.exp) { logout('Üyelik süreniz doldu.'); return; }
       gate.classList.add('hidden');
       infoPill.classList.remove('hidden');
-
-      if (session.role === 'admin') {
-        btnCreate.classList.remove('hidden');
-        infoPill.textContent = 'Admin';
-      } else {
-        btnCreate.classList.add('hidden');
-        infoPill.textContent = `${session.u} • Kalan: ${formatRemaining(session.exp)}`;
-      }
+      if (session.role === 'admin') { btnCreate.classList.remove('hidden'); infoPill.textContent = 'Admin'; }
+      else { btnCreate.classList.add('hidden'); infoPill.textContent = `${session.u} • Kalan: ${formatRemaining(session.exp)}`; }
     }
 
     function logout(msg) {
       localStorage.removeItem(SESSION_KEY);
       document.getElementById('loginPass').value = '';
       document.getElementById('authGate').classList.remove('hidden');
-      if (msg) {
-        const errEl = document.getElementById('authError');
-        errEl.textContent = msg;
-        errEl.classList.add('show');
-      }
+      if (msg) { const errEl = document.getElementById('authError'); errEl.textContent = msg; errEl.classList.add('show'); }
     }
 
-    function openUserModal() {
-      renderUserList();
-      document.getElementById('userModal').classList.add('open');
-    }
-
-    function closeUserModal() {
-      document.getElementById('userModal').classList.remove('open');
-    }
+    function openUserModal() { renderUserList(); document.getElementById('userModal').classList.add('open'); }
+    function closeUserModal() { document.getElementById('userModal').classList.remove('open'); }
 
     function createUser() {
       const u = document.getElementById('newUsername').value.trim();
       const p = document.getElementById('newPassword').value.trim();
       const dur = Number(document.getElementById('newDuration').value);
-
-      if (!u || !p) {
-        showToast('Kullanıcı adı ve şifre girin.');
-        return;
-      }
-      if (u === ADMIN_USER) {
-        showToast('Admin kullanıcı adı kullanılamaz.');
-        return;
-      }
-
+      if (!u || !p) { showToast('Kullanıcı adı ve şifre girin.'); return; }
+      if (u === ADMIN_USER) { showToast('Admin adı kullanılamaz.'); return; }
       const users = getUsers().filter(x => x.u !== u);
       users.unshift({ u, p, exp: Date.now() + dur });
       saveUsers(users);
-
       document.getElementById('newUsername').value = '';
       document.getElementById('newPassword').value = '';
       renderUserList();
-      showToast(`${u} kullanıcısı oluşturuldu!`);
+      showToast(`${u} oluşturuldu!`);
     }
 
     function copyUserInvite(u) {
       const user = getUsers().find(x => x.u === u);
       if (!user) return;
-      const token = encodeToken(user);
-      const url = `${window.location.origin}${window.location.pathname}?invite=${encodeURIComponent(token)}`;
-      const text = `Giriş Linki: ${url}\nKullanıcı Adı: ${user.u}\nŞifre: ${user.p}`;
-      navigator.clipboard.writeText(text);
+      const url = `${window.location.origin}${window.location.pathname}?invite=${encodeURIComponent(encodeToken(user))}`;
+      navigator.clipboard.writeText(`Giriş Linki: ${url}\nKullanıcı Adı: ${user.u}\nŞifre: ${user.p}`);
       showToast('Giriş linki ve bilgileri kopyalandı!');
     }
 
-    function deleteUser(u) {
-      saveUsers(getUsers().filter(x => x.u !== u));
-      renderUserList();
-      showToast('Kullanıcı silindi.');
-    }
+    function deleteUser(u) { saveUsers(getUsers().filter(x => x.u !== u)); renderUserList(); showToast('Kullanıcı silindi.'); }
 
     function renderUserList() {
-      const container = document.getElementById('userList');
+      const c = document.getElementById('userList');
       const users = getUsers();
-      if (users.length === 0) {
-        container.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Henüz kullanıcı oluşturulmadı.</p>';
-        return;
-      }
-
-      container.innerHTML = users.map(user => `
+      if (!users.length) { c.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Henüz kullanıcı yok.</p>'; return; }
+      c.innerHTML = users.map(user => `
         <div class="user-row">
           <div class="user-row-top">
-            <div>
-              <strong>${escapeHtml(user.u)}</strong>
-              <span style="font-size:0.8rem; color:var(--text-muted); margin-left:8px;">Şifre: ${escapeHtml(user.p)}</span>
-            </div>
+            <div><strong>${escapeHtml(user.u)}</strong> <span style="font-size:0.8rem; color:var(--text-muted); margin-left:8px;">Şifre: ${escapeHtml(user.p)}</span></div>
             <span class="badge badge-rating">${formatRemaining(user.exp)}</span>
           </div>
           <div class="user-row-actions">
             <button class="btn btn-ghost btn-sm" onclick="copyUserInvite('${escapeHtml(user.u)}')">Giriş Linkini Kopyala</button>
             <button class="btn btn-danger btn-sm" onclick="deleteUser('${escapeHtml(user.u)}')">Sil</button>
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
-
     setInterval(applyAuthUI, 30000);
 
-    /* ================= SECTOR PRESETS & APP LOGIC ================= */
+    /* SECTOR PRESETS */
     const SECTOR_PRESETS = {
       'Berber': {
-        tag: 'Erkek Kuaförü & Bakım',
-        slogan: 'Yüz hatlarınıza özel modern kesim, sakal tasarımı ve VIP bakım deneyimi.',
+        tag: 'Erkek Kuaförü & Bakım', slogan: 'Yüz hatlarınıza özel modern kesim, sakal tasarımı ve VIP bakım deneyimi.',
         services: 'Modern Saç Kesimi, Sakal & Fön Tasarımı, Siyah Maske & Cilt Bakımı, Damat Tıraşı Paketi',
-        hours: 'Her Gün 09:00 - 21:00',
-        ctaText: 'WhatsApp Randevu',
-        waText: 'Merhaba, saç/sakal kesimi için randevu almak istiyorum.',
+        hours: 'Her Gün 09:00 - 21:00', ctaText: 'WhatsApp Randevu', waText: 'Merhaba, saç/sakal kesimi için randevu almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80',
-        trust: [['10+ Yıl', 'Ustalık Deneyimi'], ['%100 Hijyen', 'Steril Ekipman'], ['Randevulu', 'Beklemeden Hizmet']],
+        trust: [['10+ Yıl', 'Deneyim'], ['%100', 'Hijyen'], ['Randevulu', 'Hizmet']],
         gallery: [
           'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80'
         ],
         reviews: [
-          { author: 'Emre K.', text: 'Randevu saatinde hiç beklemeden alındım. Kesim ve sakal tasarımı tam istediğim gibi oldu, ortam çok temiz.' },
-          { author: 'Burak Y.', text: 'Samsun\'da gittiğim en ilgili berber. Kahve ikramından cilt bakımına kadar her detay düşünülmüş.' }
+          { author: 'Emre K.', text: 'Randevu saatinde hiç beklemeden alındım. Kesim ve sakal tasarımı tam istediğim gibi oldu.' },
+          { author: 'Burak Y.', text: 'Samsun\'da gittiğim en ilgili berber. Ortam tertemiz, hizmet 10 numara.' }
         ]
       },
       'Evden Eve Nakliyat': {
-        tag: 'Sigortalı & Asansörlü Taşımacılık',
-        slogan: 'Eşyalarınız kendi eşyamız gibi güvende. Samsun ve 81 ile sigortalı, asansörlü ve zamanında teslimat.',
+        tag: 'Sigortalı & Asansörlü Taşımacılık', slogan: 'Samsun ve 81 ile sigortalı, asansörlü ve hasarsız evden eve nakliyat.',
         services: 'Asansörlü Evden Eve Taşıma, Şehir İçi Nakliyat, Şehirler Arası Taşımacılık, Profesyonel Ambalaj & Montaj',
-        hours: '7/24 Kesintisiz Hizmet',
-        ctaText: 'Ücretsiz Fiyat Teklifi',
-        waText: 'Merhaba, evden eve nakliyat için ücretsiz ekspertiz ve fiyat teklifi almak istiyorum.',
+        hours: '7/24 Kesintisiz Hizmet', ctaText: 'Ücretsiz Fiyat Teklifi', waText: 'Merhaba, evden eve nakliyat için fiyat teklifi almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1200&q=80',
-        trust: [['Sigortalı', 'Tam Güvence'], ['Asansörlü', 'Hasarsız Taşıma'], ['81 İle', 'Zamanında Teslim']],
+        trust: [['Sigortalı', 'Güvence'], ['Asansörlü', 'Sistem'], ['81 İle', 'Teslimat']],
         gallery: [
           'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=600&q=80'
         ],
         reviews: [
-          { author: 'Hakan T.', text: 'Atakum\'dan İlkadım\'a 3+1 evimizi tek bir çizik olmadan taşıdılar. Mobilya kurulumunu bile tertemiz yaptılar.' },
-          { author: 'Selma D.', text: 'Tam söyledikleri saatte geldiler, paketleme çok özenliydi. Fiyat konusunda da sözlerinin arkasında durdular.' }
+          { author: 'Hakan T.', text: 'Atakum\'dan İlkadım\'a 3+1 evimizi tek çizik olmadan taşıdılar. Mobilya kurulumu harikaydı.' },
+          { author: 'Selma D.', text: 'Tam söyledikleri saatte geldiler, paketleme çok özenliydi.' }
         ]
       },
       'Kadın Kuaförü': {
-        tag: 'Saç Tasarım & Güzellik Stüdyosu',
-        slogan: 'Tarzınızı ön plana çıkaran profesyonel renklendirme, kesim ve doğal bakım dokunuşları.',
+        tag: 'Saç Tasarım & Güzellik Stüdyosu', slogan: 'Tarzınızı ön plana çıkaran profesyonel renklendirme, kesim ve doğal bakım.',
         services: 'Ombre & Sombre Renklendirme, Profesyonel Kesim & Fön, Keratin & Saç Botoksu, Gelin Saçı & Makyaj',
-        hours: 'Salı - Pazar 09:00 - 20:00',
-        ctaText: 'WhatsApp Randevu',
-        waText: 'Merhaba, saç tasarım ve bakım hizmetleriniz için randevu almak istiyorum.',
+        hours: 'Salı - Pazar 09:00 - 20:00', ctaText: 'WhatsApp Randevu', waText: 'Merhaba, saç tasarım için randevu almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
-        trust: [['Orijinal', '1. Sınıf Ürünler'], ['Uzman Ekip', 'Renk & Kesim'], ['VIP İlgi', 'Randevulu Sistem']],
+        trust: [['Orijinal', 'Ürünler'], ['Uzman', 'Kadro'], ['VIP', 'İlgi']],
         gallery: [
           'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80'
         ],
         reviews: [
-          { author: 'Zeynep A.', text: 'Ombre rengim tam hayal ettiğim ton oldu, saçım hiç yıpranmadı. Ekibin güler yüzü için teşekkürler.' },
-          { author: 'Merve S.', text: 'Gelin başı ve makyajım gün boyu hiç bozulmadı. Herkese gönül rahatlığıyla tavsiye ederim.' }
+          { author: 'Zeynep A.', text: 'Ombre rengim tam hayal ettiğim ton oldu, saçım hiç yıpranmadı.' },
+          { author: 'Merve S.', text: 'Gelin başı ve makyajım gün boyu hiç bozulmadı. Herkese tavsiye ederim.' }
         ]
       },
       'Oto Detailing': {
-        tag: 'Oto Kuaför & Boya Koruma Merkezi',
-        slogan: 'Aracınıza showroom parlaklığı kazandıran seramik kaplama, pasta cila ve detaylı iç temizlik.',
+        tag: 'Oto Kuaför & Boya Koruma', slogan: 'Aracınıza showroom parlaklığı kazandıran seramik kaplama ve detaylı temizlik.',
         services: '9H Seramik Kaplama, Çizik Giderme & Pasta Cila, Detaylı İç & Motor Temizliği, PPF Şeffaf Boya Koruma',
-        hours: 'Pazartesi - Cumartesi 08:30 - 19:30',
-        ctaText: 'Fiyat & Randevu Al',
-        waText: 'Merhaba, aracım için detailing/seramik kaplama fiyat bilgisi alabilir miyim?',
+        hours: 'Pzt - Cmt 08:30 - 19:30', ctaText: 'Fiyat & Randevu', waText: 'Merhaba, aracım için detailing fiyat bilgisi alabilir miyim?',
         hero: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1200&q=80',
-        trust: [['Garantili', 'Seramik Koruma'], ['Profesyonel', 'Alman Ürünleri'], ['Aynı Gün', 'Hızlı Teslimat']],
+        trust: [['Garantili', 'Seramik'], ['Alman', 'Ürünler'], ['Aynı Gün', 'Teslim']],
         gallery: [
           'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80'
         ],
         reviews: [
-          { author: 'Kaan M.', text: 'Aracımı sıfır almış gibi teslim aldım. Pasta cila ve iç detay temizliği gerçekten kusursuz olmuş.' },
-          { author: 'Onur B.', text: 'İşlerini aceleye getirmeden çok titiz yapıyorlar. Seramik kaplama sonrası su iticiliği harika.' }
+          { author: 'Kaan M.', text: 'Aracımı sıfır almış gibi teslim aldım. Pasta cila kusursuz olmuş.' },
+          { author: 'Onur B.', text: 'İşlerini çok titiz yapıyorlar. Seramik kaplama sonrası su iticiliği harika.' }
         ]
       },
       'Güzellik Merkezi': {
-        tag: 'Cilt Bakımı & Estetik Merkezi',
-        slogan: 'Yeni nesil cihazlar ve uzman estetisyenlerle cildinize hak ettiği profesyonel özeni gösterin.',
+        tag: 'Cilt Bakımı & Estetik', slogan: 'Yeni nesil cihazlar ve uzman estetisyenlerle cildinize hak ettiği özeni gösterin.',
         services: 'Hydrafacial Cilt Bakımı, Buz Lazer Epilasyon, Protez Tırnak & Kalıcı Oje, Kaş Laminasyonu & İpek Kirpik',
-        hours: 'Her Gün 09:30 - 20:00',
-        ctaText: 'Ücretsiz Ön Görüşme',
-        waText: 'Merhaba, güzellik merkezi işlemleriniz hakkında bilgi ve randevu almak istiyorum.',
+        hours: 'Her Gün 09:30 - 20:00', ctaText: 'Ücretsiz Ön Görüşme', waText: 'Merhaba, işlemleriniz hakkında bilgi almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80',
-        trust: [['Onaylı', 'Yeni Nesil Cihaz'], ['Uzman', 'Estetisyen Kadro'], ['Steril', 'Hijyenik Ortam']],
+        trust: [['Onaylı', 'Cihazlar'], ['Uzman', 'Estetisyen'], ['Steril', 'Ortam']],
         gallery: [
           'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80'
         ],
         reviews: [
-          { author: 'Elif N.', text: 'Hydrafacial sonrası cildim anında ışıldadı. Merkez çok ferah, temiz ve çalışanlar son derece ilgili.' },
-          { author: 'Derya K.', text: 'Lazer epilasyonda 3. seanstan itibaren harika sonuç aldım. Randevu takibi çok düzenli.' }
+          { author: 'Elif N.', text: 'Hydrafacial sonrası cildim anında ışıldadı. Merkez çok ferah ve temiz.' },
+          { author: 'Derya K.', text: 'Lazer epilasyonda 3. seanstan itibaren harika sonuç aldım.' }
         ]
       },
       'Kafe & Kahveci': {
-        tag: '3. Nesil Kahve & Tatlı Evi',
-        slogan: 'Taze kavrulmuş nitelikli çekirdekler, günlük el yapımı tatlılar ve şehrin en keyifli molası.',
+        tag: '3. Nesil Kahve & Tatlı', slogan: 'Taze kavrulmuş nitelikli çekirdekler, el yapımı tatlılar ve keyifli molalar.',
         services: '3. Nesil Demleme Kahveler, Günlük El Yapımı Tatlılar, Soğuk İmza İçecekler, Serpme & Tabak Kahvaltı',
-        hours: 'Her Gün 08:00 - 23:30',
-        ctaText: 'Masa Ayırt / Sipariş',
-        waText: 'Merhaba, masa rezervasyonu veya menü hakkında bilgi almak istiyorum.',
+        hours: 'Her Gün 08:00 - 23:30', ctaText: 'Masa Ayırt / Sipariş', waText: 'Merhaba, masa rezervasyonu hakkında bilgi almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80',
-        trust: [['Taze Kavrum', 'Nitelikli Çekirdek'], ['El Yapımı', 'Günlük Tatlılar'], ['Hızlı Wi-Fi', 'Çalışma Dostu']],
+        trust: [['Taze', 'Kavrum'], ['El Yapımı', 'Tatlılar'], ['Hızlı', 'Wi-Fi']],
         gallery: [
           'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80'
         ],
         reviews: [
-          { author: 'Ceren Ö.', text: 'San Sebastian cheesecake ve Iced Latte efsaneydi. Ders çalışmak ve arkadaşlarla oturmak için harika bir atmosfer.' },
-          { author: 'Mert G.', text: 'Kahveleri gerçekten taze, müzikler çok keyifli. Samsun\'da favori mekanımız oldu.' }
+          { author: 'Ceren Ö.', text: 'San Sebastian cheesecake ve Iced Latte efsaneydi. Atmosfer harika.' },
+          { author: 'Mert G.', text: 'Kahveleri gerçekten taze, Samsun\'da favori mekanımız oldu.' }
         ]
       },
       'Diş Kliniği': {
-        tag: 'Ağız ve Diş Sağlığı Polikliniği',
-        slogan: 'Sağlıklı ve estetik gülüşler için modern dijital diş hekimliği ve ağrısız tedavi konforu.',
+        tag: 'Ağız ve Diş Sağlığı', slogan: 'Sağlıklı ve estetik gülüşler için dijital diş hekimliği ve ağrısız tedavi.',
         services: 'İmplant Tedavisi, Zirkonyum & Gülüş Tasarımı, Lazerle Diş Beyazlatma, Kanal Tedavisi & Ortodonti',
-        hours: 'Pazartesi - Cumartesi 09:00 - 19:00',
-        ctaText: 'Hızlı Muayene Randevusu',
-        waText: 'Merhaba, diş muayenesi ve tedavi bilgisi için randevu oluşturmak istiyorum.',
+        hours: 'Pzt - Cmt 09:00 - 19:00', ctaText: 'Hızlı Randevu Al', waText: 'Merhaba, diş muayenesi için randevu oluşturmak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
-        trust: [['Uzman', 'Hekim Kadrosu'], ['Ağrısız', 'Modern Tedavi'], ['Dijital', 'Gülüş Tasarımı']],
+        trust: [['Uzman', 'Hekimler'], ['Ağrısız', 'Tedavi'], ['Dijital', 'Tasarım']],
         gallery: [
           'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80'
         ],
         reviews: [
-          { author: 'Ahmet Ç.', text: 'Dişçi korkum olmasına rağmen o kadar sakin ve ağrısız bir işlem oldu ki hiç hissetmedim. Çok teşekkürler.' },
-          { author: 'Ayşe Y.', text: 'Klinik tertemiz, hekimimiz her aşamayı tek tek anlattı. Diş beyazlatma sonucundan çok memnun kaldım.' }
+          { author: 'Ahmet Ç.', text: 'Dişçi korkum olmasına rağmen hiç ağrı hissetmedim. Çok teşekkürler.' },
+          { author: 'Ayşe Y.', text: 'Klinik tertemiz, diş beyazlatma sonucundan çok memnun kaldım.' }
         ]
       }
     };
 
-    const SAMSUN_DISTRICTS = [
-      'Atakum', 'İlkadım', 'Canik', 'Tekkeköy', 'Bafra', 'Çarşamba',
-      'Terme', 'Vezirköprü', 'Havza', 'Kavak', 'Ladik', 'Alaçam',
-      '19 Mayıs', 'Ayvacık', 'Salıpazarı', 'Asarcık', 'Yakakent'
-    ];
+    const SAMSUN_DISTRICTS = ['Atakum', 'İlkadım', 'Canik', 'Tekkeköy', 'Bafra', 'Çarşamba', 'Terme', 'Vezirköprü', 'Havza', 'Kavak', 'Ladik', 'Alaçam', '19 Mayıs', 'Ayvacık', 'Salıpazarı', 'Asarcık', 'Yakakent'];
 
-    let selectedSector = 'Berber';
-    let selectedLocation = 'Atakum, Samsun';
-    let currentBuilderSector = 'Berber';
-    let currentTemplate = 'Modern Minimal';
-    let uploadedPhotoUrl = '';
-    let currentLeads = [];
+    let selectedSector = 'Berber', selectedLocation = 'Atakum, Samsun', currentBuilderSector = 'Berber', currentTemplate = 'Modern Minimal', uploadedPhotoUrl = '', currentLeads = [];
 
     function initDropdowns() {
-      const sectorMenu = document.getElementById('sectorMenu');
-      const presetSelect = document.getElementById('bSectorPreset');
-      sectorMenu.innerHTML = '';
-      presetSelect.innerHTML = '';
-
+      const sm = document.getElementById('sectorMenu'), ps = document.getElementById('bSectorPreset');
+      sm.innerHTML = ''; ps.innerHTML = '';
       Object.keys(SECTOR_PRESETS).forEach(sec => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'dropdown-item' + (sec === selectedSector ? ' selected' : '');
-        btn.textContent = sec;
-        btn.onclick = () => selectSectorOption(sec);
-        sectorMenu.appendChild(btn);
-
-        const opt = document.createElement('option');
-        opt.value = sec;
-        opt.textContent = sec;
-        presetSelect.appendChild(opt);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'dropdown-item' + (sec === selectedSector ? ' selected' : '');
+        b.textContent = sec; b.onclick = () => selectSectorOption(sec); sm.appendChild(b);
+        const o = document.createElement('option'); o.value = sec; o.textContent = sec; ps.appendChild(o);
       });
-
-      const locationMenu = document.getElementById('locationMenu');
-      locationMenu.innerHTML = '';
-      SAMSUN_DISTRICTS.forEach(dist => {
-        const fullLoc = `${dist}, Samsun`;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'dropdown-item' + (fullLoc === selectedLocation ? ' selected' : '');
-        btn.textContent = dist;
-        btn.onclick = () => selectLocationOption(fullLoc);
-        locationMenu.appendChild(btn);
+      const lm = document.getElementById('locationMenu'); lm.innerHTML = '';
+      SAMSUN_DISTRICTS.forEach(d => {
+        const fl = `${d}, Samsun`, b = document.createElement('button'); b.type = 'button';
+        b.className = 'dropdown-item' + (fl === selectedLocation ? ' selected' : '');
+        b.textContent = d; b.onclick = () => selectLocationOption(fl); lm.appendChild(b);
       });
     }
 
     function toggleDropdown(id) {
-      const target = document.getElementById(id);
-      const isOpen = target.classList.contains('open');
+      const t = document.getElementById(id), open = t.classList.contains('open');
       document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open'));
-      if (!isOpen) target.classList.add('open');
+      if (!open) t.classList.add('open');
     }
-
     function selectSectorOption(sec) {
-      selectedSector = sec;
-      document.getElementById('sectorSelectedText').textContent = sec;
-      document.querySelectorAll('#sectorMenu .dropdown-item').forEach(el => {
-        el.classList.toggle('selected', el.textContent === sec);
-      });
+      selectedSector = sec; document.getElementById('sectorSelectedText').textContent = sec;
+      document.querySelectorAll('#sectorMenu .dropdown-item').forEach(el => el.classList.toggle('selected', el.textContent === sec));
       document.getElementById('sectorDropdown').classList.remove('open');
     }
-
-    function selectLocationOption(fullLoc) {
-      selectedLocation = fullLoc;
-      document.getElementById('locationSelectedText').textContent = fullLoc;
-      document.querySelectorAll('#locationMenu .dropdown-item').forEach(el => {
-        el.classList.toggle('selected', `${el.textContent}, Samsun` === fullLoc);
-      });
+    function selectLocationOption(fl) {
+      selectedLocation = fl; document.getElementById('locationSelectedText').textContent = fl;
+      document.querySelectorAll('#locationMenu .dropdown-item').forEach(el => el.classList.toggle('selected', `${el.textContent}, Samsun` === fl));
       document.getElementById('locationDropdown').classList.remove('open');
     }
+    document.addEventListener('click', e => { if (!e.target.closest('.custom-dropdown')) document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open')); });
 
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.custom-dropdown')) {
-        document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open'));
-      }
-    });
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2400);
-    }
-
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
     function switchTab(tab) {
       document.getElementById('adminView').classList.toggle('hidden', tab !== 'admin');
       document.getElementById('builderView').classList.toggle('hidden', tab !== 'builder');
@@ -1456,165 +679,97 @@
       document.getElementById('tabBuilder').classList.toggle('active', tab === 'builder');
       if (tab === 'builder') renderPreview();
     }
-
-    function setBanner(type, html) {
-      const el = document.getElementById('statusBanner');
-      el.className = 'status-banner ' + type;
-      el.innerHTML = html;
-    }
+    function setBanner(type, html) { const el = document.getElementById('statusBanner'); el.className = 'status-banner ' + type; el.innerHTML = html; }
 
     async function findLeads() {
       const btn = document.getElementById('searchBtn');
-      btn.disabled = true;
-      btn.textContent = 'Gemini AI Tarıyor...';
+      btn.disabled = true; btn.textContent = 'Gemini AI Tarıyor...';
       setBanner('info', `<span><strong>${selectedLocation}</strong> bölgesindeki <strong>${selectedSector}</strong> işletmeleri taranıyor...</span>`);
-
       try {
-        const res = await fetch('/api/find-leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sector: selectedSector, location: selectedLocation })
-        });
-
+        const res = await fetch('/api/find-leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sector: selectedSector, location: selectedLocation }) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Sunucu yanıt vermedi');
-
         currentLeads = data.leads || [];
-        if (currentLeads.length === 0) {
-          setBanner('warn', '<span>Bu aramada sonuç bulunamadı. Farklı bir ilçe veya sektör deneyin.</span>');
-        } else {
-          setBanner('info', `<span><strong>${currentLeads.length} işletme</strong> bulundu ve analiz edildi.</span>`);
-        }
+        setBanner(currentLeads.length ? 'info' : 'warn', currentLeads.length ? `<span><strong>${currentLeads.length} işletme</strong> bulundu.</span>` : '<span>Sonuç bulunamadı.</span>');
         renderLeads();
-      } catch (err) {
-        setBanner('warn', `<span>Canlı API hatası: ${err.message}</span>`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'İşletmeleri Bul & Analiz Et';
-      }
+      } catch (err) { setBanner('warn', `<span>Canlı API hatası: ${err.message}</span>`); }
+      finally { btn.disabled = false; btn.textContent = 'İşletmeleri Bul & Analiz Et'; }
     }
 
     function cleanPhoneForWhatsApp(phone) {
-      let digits = (phone || '').replace(/\D/g, '');
-      if (digits.startsWith('0')) digits = '90' + digits.slice(1);
-      else if (digits.length === 10) digits = '90' + digits;
-      return digits;
+      let d = (phone || '').replace(/\D/g, '');
+      if (d.startsWith('0')) d = '90' + d.slice(1);
+      else if (d.length === 10) d = '90' + d;
+      return d;
     }
 
     function renderLeads() {
-      const grid = document.getElementById('leadsGrid');
-      grid.innerHTML = '';
-
+      const g = document.getElementById('leadsGrid'); g.innerHTML = '';
       currentLeads.forEach((lead, idx) => {
-        const card = document.createElement('div');
-        card.className = 'lead-card';
+        const card = document.createElement('div'); card.className = 'lead-card';
         card.innerHTML = `
           <div class="lead-header">
-            <div>
-              <div class="lead-name">${escapeHtml(lead.name)}</div>
-              <div class="lead-meta">${escapeHtml(lead.address || 'Adres belirtilmemiş')}</div>
-              <div class="lead-meta">Tel: ${escapeHtml(lead.phone || 'Belirtilmemiş')}</div>
-            </div>
+            <div><div class="lead-name">${escapeHtml(lead.name)}</div><div class="lead-meta">${escapeHtml(lead.address || '')}</div><div class="lead-meta">Tel: ${escapeHtml(lead.phone || 'Belirtilmemiş')}</div></div>
             <span class="badge badge-rating">★ ${escapeHtml(String(lead.rating || '4.9'))}</span>
           </div>
-
-          <div class="ai-box">
-            <div><strong>Önerilen Şablon:</strong> ${escapeHtml(lead.recommendedTemplate || 'Modern Minimal')}</div>
-            <div style="margin-top:4px; color:var(--text-muted);">${escapeHtml(lead.reason || '')}</div>
-          </div>
-
-          <div>
-            <label>WhatsApp Satış Mesajı (Düzenlenebilir)</label>
-            <textarea id="msg-${idx}" rows="3">${escapeHtml(lead.whatsappMessage || '')}</textarea>
-          </div>
-
+          <div class="ai-box"><div><strong>Önerilen Şablon:</strong> ${escapeHtml(lead.recommendedTemplate || 'Modern Minimal')}</div><div style="margin-top:4px; color:var(--text-muted);">${escapeHtml(lead.reason || '')}</div></div>
+          <div><label>WhatsApp Satış Mesajı</label><textarea id="msg-${idx}" rows="3">${escapeHtml(lead.whatsappMessage || '')}</textarea></div>
           <div class="lead-actions">
             <button class="btn btn-primary btn-full" onclick="createQuickDemo(${idx})">Hızlı Demo Oluştur</button>
             <button class="btn btn-whatsapp" onclick="openWhatsApp(${idx})">WhatsApp'ta Aç</button>
             <button class="btn btn-ghost" onclick="copyMessage(${idx})">Mesajı Kopyala</button>
-          </div>
-        `;
-        grid.appendChild(card);
+          </div>`;
+        g.appendChild(card);
       });
     }
 
     function applySectorPreset(sectorKey) {
-      const preset = SECTOR_PRESETS[sectorKey] || SECTOR_PRESETS['Berber'];
-      currentBuilderSector = sectorKey;
-      uploadedPhotoUrl = '';
+      const p = SECTOR_PRESETS[sectorKey] || SECTOR_PRESETS['Berber'];
+      currentBuilderSector = sectorKey; uploadedPhotoUrl = '';
       document.getElementById('bSectorPreset').value = sectorKey;
-      document.getElementById('bSector').value = preset.tag;
-      document.getElementById('bSlogan').value = preset.slogan;
-      document.getElementById('bServices').value = preset.services;
-      document.getElementById('bHours').value = preset.hours;
+      document.getElementById('bSector').value = p.tag;
+      document.getElementById('bSlogan').value = p.slogan;
+      document.getElementById('bServices').value = p.services;
+      document.getElementById('bHours').value = p.hours;
       renderPreview();
     }
 
     function createQuickDemo(idx) {
-      const lead = currentLeads[idx];
-      if (!lead) return;
+      const lead = currentLeads[idx]; if (!lead) return;
       applySectorPreset(selectedSector);
       document.getElementById('bName').value = lead.name || '';
       document.getElementById('bPhone').value = lead.phone && lead.phone !== 'Belirtilmemiş' ? lead.phone : '0555 000 00 00';
       document.getElementById('bAddress').value = lead.address || selectedLocation;
       selectTemplate(lead.recommendedTemplate || 'Modern Minimal');
       switchTab('builder');
-      showToast(`${selectedSector} premium demosu hazırlandı!`);
+      showToast(`${selectedSector} demosu hazırlandı!`);
     }
 
     function openWhatsApp(idx) {
-      const lead = currentLeads[idx];
-      const msg = document.getElementById(`msg-${idx}`).value;
-      const phone = cleanPhoneForWhatsApp(lead.phone);
-      const url = phone
-        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
+      const lead = currentLeads[idx], msg = document.getElementById(`msg-${idx}`).value, phone = cleanPhoneForWhatsApp(lead.phone);
+      window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
-
-    function copyMessage(idx) {
-      const msg = document.getElementById(`msg-${idx}`).value;
-      navigator.clipboard.writeText(msg);
-      showToast('WhatsApp mesajı kopyalandı!');
-    }
+    function copyMessage(idx) { navigator.clipboard.writeText(document.getElementById(`msg-${idx}`).value); showToast('Mesaj kopyalandı!'); }
 
     function selectTemplate(tplName) {
       const valid = ['Modern Minimal', 'Klasik Lüks', 'Prestige Dark', 'Hızlı Randevu', 'Sıcak Butik'];
       currentTemplate = valid.includes(tplName) ? tplName : 'Modern Minimal';
-      document.querySelectorAll('.tpl-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tpl === currentTemplate);
-      });
+      document.querySelectorAll('.tpl-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tpl === currentTemplate));
       renderPreview();
     }
 
     function setDevice(mode) {
-      const frame = document.getElementById('previewFrame');
-      frame.classList.toggle('mobile', mode === 'mobile');
+      document.getElementById('previewFrame').classList.toggle('mobile', mode === 'mobile');
       document.getElementById('btnMobile').classList.toggle('active', mode === 'mobile');
       document.getElementById('btnDesktop').classList.toggle('active', mode === 'desktop');
     }
 
     function handlePhotoUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        uploadedPhotoUrl = ev.target.result;
-        renderPreview();
-      };
-      reader.readAsDataURL(file);
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => { uploadedPhotoUrl = ev.target.result; renderPreview(); }; r.readAsDataURL(f);
     }
 
-    function getTemplateClass(name) {
-      switch (name) {
-        case 'Klasik Lüks': return 'tpl-classic';
-        case 'Prestige Dark': return 'tpl-dark';
-        case 'Hızlı Randevu': return 'tpl-fast';
-        case 'Sıcak Butik': return 'tpl-boutique';
-        default: return 'tpl-minimal';
-      }
-    }
-
+    /* 5 DISTINCT ARCHITECTURES RENDERER */
     function renderPreview() {
       const preset = SECTOR_PRESETS[currentBuilderSector] || SECTOR_PRESETS['Berber'];
       const name = document.getElementById('bName').value.trim() || 'İşletme Adı';
@@ -1623,141 +778,229 @@
       const phone = document.getElementById('bPhone').value.trim() || '';
       const address = document.getElementById('bAddress').value.trim() || '';
       const hours = document.getElementById('bHours').value.trim() || '';
-      const servicesRaw = document.getElementById('bServices').value.trim();
-      const services = servicesRaw ? servicesRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+      const services = (document.getElementById('bServices').value.trim() || '').split(',').map(s => s.trim()).filter(Boolean);
       const heroImg = uploadedPhotoUrl || preset.hero;
-      const monogram = name.charAt(0).toUpperCase();
+      const mono = name.charAt(0).toUpperCase();
 
       const waDigits = cleanPhoneForWhatsApp(phone);
       const waBase = waDigits ? `https://wa.me/${waDigits}` : `https://wa.me/`;
       const waLink = `${waBase}?text=${encodeURIComponent(preset.waText)}`;
       const telLink = `tel:${phone.replace(/\s+/g, '')}`;
       const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' ' + address)}`;
-      const themeClass = getTemplateClass(currentTemplate);
 
-      document.getElementById('previewFrame').innerHTML = `
-        <div class="site-root ${themeClass}">
-          <div class="site-nav">
-            <div class="site-brand">
-              <div class="site-monogram">${escapeHtml(monogram)}</div>
-              <div class="site-brand-text">
-                <span class="site-brand-name">${escapeHtml(name)}</span>
-                <span class="site-live-status"><span class="live-dot"></span> Şimdi Açık</span>
+      const frame = document.getElementById('previewFrame');
+
+      if (currentTemplate === 'Modern Minimal') {
+        frame.innerHTML = `
+          <div class="t1-wrap">
+            <div style="height:12px;"></div>
+            <div class="t1-nav">
+              <strong style="font-size:0.9rem;">${escapeHtml(name)}</strong>
+              <a href="${telLink}" style="background:#1d1d1f; color:#fff; text-decoration:none; padding:6px 14px; border-radius:999px; font-size:0.78rem; font-weight:600;">Ara</a>
+            </div>
+            <div class="t1-hero">
+              <span class="t1-pill">${escapeHtml(sector)} • ★ 4.9</span>
+              <h1 class="t1-title">${escapeHtml(name)}</h1>
+              <p class="t1-sub">${escapeHtml(slogan)}</p>
+              <div class="t1-btns">
+                <a href="${waLink}" target="_blank" class="t1-btn-dark">${escapeHtml(preset.ctaText)}</a>
+                <a href="${mapLink}" target="_blank" class="t1-btn-light">Yol Tarifi</a>
+              </div>
+              <img src="${heroImg}" class="t1-hero-img" alt="${escapeHtml(name)}" />
+            </div>
+            <div class="t1-body">
+              <div class="t1-bento">
+                ${preset.trust.map(t => `<div class="t1-bento-card"><div style="font-weight:800; font-size:1.05rem;">${escapeHtml(t[0])}</div><div style="font-size:0.75rem; color:#6e6e73;">${escapeHtml(t[1])}</div></div>`).join('')}
+              </div>
+              <div>
+                <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:10px;">Hizmetler</h3>
+                <div class="t1-list">
+                  ${services.map(s => `<a href="${waBase}?text=${encodeURIComponent('Merhaba, ' + s + ' hakkında bilgi alabilir miyim?')}" target="_blank" class="t1-list-row"><span>${escapeHtml(s)}</span><span style="color:#0071e3; font-size:0.82rem;">Bilgi Al →</span></a>`).join('')}
+                </div>
+              </div>
+              <div class="t1-gal">
+                <img src="${preset.gallery[0]}" style="height:210px;" />
+                <div class="t1-gal-col">
+                  <img src="${preset.gallery[1]}" style="height:100px;" />
+                  <img src="${preset.gallery[2]}" style="height:100px;" />
+                </div>
+              </div>
+              <div class="t1-bento" style="grid-template-columns:1fr 1fr;">
+                <div class="t1-bento-card"><div style="font-size:0.72rem; color:#6e6e73;">ÇALIŞMA SAATLERİ</div><div style="font-weight:700; font-size:0.88rem; margin-top:4px;">${escapeHtml(hours)}</div></div>
+                <div class="t1-bento-card"><div style="font-size:0.72rem; color:#6e6e73;">KONUM</div><div style="font-weight:700; font-size:0.86rem; margin-top:4px;">${escapeHtml(address)}</div></div>
               </div>
             </div>
-            <a href="${telLink}" class="site-nav-call">Hemen Ara</a>
-          </div>
-
-          <div class="site-hero" style="background-image:url('${heroImg}')">
-            <div class="site-hero-overlay"></div>
-            <div class="site-hero-inner">
-              <div class="hero-badges">
-                <span class="site-tag">${escapeHtml(sector)}</span>
-                <span class="hero-rating">★ 4.9 • Müşteri Favorisi</span>
-              </div>
-              <h1 class="site-title">${escapeHtml(name)}</h1>
-              <p class="site-slogan">${escapeHtml(slogan)}</p>
-              <div class="site-cta-row">
-                <a href="${waLink}" target="_blank" class="site-cta cta-main">${escapeHtml(preset.ctaText)}</a>
-                <a href="${mapLink}" target="_blank" class="site-cta cta-sub">Yol Tarifi Al</a>
-              </div>
+          </div>`;
+      }
+      else if (currentTemplate === 'Klasik Lüks') {
+        frame.innerHTML = `
+          <div class="t2-wrap">
+            <div class="t2-top">
+              <div class="t2-kicker">${escapeHtml(sector)}</div>
+              <div class="t2-logo">${escapeHtml(name)}</div>
             </div>
-          </div>
-
-          <div class="site-trust">
-            ${preset.trust.map(t => `
-              <div class="trust-item">
-                <span class="trust-val">${escapeHtml(t[0])}</span>
-                <span class="trust-lbl">${escapeHtml(t[1])}</span>
-              </div>
-            `).join('')}
-          </div>
-
-          <div class="site-body">
-            <div>
-              <div class="sec-head">
-                <h3>Öne Çıkan Hizmetlerimiz</h3>
-                <span>Bilgi için dokunun</span>
-              </div>
-              <div class="site-services">
+            <div class="t2-hero">
+              <div class="t2-frame"><img src="${heroImg}" alt="${escapeHtml(name)}" /></div>
+              <p class="t2-slogan">"${escapeHtml(slogan)}"</p>
+              <a href="${waLink}" target="_blank" class="t2-cta">${escapeHtml(preset.ctaText)}</a>
+            </div>
+            <div class="t2-body">
+              <div>
+                <h2 class="t2-sec-title">Hizmet Menüsü</h2>
                 ${services.map((s, i) => `
-                  <a href="${waBase}?text=${encodeURIComponent('Merhaba, ' + s + ' hakkında bilgi ve fiyat alabilir miyim?')}" target="_blank" class="site-service-card">
-                    <div class="svc-top">
-                      <span class="svc-name">${escapeHtml(s)}</span>
-                      ${i === 0 ? '<span class="svc-pill">Popüler</span>' : ''}
-                    </div>
-                    <span class="svc-action">WhatsApp'tan Sor →</span>
-                  </a>
-                `).join('')}
+                  <a href="${waBase}?text=${encodeURIComponent('Merhaba, ' + s + ' için bilgi almak istiyorum.')}" target="_blank" class="t2-menu-row">
+                    <span><span class="t2-num">0${i + 1}</span><strong>${escapeHtml(s)}</strong></span>
+                    <span style="font-size:0.76rem; color:#9c7640; text-transform:uppercase; letter-spacing:0.1em; font-weight:700;">Randevu →</span>
+                  </a>`).join('')}
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                ${preset.gallery.map(img => `<div class="t2-frame" style="margin:0; padding:4px;"><img src="${img}" style="height:110px;" /></div>`).join('')}
+              </div>
+              <div class="t2-quote">
+                <div style="color:#9c7640; margin-bottom:6px;">★★★★★</div>
+                <p>"${escapeHtml(preset.reviews[0].text)}"</p>
+                <span style="font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:#7a6a58;">— ${escapeHtml(preset.reviews[0].author)}</span>
+              </div>
+              <div style="text-align:center; font-size:0.86rem; color:#5a4d40; line-height:1.8;">
+                <div><strong>${escapeHtml(address)}</strong></div>
+                <div>${escapeHtml(hours)} • <a href="${telLink}" style="color:#9c7640; font-weight:700;">${escapeHtml(phone)}</a></div>
               </div>
             </div>
-
-            <div>
-              <div class="sec-head">
-                <h3>Çalışmalarımızdan Kareler</h3>
-                <span>Güncel Galeri</span>
-              </div>
-              <div class="site-gallery">
-                ${preset.gallery.map(img => `<img src="${img}" alt="${escapeHtml(name)}" class="gallery-img" loading="lazy" />`).join('')}
+          </div>`;
+      }
+      else if (currentTemplate === 'Prestige Dark') {
+        frame.innerHTML = `
+          <div class="t3-wrap">
+            <div class="t3-hero" style="background-image:url('${heroImg}')">
+              <div class="t3-ov"></div>
+              <div class="t3-hero-in">
+                <span class="t3-gold">★ 4.9 • ${escapeHtml(sector)}</span>
+                <h1 class="t3-title">${escapeHtml(name)}</h1>
+                <p style="opacity:0.82; font-size:0.95rem; max-width:500px;">${escapeHtml(slogan)}</p>
               </div>
             </div>
-
-            <div>
-              <div class="sec-head">
-                <h3>Müşteri Yorumları</h3>
-                <span>★ 4.9 / 5.0</span>
+            <div class="t3-glass-bar">
+              ${preset.trust.map(t => `<div><div style="color:#eab308; font-weight:800; font-size:0.95rem;">${escapeHtml(t[0])}</div><div style="font-size:0.7rem; opacity:0.75;">${escapeHtml(t[1])}</div></div>`).join('')}
+            </div>
+            <div class="t3-body">
+              <div>
+                <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:12px;">Özel Hizmetler</h3>
+                <div class="t3-grid2">
+                  ${services.map(s => `
+                    <a href="${waBase}?text=${encodeURIComponent('Merhaba, ' + s + ' hakkında bilgi alabilir miyim?')}" target="_blank" class="t3-card">
+                      <span style="font-weight:700; font-size:0.9rem;">${escapeHtml(s)}</span>
+                      <span style="font-size:0.74rem; color:#eab308; font-weight:700;">Hemen Sor →</span>
+                    </a>`).join('')}
+                </div>
               </div>
-              <div class="site-reviews">
-                ${preset.reviews.map(r => `
-                  <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
-                    <p class="review-text">"${escapeHtml(r.text)}"</p>
-                    <span class="review-author">— ${escapeHtml(r.author)} • Onaylı Müşteri</span>
+              <div style="display:grid; grid-template-columns:1fr; gap:10px;">
+                <img src="${preset.gallery[0]}" style="width:100%; height:190px; object-fit:cover; border-radius:16px;" />
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <img src="${preset.gallery[1]}" style="width:100%; height:120px; object-fit:cover; border-radius:16px;" />
+                  <img src="${preset.gallery[2]}" style="width:100%; height:120px; object-fit:cover; border-radius:16px;" />
+                </div>
+              </div>
+              <div class="t3-card" style="gap:6px;">
+                <div style="font-size:0.72rem; color:#eab308; font-weight:700;">KONUM & SAATLER</div>
+                <div style="font-weight:700;">${escapeHtml(address)}</div>
+                <div style="font-size:0.84rem; opacity:0.75;">${escapeHtml(hours)} • ${escapeHtml(phone)}</div>
+              </div>
+            </div>
+            <div class="t3-dock">
+              <a href="${telLink}" style="background:#1c2130; color:#fff; text-decoration:none; padding:12px; border-radius:12px; text-align:center; font-weight:700; font-size:0.84rem;">Hemen Ara</a>
+              <a href="${waLink}" target="_blank" style="background:#eab308; color:#07080c; text-decoration:none; padding:12px; border-radius:12px; text-align:center; font-weight:800; font-size:0.84rem;">${escapeHtml(preset.ctaText)}</a>
+            </div>
+          </div>`;
+      }
+      else if (currentTemplate === 'Hızlı Randevu') {
+        frame.innerHTML = `
+          <div class="t4-wrap">
+            <div class="t4-banner" style="background-image:url('${heroImg}')"></div>
+            <div class="t4-profile">
+              <div class="t4-pcard">
+                <div class="t4-phead">
+                  <div class="t4-avatar">${escapeHtml(mono)}</div>
+                  <div>
+                    <div style="font-weight:800; font-size:1.1rem; line-height:1.2;">${escapeHtml(name)} <span style="color:#0284c7;">✓</span></div>
+                    <div style="font-size:0.8rem; color:#64748b; margin-top:2px;">${escapeHtml(sector)} • ★ 4.9</div>
+                    <div style="font-size:0.74rem; color:#16a34a; font-weight:700; margin-top:2px;">● Şimdi Açık (${escapeHtml(hours)})</div>
                   </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <div>
-              <div class="sec-head">
-                <h3>İletişim & Konum</h3>
-                <span>Samsun</span>
-              </div>
-              <div class="site-info-grid">
-                <div class="site-info-box">
-                  <span class="info-label">Telefon & WhatsApp</span>
-                  <span class="info-val">${escapeHtml(phone)}</span>
                 </div>
-                <div class="site-info-box">
-                  <span class="info-label">Çalışma Saatleri</span>
-                  <span class="info-val">${escapeHtml(hours)}</span>
-                </div>
-                <div class="site-info-box">
-                  <span class="info-label">Adres</span>
-                  <span class="info-val">${escapeHtml(address)}</span>
-                  <a href="${mapLink}" target="_blank" class="map-btn" style="color:inherit;">Google Haritalar'da Aç →</a>
+                <div class="t4-quick">
+                  <a href="${waLink}" target="_blank" class="t4-qbtn" style="background:#16a34a; color:#fff;">WhatsApp</a>
+                  <a href="${telLink}" class="t4-qbtn" style="background:#0284c7; color:#fff;">Hemen Ara</a>
+                  <a href="${mapLink}" target="_blank" class="t4-qbtn" style="background:#e2e8f0; color:#0f172a;">Yol Tarifi</a>
                 </div>
               </div>
             </div>
-
-            <div class="site-footer">
-              © 2026 ${escapeHtml(name)} • Tüm Hakları Saklıdır.
+            <div class="t4-body">
+              <div class="t4-box">
+                <div style="font-weight:800; font-size:0.98rem; margin-bottom:8px;">Hızlı İşlem / Randevu Seç</div>
+                ${services.map(s => `
+                  <div class="t4-svc-row">
+                    <div><div style="font-weight:700; font-size:0.88rem;">${escapeHtml(s)}</div><div style="font-size:0.74rem; color:#64748b;">Anında onay & fiyat bilgisi</div></div>
+                    <a href="${waBase}?text=${encodeURIComponent('Merhaba, ' + s + ' için randevu/fiyat almak istiyorum.')}" target="_blank" class="t4-book-btn">Seç →</a>
+                  </div>`).join('')}
+              </div>
+              <div class="t4-box">
+                <div style="font-weight:800; font-size:0.95rem; margin-bottom:10px;">Fotoğraflar</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                  ${preset.gallery.map(img => `<img src="${img}" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:12px;" />`).join('')}
+                </div>
+              </div>
+              <div class="t4-box">
+                <div style="font-weight:800; font-size:0.95rem; margin-bottom:8px;">Müşteri Değerlendirmeleri</div>
+                ${preset.reviews.map(r => `<div style="padding:10px 0; border-bottom:1px solid #f1f5f9;"><div style="color:#f59e0b; font-size:0.8rem;">★★★★★</div><div style="font-size:0.84rem; margin:4px 0;">"${escapeHtml(r.text)}"</div><div style="font-size:0.74rem; color:#64748b; font-weight:600;">${escapeHtml(r.author)}</div></div>`).join('')}
+              </div>
+              <div class="t4-box" style="font-size:0.84rem; color:#475569;">
+                <strong>Adres:</strong> ${escapeHtml(address)}<br><strong>Tel:</strong> ${escapeHtml(phone)}
+              </div>
             </div>
-          </div>
-
-          <div class="sticky-bar">
-            <a href="${telLink}" class="sticky-btn sticky-call">Hemen Ara</a>
-            <a href="${waLink}" target="_blank" class="sticky-btn sticky-wa">${escapeHtml(preset.ctaText)}</a>
-          </div>
-        </div>
-      `;
+          </div>`;
+      }
+      else {
+        /* 5. SICAK BUTİK (ORGANIC / ARCH STUDIO) */
+        frame.innerHTML = `
+          <div class="t5-wrap">
+            <div class="t5-hero">
+              <div class="t5-arch"><img src="${heroImg}" alt="${escapeHtml(name)}" /></div>
+              <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.14em; color:#c86446; font-weight:700; margin-bottom:6px;">${escapeHtml(sector)}</div>
+              <h1 class="t5-title">${escapeHtml(name)}</h1>
+              <p style="font-size:0.92rem; color:#6e534b; max-width:440px; margin:0 auto 18px;">${escapeHtml(slogan)}</p>
+              <a href="${waLink}" target="_blank" style="display:inline-block; background:#c86446; color:#fff; text-decoration:none; padding:13px 26px; border-radius:999px; font-weight:700; font-size:0.88rem;">${escapeHtml(preset.ctaText)}</a>
+            </div>
+            <div class="t5-body">
+              <div>
+                <h3 style="text-align:center; font-family:'Playfair Display',serif; font-size:1.25rem; margin-bottom:12px;">Neler Yapıyoruz?</h3>
+                <div class="t5-pills">
+                  ${services.map(s => `<a href="${waBase}?text=${encodeURIComponent('Merhaba, ' + s + ' hakkında bilgi alabilir miyim?')}" target="_blank" class="t5-pill-card">✦ ${escapeHtml(s)}</a>`).join('')}
+                </div>
+              </div>
+              <div class="t5-gal">
+                ${preset.gallery.map(img => `<img src="${img}" alt="${escapeHtml(name)}" />`).join('')}
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${preset.reviews.map(r => `
+                  <div class="t5-bubble">
+                    <div style="color:#c86446; font-size:0.82rem; margin-bottom:4px;">★★★★★</div>
+                    <p style="font-size:0.88rem; margin-bottom:6px;">"${escapeHtml(r.text)}"</p>
+                    <span style="font-size:0.76rem; font-weight:700; color:#8a6a60;">— ${escapeHtml(r.author)}</span>
+                  </div>`).join('')}
+              </div>
+              <div style="background:#fff; border-radius:24px; padding:18px; text-align:center; border:1px solid #f2d5ca; font-size:0.86rem;">
+                <div style="font-weight:800; margin-bottom:4px;">Bizi Ziyaret Edin</div>
+                <div style="color:#6e534b;">${escapeHtml(address)}</div>
+                <div style="color:#6e534b; margin:4px 0 10px;">${escapeHtml(hours)} • ${escapeHtml(phone)}</div>
+                <a href="${mapLink}" target="_blank" style="color:#c86446; font-weight:700; text-decoration:none;">Haritada Yol Tarifi Al →</a>
+              </div>
+            </div>
+          </div>`;
+      }
     }
 
     function copyCustomerLink() {
       const params = new URLSearchParams({
-        demo: '1',
-        preset: currentBuilderSector,
-        tpl: currentTemplate,
+        demo: '1', preset: currentBuilderSector, tpl: currentTemplate,
         name: document.getElementById('bName').value.trim(),
         sector: document.getElementById('bSector').value.trim(),
         slogan: document.getElementById('bSlogan').value.trim(),
@@ -1766,29 +1009,18 @@
         hours: document.getElementById('bHours').value.trim(),
         services: document.getElementById('bServices').value.trim()
       });
-
-      const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
-      navigator.clipboard.writeText(shareUrl);
-      showToast('Müşteriye özel tam ekran demo linki kopyalandı!');
+      navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${params.toString()}`);
+      showToast('Müşteri demo linki kopyalandı!');
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+    function escapeHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
     initDropdowns();
-
     (function initApp() {
       const params = new URLSearchParams(window.location.search);
       if (params.get('demo') === '1') {
         document.body.classList.add('customer-mode');
-        if (params.get('preset') && SECTOR_PRESETS[params.get('preset')]) {
-          applySectorPreset(params.get('preset'));
-        }
+        if (params.get('preset') && SECTOR_PRESETS[params.get('preset')]) applySectorPreset(params.get('preset'));
         if (params.get('name')) document.getElementById('bName').value = params.get('name');
         if (params.get('sector')) document.getElementById('bSector').value = params.get('sector');
         if (params.get('slogan')) document.getElementById('bSlogan').value = params.get('slogan');
