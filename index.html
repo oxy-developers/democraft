@@ -161,27 +161,107 @@
       background: rgba(255, 255, 255, 0.09);
     }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+    /* Animasyonlu Özel Dropdown */
+    .custom-dropdown {
+      position: relative;
+      width: 100%;
     }
 
-    .chip {
+    .dropdown-trigger {
+      width: 100%;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--glass-border);
-      color: var(--text-muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       cursor: pointer;
-      transition: 0.2s;
+      transition: border-color 0.2s, background 0.2s;
+      text-align: left;
     }
 
-    .chip:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+    .dropdown-trigger:hover,
+    .custom-dropdown.open .dropdown-trigger {
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown-arrow {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    .custom-dropdown.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: rgba(18, 22, 31, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      max-height: 260px;
+      overflow-y: auto;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .custom-dropdown.open .dropdown-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .dropdown-menu::-webkit-scrollbar { width: 6px; }
+    .dropdown-menu::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 999px;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(3px);
+    }
+
+    .dropdown-item.selected {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      font-weight: 600;
     }
 
     .btn {
@@ -197,6 +277,7 @@
       justify-content: center;
       gap: 8px;
       transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+      height: 46px;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -302,6 +383,7 @@
       margin-top: auto;
     }
 
+    .lead-actions .btn { height: auto; padding: 11px 14px; }
     .lead-actions .btn-full { grid-column: 1 / -1; }
 
     .builder-grid {
@@ -444,7 +526,7 @@
     .site-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0.22));
+      background: linear-gradient(to top, rgba(0,0,0,0.84), rgba(0,0,0,0.24));
     }
     .site-hero-content { position: relative; z-index: 2; color: #fff; }
     .site-tag {
@@ -458,7 +540,7 @@
       margin-bottom: 12px;
     }
     .site-title { font-size: 2rem; font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
-    .site-slogan { font-size: 0.98rem; opacity: 0.9; max-width: 520px; }
+    .site-slogan { font-size: 0.98rem; opacity: 0.92; max-width: 520px; }
     .site-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .site-cta {
       text-decoration: none;
@@ -545,31 +627,38 @@
 
   <main class="container">
     <section id="adminView">
-      <div class="glass-card">
-        <h1 class="section-title">Web Sitesi Olmayan İşletmeleri Bul</h1>
-        <p class="section-sub">Sektör ve bölge yaz; Gemini AI Google'da tarasın, en uygun şablonu seçsin ve WhatsApp satış mesajını hazırlasın.</p>
+      <div class="glass-card" style="overflow: visible;">
+        <h1 class="section-title">Samsun'da Web Sitesi Olmayan İşletmeleri Bul</h1>
+        <p class="section-sub">Sektör ve Samsun ilçesini seç; Gemini AI işletmeleri tarasın, sektöre özel demo ve WhatsApp mesajı hazırlasın.</p>
 
         <div class="search-grid">
+          <!-- Sektör Dropdown -->
           <div>
-            <label for="sectorInput">Sektör</label>
-            <input type="text" id="sectorInput" placeholder="Örn: Berber, Nakliyat, Oto Kuaför" value="Berber" />
+            <label>Sektör Seç</label>
+            <div class="custom-dropdown" id="sectorDropdown">
+              <button type="button" class="dropdown-trigger" onclick="toggleDropdown('sectorDropdown')">
+                <span id="sectorSelectedText">Berber</span>
+                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="dropdown-menu" id="sectorMenu"></div>
+            </div>
           </div>
+
+          <!-- Samsun İlçeleri Dropdown -->
           <div>
-            <label for="locationInput">Konum (İlçe / Şehir)</label>
-            <input type="text" id="locationInput" placeholder="Örn: Atakum, Samsun" value="Atakum, Samsun" />
+            <label>Konum (Samsun İlçeleri)</label>
+            <div class="custom-dropdown" id="locationDropdown">
+              <button type="button" class="dropdown-trigger" onclick="toggleDropdown('locationDropdown')">
+                <span id="locationSelectedText">Atakum, Samsun</span>
+                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="dropdown-menu" id="locationMenu"></div>
+            </div>
           </div>
+
           <button class="btn btn-primary" id="searchBtn" onclick="findLeads()">
             İşletmeleri Bul & Analiz Et
           </button>
-        </div>
-
-        <div class="chips">
-          <button class="chip" onclick="setSector('Berber')">Berber</button>
-          <button class="chip" onclick="setSector('Evden Eve Nakliyat')">Nakliyat</button>
-          <button class="chip" onclick="setSector('Oto Kuaför Detailing')">Oto Detailing</button>
-          <button class="chip" onclick="setSector('Güzellik Merkezi')">Güzellik Merkezi</button>
-          <button class="chip" onclick="setSector('Kafe & Kahveci')">Kafe</button>
-          <button class="chip" onclick="setSector('Diş Kliniği')">Diş Kliniği</button>
         </div>
 
         <div id="statusBanner" class="status-banner"></div>
@@ -582,9 +671,14 @@
       <div class="builder-grid">
         <aside class="glass-card builder-sidebar">
           <h2 class="section-title" style="font-size:1.15rem;">İşletme Bilgileri</h2>
-          <p class="section-sub" style="margin-bottom:14px;">Bilgileri düzenle, şablon seç ve müşteriye özel linki paylaş.</p>
+          <p class="section-sub" style="margin-bottom:14px;">Sektör ve şablon seç; fotoğraf, slogan ve hizmetler otomatik uyarlansın.</p>
 
           <div class="form-stack">
+            <div>
+              <label>Sektör Hazır Paketi</label>
+              <select id="bSectorPreset" onchange="applySectorPreset(this.value)" style="background:#161b26; cursor:pointer;"></select>
+            </div>
+
             <div>
               <label>Şablon Seç (5 Hazır Tasarım)</label>
               <div class="template-pills" id="templatePills">
@@ -662,32 +756,148 @@
   <div id="toast" class="toast">Kopyalandı!</div>
 
   <script>
+    const SECTOR_PRESETS = {
+      'Berber': {
+        tag: 'Erkek Kuaförü & Bakım',
+        slogan: 'Modern kesim, kişisel bakım ve randevulu hizmet anlayışı.',
+        services: 'Saç Kesimi, Sakal Tasarımı, Cilt Bakımı, Damat Tıraşı',
+        hours: 'Her Gün 09:00 - 21:00',
+        ctaText: 'WhatsApp Randevu',
+        waText: 'Merhaba, saç/sakal kesimi için randevu almak istiyorum.',
+        hero: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80'
+      },
+      'Evden Eve Nakliyat': {
+        tag: 'Sigortalı & Asansörlü Taşımacılık',
+        slogan: 'Samsun ve tüm Türkiye\'ye güvenilir, sigortalı ve hızlı evden eve nakliyat.',
+        services: 'Asansörlü Taşıma, Şehir İçi Nakliyat, Şehirler Arası, Profesyonel Paketleme',
+        hours: '7/24 Kesintisiz Hizmet',
+        ctaText: 'Ücretsiz Fiyat Teklifi Al',
+        waText: 'Merhaba, evden eve nakliyat için fiyat teklifi almak istiyorum.',
+        hero: 'https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1200&q=80'
+      },
+      'Kadın Kuaförü': {
+        tag: 'Saç Tasarım & Güzellik',
+        slogan: 'Tarzınızı yansıtan profesyonel renklendirme, kesim ve bakım dokunuşları.',
+        services: 'Ombre & Sombre, Profesyonel Kesim, Keratin Bakım, Gelin Saçı & Makyaj',
+        hours: 'Salı - Pazar 09:00 - 20:00',
+        ctaText: 'WhatsApp Randevu',
+        waText: 'Merhaba, kuaför hizmetleriniz için randevu almak istiyorum.',
+        hero: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80'
+      },
+      'Oto Detailing': {
+        tag: 'Oto Kuaför & Boya Koruma',
+        slogan: 'Aracınıza ilk günkü parlaklığını kazandıran detaylı temizlik ve seramik kaplama.',
+        services: 'Seramik Kaplama, Pasta Cila, Detaylı İç Temizlik, PPF Kaplama',
+        hours: 'Pazartesi - Cumartesi 08:30 - 19:30',
+        ctaText: 'Fiyat & Randevu Al',
+        waText: 'Merhaba, aracım için detailing/temizlik fiyat bilgisi alabilir miyim?',
+        hero: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1200&q=80'
+      },
+      'Güzellik Merkezi': {
+        tag: 'Cilt Bakımı & Estetik',
+        slogan: 'Uzman kadromuz ve yeni nesil cihazlarımızla cildinize hak ettiği özeni gösterin.',
+        services: 'Hydrafacial Cilt Bakımı, Lazer Epilasyon, Protez Tırnak, Kaş Laminasyonu',
+        hours: 'Her Gün 09:30 - 20:00',
+        ctaText: 'WhatsApp Randevu',
+        waText: 'Merhaba, güzellik merkezi işlemleriniz hakkında bilgi ve randevu almak istiyorum.',
+        hero: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80'
+      },
+      'Kafe & Kahveci': {
+        tag: 'Özel Kahve & Tatlı',
+        slogan: 'Taze kavrulmuş nitelikli kahveler ve günlük el yapımı tatlılarla keyifli molalar.',
+        services: '3. Nesil Kahveler, El Yapımı Tatlılar, Soğuk İçecekler, Kahvaltı Tabağı',
+        hours: 'Her Gün 08:00 - 23:30',
+        ctaText: 'WhatsApp Sipariş / Rezervasyon',
+        waText: 'Merhaba, masa rezervasyonu / bilgi almak istiyorum.',
+        hero: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80'
+      },
+      'Diş Kliniği': {
+        tag: 'Ağız ve Diş Sağlığı',
+        slogan: 'Sağlıklı ve estetik gülüşler için modern teknolojiyle ağrısız diş hekimliği.',
+        services: 'İmplant Tedavisi, Diş Beyazlatma, Gülüş Tasarımı, Ortodonti',
+        hours: 'Pazartesi - Cumartesi 09:00 - 19:00',
+        ctaText: 'Hızlı Randevu Al',
+        waText: 'Merhaba, diş muayenesi için randevu oluşturmak istiyorum.',
+        hero: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80'
+      }
+    };
+
+    const SAMSUN_DISTRICTS = [
+      'Atakum', 'İlkadım', 'Canik', 'Tekkeköy', 'Bafra', 'Çarşamba',
+      'Terme', 'Vezirköprü', 'Havza', 'Kavak', 'Ladik', 'Alaçam',
+      '19 Mayıs', 'Ayvacık', 'Salıpazarı', 'Asarcık', 'Yakakent'
+    ];
+
+    let selectedSector = 'Berber';
+    let selectedLocation = 'Atakum, Samsun';
+    let currentBuilderSector = 'Berber';
     let currentTemplate = 'Modern Minimal';
     let uploadedPhotoUrl = '';
     let currentLeads = [];
 
-    const DEFAULT_HERO = 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80';
+    function initDropdowns() {
+      const sectorMenu = document.getElementById('sectorMenu');
+      const presetSelect = document.getElementById('bSectorPreset');
+      sectorMenu.innerHTML = '';
+      presetSelect.innerHTML = '';
 
-    const FALLBACK_LEADS = [
-      {
-        name: 'Kuzey Erkek Kuaförü',
-        address: 'Mimarsinan Mah. Atakum / Samsun',
-        phone: '0532 000 11 22',
-        rating: '4.9',
-        recommendedTemplate: 'Prestige Dark',
-        reason: 'Modern ve genç müşteri kitlesine hitap ettiği için koyu ve prestijli tema dikkat çeker.',
-        whatsappMessage: 'Merhaba Kuzey Erkek Kuaförü, Google Haritalar\'da yüksek puanınızı gördüm ancak web sitenizi bulamadım. İşletmenize özel mobilde tek tıkla randevu alınabilen şık bir site taslağı hazırladım, incelemek ister misiniz?'
-      },
-      {
-        name: 'Atakum Klasik Berber',
-        address: 'Yeni Mahalle, Atakum / Samsun',
-        phone: '0542 000 33 44',
-        rating: '4.7',
-        recommendedTemplate: 'Klasik Lüks',
-        reason: 'Köklü ve geleneksel berber havasını sıcak tonlarla en iyi bu şablon yansıtır.',
-        whatsappMessage: 'Merhaba, Atakum Klasik Berber için özel bir web sitesi önizlemesi hazırladım. Müşterilerinizin sizi Google\'da bulup tek tıkla yol tarifi ve randevu alabilmesi için linki paylaşabilir miyim?'
+      Object.keys(SECTOR_PRESETS).forEach(sec => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dropdown-item' + (sec === selectedSector ? ' selected' : '');
+        btn.textContent = sec;
+        btn.onclick = () => selectSectorOption(sec);
+        sectorMenu.appendChild(btn);
+
+        const opt = document.createElement('option');
+        opt.value = sec;
+        opt.textContent = sec;
+        presetSelect.appendChild(opt);
+      });
+
+      const locationMenu = document.getElementById('locationMenu');
+      locationMenu.innerHTML = '';
+      SAMSUN_DISTRICTS.forEach(dist => {
+        const fullLoc = `${dist}, Samsun`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dropdown-item' + (fullLoc === selectedLocation ? ' selected' : '');
+        btn.textContent = dist;
+        btn.onclick = () => selectLocationOption(fullLoc);
+        locationMenu.appendChild(btn);
+      });
+    }
+
+    function toggleDropdown(id) {
+      const target = document.getElementById(id);
+      const isOpen = target.classList.contains('open');
+      document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open'));
+      if (!isOpen) target.classList.add('open');
+    }
+
+    function selectSectorOption(sec) {
+      selectedSector = sec;
+      document.getElementById('sectorSelectedText').textContent = sec;
+      document.querySelectorAll('#sectorMenu .dropdown-item').forEach(el => {
+        el.classList.toggle('selected', el.textContent === sec);
+      });
+      document.getElementById('sectorDropdown').classList.remove('open');
+    }
+
+    function selectLocationOption(fullLoc) {
+      selectedLocation = fullLoc;
+      document.getElementById('locationSelectedText').textContent = fullLoc;
+      document.querySelectorAll('#locationMenu .dropdown-item').forEach(el => {
+        el.classList.toggle('selected', `${el.textContent}, Samsun` === fullLoc);
+      });
+      document.getElementById('locationDropdown').classList.remove('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-dropdown')) {
+        document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open'));
       }
-    ];
+    });
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -704,10 +914,6 @@
       if (tab === 'builder') renderPreview();
     }
 
-    function setSector(val) {
-      document.getElementById('sectorInput').value = val;
-    }
-
     function setBanner(type, html) {
       const el = document.getElementById('statusBanner');
       el.className = 'status-banner ' + type;
@@ -715,24 +921,16 @@
     }
 
     async function findLeads() {
-      const sector = document.getElementById('sectorInput').value.trim();
-      const location = document.getElementById('locationInput').value.trim();
       const btn = document.getElementById('searchBtn');
-
-      if (!sector || !location) {
-        showToast('Lütfen sektör ve konum girin.');
-        return;
-      }
-
       btn.disabled = true;
       btn.textContent = 'Gemini AI Tarıyor...';
-      setBanner('info', '<span>Google Arama ile web sitesi olmayan gerçek işletmeler taranıyor, birkaç saniye sürebilir...</span>');
+      setBanner('info', `<span><strong>${selectedLocation}</strong> bölgesindeki <strong>${selectedSector}</strong> işletmeleri taranıyor...</span>`);
 
       try {
         const res = await fetch('/api/find-leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sector, location })
+          body: JSON.stringify({ sector: selectedSector, location: selectedLocation })
         });
 
         const data = await res.json();
@@ -746,21 +944,11 @@
         }
         renderLeads();
       } catch (err) {
-        setBanner(
-          'warn',
-          `<span>Canlı API bağlantısı kurulamadı (${err.message}). Dosyayı Vercel'e yükleyip GEMINI_API_KEY eklediğinizde gerçek aramalar çalışır.</span>
-           <button class="btn btn-ghost" style="padding:6px 12px; font-size:0.8rem;" onclick="loadDemoLeads()">Örnek Veriyle Test Et</button>`
-        );
+        setBanner('warn', `<span>Canlı API hatası: ${err.message}</span>`);
       } finally {
         btn.disabled = false;
         btn.textContent = 'İşletmeleri Bul & Analiz Et';
       }
-    }
-
-    function loadDemoLeads() {
-      currentLeads = FALLBACK_LEADS;
-      setBanner('info', '<span>Örnek veriler yüklendi. Kartlardan "Hızlı Demo Oluştur" butonunu test edebilirsiniz.</span>');
-      renderLeads();
     }
 
     function cleanPhoneForWhatsApp(phone) {
@@ -807,16 +995,28 @@
       });
     }
 
+    function applySectorPreset(sectorKey) {
+      const preset = SECTOR_PRESETS[sectorKey] || SECTOR_PRESETS['Berber'];
+      currentBuilderSector = sectorKey;
+      uploadedPhotoUrl = '';
+      document.getElementById('bSectorPreset').value = sectorKey;
+      document.getElementById('bSector').value = preset.tag;
+      document.getElementById('bSlogan').value = preset.slogan;
+      document.getElementById('bServices').value = preset.services;
+      document.getElementById('bHours').value = preset.hours;
+      renderPreview();
+    }
+
     function createQuickDemo(idx) {
       const lead = currentLeads[idx];
       if (!lead) return;
+      applySectorPreset(selectedSector);
       document.getElementById('bName').value = lead.name || '';
-      document.getElementById('bSector').value = document.getElementById('sectorInput').value || 'Yerel İşletme';
       document.getElementById('bPhone').value = lead.phone && lead.phone !== 'Belirtilmemiş' ? lead.phone : '0555 000 00 00';
-      document.getElementById('bAddress').value = lead.address || '';
+      document.getElementById('bAddress').value = lead.address || selectedLocation;
       selectTemplate(lead.recommendedTemplate || 'Modern Minimal');
       switchTab('builder');
-      showToast('İşletme bilgileri canlı demoya aktarıldı!');
+      showToast(`${selectedSector} demosu hazırlandı!`);
     }
 
     function openWhatsApp(idx) {
@@ -873,18 +1073,19 @@
     }
 
     function renderPreview() {
+      const preset = SECTOR_PRESETS[currentBuilderSector] || SECTOR_PRESETS['Berber'];
       const name = document.getElementById('bName').value.trim() || 'İşletme Adı';
-      const sector = document.getElementById('bSector').value.trim() || 'Hizmet';
+      const sector = document.getElementById('bSector').value.trim() || preset.tag;
       const slogan = document.getElementById('bSlogan').value.trim() || '';
       const phone = document.getElementById('bPhone').value.trim() || '';
       const address = document.getElementById('bAddress').value.trim() || '';
       const hours = document.getElementById('bHours').value.trim() || '';
       const servicesRaw = document.getElementById('bServices').value.trim();
       const services = servicesRaw ? servicesRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
-      const heroImg = uploadedPhotoUrl || DEFAULT_HERO;
+      const heroImg = uploadedPhotoUrl || preset.hero;
 
       const waDigits = cleanPhoneForWhatsApp(phone);
-      const waLink = `https://wa.me/${waDigits}?text=${encodeURIComponent('Merhaba, bilgi ve randevu almak istiyorum.')}`;
+      const waLink = `https://wa.me/${waDigits}?text=${encodeURIComponent(preset.waText)}`;
       const telLink = `tel:${phone.replace(/\s+/g, '')}`;
       const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' ' + address)}`;
 
@@ -899,7 +1100,7 @@
               <h2 class="site-title">${escapeHtml(name)}</h2>
               <p class="site-slogan">${escapeHtml(slogan)}</p>
               <div class="site-cta-row">
-                <a href="${waLink}" target="_blank" class="site-cta cta-main">WhatsApp Randevu</a>
+                <a href="${waLink}" target="_blank" class="site-cta cta-main">${escapeHtml(preset.ctaText)}</a>
                 <a href="${telLink}" class="site-cta cta-sub">Hemen Ara</a>
               </div>
             </div>
@@ -936,6 +1137,7 @@
     function copyCustomerLink() {
       const params = new URLSearchParams({
         demo: '1',
+        preset: currentBuilderSector,
         tpl: currentTemplate,
         name: document.getElementById('bName').value.trim(),
         sector: document.getElementById('bSector').value.trim(),
@@ -959,10 +1161,15 @@
         .replace(/"/g, '&quot;');
     }
 
+    initDropdowns();
+
     (function initFromUrl() {
       const params = new URLSearchParams(window.location.search);
       if (params.get('demo') === '1') {
         document.body.classList.add('customer-mode');
+        if (params.get('preset') && SECTOR_PRESETS[params.get('preset')]) {
+          applySectorPreset(params.get('preset'));
+        }
         if (params.get('name')) document.getElementById('bName').value = params.get('name');
         if (params.get('sector')) document.getElementById('bSector').value = params.get('sector');
         if (params.get('slogan')) document.getElementById('bSlogan').value = params.get('slogan');
