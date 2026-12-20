@@ -32,6 +32,131 @@
       line-height: 1.5;
     }
 
+    /* AUTH GATE (GİRİŞ EKRANI) */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.25), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.16), transparent 40%),
+        #090c12;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-radius: 26px;
+      padding: 32px 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .auth-head { text-align: center; }
+    .auth-head .brand-icon { margin: 0 auto 12px; width: 46px; height: 46px; font-size: 1.25rem; border-radius: 15px; }
+    .auth-head h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .auth-head p { font-size: 0.86rem; color: var(--text-muted); margin-top: 4px; }
+
+    .auth-error {
+      display: none;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      color: #fca5a5;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      text-align: center;
+    }
+
+    .auth-error.show { display: block; }
+
+    /* MODAL (KULLANICI OLUŞTUR) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #121620;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .user-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .user-row {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* ADMIN TOPBAR */
     .topbar {
       position: sticky;
@@ -41,11 +166,11 @@
       -webkit-backdrop-filter: blur(22px);
       background: rgba(11, 14, 20, 0.78);
       border-bottom: 1px solid var(--glass-border);
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -70,6 +195,23 @@
       box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
     }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .session-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+
     .nav-tabs {
       display: flex;
       background: var(--glass-bg);
@@ -83,9 +225,9 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -144,7 +286,7 @@
       margin-bottom: 6px;
     }
 
-    input[type="text"], textarea, select {
+    input[type="text"], input[type="password"], textarea, select {
       width: 100%;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--glass-border);
@@ -157,7 +299,7 @@
       transition: border-color 0.2s, background 0.2s;
     }
 
-    input[type="text"]:focus, textarea:focus, select:focus {
+    input[type="text"]:focus, input[type="password"]:focus, textarea:focus, select:focus {
       border-color: rgba(255, 255, 255, 0.42);
       background: rgba(255, 255, 255, 0.09);
     }
@@ -276,11 +418,19 @@
       height: 46px;
     }
 
+    .btn-sm {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: #ffffff; color: #0b0e14; }
     .btn-primary:hover { opacity: 0.92; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-whatsapp { background: #22c55e; color: #052e16; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
     .btn-ghost {
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-main);
@@ -494,6 +644,7 @@
     }
 
     /* FULLSCREEN CUSTOMER MODE */
+    body.customer-mode #authGate,
     body.customer-mode .topbar,
     body.customer-mode #adminView,
     body.customer-mode .builder-sidebar,
@@ -511,9 +662,7 @@
       border-radius: 0; width: 100% !important; border: none !important; max-height: none; min-height: 100vh; box-shadow: none;
     }
 
-    /* =======================================================
-       PREMIUM AGENCY DEMO SITE STYLES
-       ======================================================= */
+    /* PREMIUM AGENCY DEMO SITE STYLES */
     .site-root {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       min-height: 100%;
@@ -535,484 +684,217 @@
       -webkit-backdrop-filter: blur(18px);
     }
 
-    .site-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .site-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .site-monogram {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      font-weight: 800; font-size: 0.95rem; flex-shrink: 0;
     }
+    .site-brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .site-brand-name { font-weight: 800; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+    .site-live-status { font-size: 0.7rem; display: inline-flex; align-items: center; gap: 5px; opacity: 0.78; font-weight: 600; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
+    .site-nav-call { text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
 
-    .site-brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .site-brand-name {
-      font-weight: 800;
-      font-size: 0.92rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.2;
-    }
-
-    .site-live-status {
-      font-size: 0.7rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      opacity: 0.78;
-      font-weight: 600;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
-    }
-
-    .site-nav-call {
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: transform 0.15s;
-    }
-
-    .site-nav-call:active { transform: scale(0.96); }
-
-    /* HERO */
     .site-hero {
-      position: relative;
-      padding: 64px 24px 36px;
-      min-height: 360px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      background-size: cover;
-      background-position: center;
+      position: relative; padding: 64px 24px 36px; min-height: 360px; display: flex;
+      flex-direction: column; justify-content: flex-end; background-size: cover; background-position: center;
     }
-
-    .site-hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.52) 48%, rgba(0,0,0,0.9) 100%);
-    }
-
-    .site-hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 820px;
-      margin: 0 auto;
-      width: 100%;
-      color: #ffffff;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .site-tag {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
+    .site-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.52) 48%, rgba(0,0,0,0.9) 100%); }
+    .site-hero-inner { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; width: 100%; color: #ffffff; }
+    .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .site-tag { padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
     .hero-rating {
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fde047;
+      background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24); padding: 5px 11px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; color: #fde047;
     }
-
-    .site-title {
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-    }
-
-    .site-slogan {
-      font-size: 0.98rem;
-      opacity: 0.9;
-      max-width: 560px;
-      line-height: 1.55;
-    }
-
-    .site-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
+    .site-title { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .site-slogan { font-size: 0.98rem; opacity: 0.9; max-width: 560px; line-height: 1.55; }
+    .site-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .site-cta {
-      text-decoration: none;
-      padding: 13px 20px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      text-decoration: none; padding: 13px 20px; border-radius: 14px; font-weight: 700; font-size: 0.88rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
 
-    .site-cta:hover { opacity: 0.93; transform: translateY(-1px); }
-
-    /* TRUST STRIP */
-    .site-trust {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 18px 20px;
-      max-width: 920px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .trust-item {
-      padding: 14px 10px;
-      border-radius: 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
+    .site-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 18px 20px; max-width: 920px; margin: 0 auto; width: 100%; }
+    .trust-item { padding: 14px 10px; border-radius: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .trust-val { font-weight: 800; font-size: 0.94rem; line-height: 1.2; }
     .trust-lbl { font-size: 0.72rem; opacity: 0.72; font-weight: 500; }
 
-    /* CONTENT WRAPPER */
-    .site-body {
-      max-width: 920px;
-      margin: 0 auto;
-      width: 100%;
-      padding: 10px 20px 96px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
+    .site-body { max-width: 920px; margin: 0 auto; width: 100%; padding: 10px 20px 96px; display: flex; flex-direction: column; gap: 32px; }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+    .sec-head h3 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; }
+    .sec-head span { font-size: 0.76rem; font-weight: 600; opacity: 0.65; }
 
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 8px;
-    }
-
-    .sec-head h3 {
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .sec-head span {
-      font-size: 0.76rem;
-      font-weight: 600;
-      opacity: 0.65;
-    }
-
-    /* SERVICES GRID */
-    .site-services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-
-    .site-service-card {
-      padding: 16px;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .site-service-card:hover { transform: translateY(-2px); }
-
-    .svc-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .site-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .site-service-card { padding: 16px; border-radius: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; text-decoration: none; color: inherit; }
+    .svc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .svc-name { font-weight: 700; font-size: 0.94rem; }
-    .svc-pill {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      opacity: 0.85;
-    }
+    .svc-pill { font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; opacity: 0.85; }
+    .svc-action { font-size: 0.76rem; font-weight: 700; opacity: 0.72; }
 
-    .svc-action {
-      font-size: 0.76rem;
-      font-weight: 700;
-      opacity: 0.72;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .site-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .gallery-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; }
 
-    /* GALLERY */
-    .site-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .gallery-img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-    }
-
-    /* REVIEWS */
-    .site-reviews {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-
-    .review-card {
-      padding: 16px;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .site-reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .review-card { padding: 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; }
     .review-stars { color: #f59e0b; font-size: 0.85rem; letter-spacing: 1px; }
     .review-text { font-size: 0.86rem; line-height: 1.5; opacity: 0.88; }
     .review-author { font-size: 0.78rem; font-weight: 700; opacity: 0.7; }
 
-    /* CONTACT & MAP */
-    .site-info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-    }
-
-    .site-info-box {
-      padding: 16px;
-      border-radius: 16px;
-      font-size: 0.86rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .info-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 700;
-      opacity: 0.6;
-    }
-
+    .site-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .site-info-box { padding: 16px; border-radius: 16px; font-size: 0.86rem; display: flex; flex-direction: column; gap: 6px; }
+    .info-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; opacity: 0.6; }
     .info-val { font-weight: 700; font-size: 0.92rem; }
+    .map-btn { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 0.82rem; }
+    .site-footer { text-align: center; font-size: 0.75rem; opacity: 0.55; padding-top: 8px; }
 
-    .map-btn {
-      margin-top: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-
-    .site-footer {
-      text-align: center;
-      font-size: 0.75rem;
-      opacity: 0.55;
-      padding-top: 8px;
-    }
-
-    /* STICKY BOTTOM BAR */
     .sticky-bar {
-      position: sticky;
-      bottom: 14px;
-      z-index: 40;
-      margin: 0 16px 14px;
-      padding: 8px;
-      border-radius: 18px;
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 8px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      position: sticky; bottom: 14px; z-index: 40; margin: 0 16px 14px; padding: 8px; border-radius: 18px;
+      display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px; backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
     }
+    .sticky-btn { text-decoration: none; padding: 12px 14px; border-radius: 12px; font-weight: 700; font-size: 0.84rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px; }
 
-    .sticky-btn {
-      text-decoration: none;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* ================= 5 PREMIUM THEMES ================= */
-
-    /* 1. MODERN MINIMAL */
+    /* 5 THEMES */
     .tpl-minimal { background: #f8fafc; color: #0f172a; }
     .tpl-minimal .site-nav { background: rgba(248, 250, 252, 0.86); border-bottom: 1px solid #e2e8f0; color: #0f172a; }
-    .tpl-minimal .site-monogram { background: #0f172a; color: #fff; }
-    .tpl-minimal .site-nav-call { background: #0f172a; color: #fff; }
+    .tpl-minimal .site-monogram, .tpl-minimal .site-nav-call, .tpl-minimal .sticky-wa { background: #0f172a; color: #fff; }
     .tpl-minimal .site-tag { background: rgba(255,255,255,0.22); backdrop-filter: blur(8px); color: #fff; }
     .tpl-minimal .cta-main { background: #ffffff; color: #0f172a; }
     .tpl-minimal .cta-sub { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); color: #fff; }
-    .tpl-minimal .trust-item, .tpl-minimal .site-service-card, .tpl-minimal .review-card, .tpl-minimal .site-info-box {
-      background: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
-    .tpl-minimal .svc-pill { background: #f1f5f9; color: #334155; }
+    .tpl-minimal .trust-item, .tpl-minimal .site-service-card, .tpl-minimal .review-card, .tpl-minimal .site-info-box { background: #ffffff; border: 1px solid #e2e8f0; }
+    .tpl-minimal .svc-pill, .tpl-minimal .sticky-call { background: #f1f5f9; color: #0f172a; }
     .tpl-minimal .sticky-bar { background: rgba(255,255,255,0.92); border: 1px solid #e2e8f0; }
-    .tpl-minimal .sticky-call { background: #f1f5f9; color: #0f172a; }
-    .tpl-minimal .sticky-wa { background: #0f172a; color: #fff; }
 
-    /* 2. KLASİK LÜKS */
     .tpl-classic { background: #faf6f0; color: #2a2118; }
     .tpl-classic .site-title, .tpl-classic .sec-head h3 { font-family: 'Playfair Display', serif; }
     .tpl-classic .site-nav { background: rgba(250, 246, 240, 0.9); border-bottom: 1px solid #e6d8c5; color: #2a2118; }
     .tpl-classic .site-monogram { background: #a87c43; color: #fff; font-family: 'Playfair Display', serif; }
     .tpl-classic .site-nav-call { background: #2a2118; color: #faf6f0; }
-    .tpl-classic .site-tag { background: #b48a54; color: #fff; }
-    .tpl-classic .cta-main { background: #b48a54; color: #fff; }
+    .tpl-classic .site-tag, .tpl-classic .cta-main, .tpl-classic .sticky-wa { background: #b48a54; color: #fff; }
     .tpl-classic .cta-sub { background: rgba(255,255,255,0.9); color: #2a2118; }
-    .tpl-classic .trust-item, .tpl-classic .site-service-card, .tpl-classic .review-card, .tpl-classic .site-info-box {
-      background: #fffdf9; border: 1px solid #e6d8c5;
-    }
+    .tpl-classic .trust-item, .tpl-classic .site-service-card, .tpl-classic .review-card, .tpl-classic .site-info-box { background: #fffdf9; border: 1px solid #e6d8c5; }
     .tpl-classic .svc-pill { background: #f4eadc; color: #8c622e; }
     .tpl-classic .sticky-bar { background: rgba(42, 33, 24, 0.92); border: 1px solid rgba(180, 138, 84, 0.35); }
     .tpl-classic .sticky-call { background: rgba(255,255,255,0.12); color: #faf6f0; }
-    .tpl-classic .sticky-wa { background: #b48a54; color: #fff; }
 
-    /* 3. PRESTIGE DARK */
     .tpl-dark { background: #090b10; color: #f3f4f6; }
     .tpl-dark .site-nav { background: rgba(9, 11, 16, 0.85); border-bottom: 1px solid #1f2433; color: #f3f4f6; }
     .tpl-dark .site-monogram { background: linear-gradient(135deg, #eab308, #ca8a04); color: #090b10; }
-    .tpl-dark .site-nav-call { background: #eab308; color: #090b10; }
-    .tpl-dark .site-tag { background: #eab308; color: #090b10; }
-    .tpl-dark .cta-main { background: #eab308; color: #090b10; }
+    .tpl-dark .site-nav-call, .tpl-dark .site-tag, .tpl-dark .cta-main, .tpl-dark .sticky-wa { background: #eab308; color: #090b10; }
     .tpl-dark .cta-sub { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff; }
-    .tpl-dark .trust-item, .tpl-dark .site-service-card, .tpl-dark .review-card, .tpl-dark .site-info-box {
-      background: #131722; border: 1px solid #22293a; color: #f3f4f6;
-    }
+    .tpl-dark .trust-item, .tpl-dark .site-service-card, .tpl-dark .review-card, .tpl-dark .site-info-box { background: #131722; border: 1px solid #22293a; color: #f3f4f6; }
     .tpl-dark .svc-pill { background: rgba(234, 179, 8, 0.16); color: #facc15; }
     .tpl-dark .sticky-bar { background: rgba(19, 23, 34, 0.92); border: 1px solid #2a3247; }
     .tpl-dark .sticky-call { background: #1f2638; color: #fff; }
-    .tpl-dark .sticky-wa { background: #eab308; color: #090b10; }
 
-    /* 4. HIZLI RANDEVU */
     .tpl-fast { background: #f0f9ff; color: #0c4a6e; }
     .tpl-fast .site-nav { background: rgba(240, 249, 255, 0.9); border-bottom: 1px solid #bae6fd; color: #0c4a6e; }
-    .tpl-fast .site-monogram { background: #0284c7; color: #fff; }
-    .tpl-fast .site-nav-call { background: #0284c7; color: #fff; }
-    .tpl-fast .site-tag { background: #0284c7; color: #fff; }
-    .tpl-fast .cta-main { background: #16a34a; color: #fff; }
-    .tpl-fast .cta-sub { background: #0284c7; color: #fff; }
-    .tpl-fast .trust-item, .tpl-fast .site-service-card, .tpl-fast .review-card, .tpl-fast .site-info-box {
-      background: #ffffff; border: 1px solid #bae6fd; color: #0f172a;
-    }
+    .tpl-fast .site-monogram, .tpl-fast .site-nav-call, .tpl-fast .site-tag, .tpl-fast .cta-sub, .tpl-fast .sticky-call { background: #0284c7; color: #fff; }
+    .tpl-fast .cta-main, .tpl-fast .sticky-wa { background: #16a34a; color: #fff; }
+    .tpl-fast .trust-item, .tpl-fast .site-service-card, .tpl-fast .review-card, .tpl-fast .site-info-box { background: #ffffff; border: 1px solid #bae6fd; color: #0f172a; }
     .tpl-fast .svc-pill { background: #e0f2fe; color: #0369a1; }
     .tpl-fast .sticky-bar { background: rgba(255,255,255,0.94); border: 1px solid #bae6fd; }
-    .tpl-fast .sticky-call { background: #0284c7; color: #fff; }
-    .tpl-fast .sticky-wa { background: #16a34a; color: #fff; }
 
-    /* 5. SICAK BUTİK */
     .tpl-boutique { background: #fff7f5; color: #3d2420; }
     .tpl-boutique .site-title, .tpl-boutique .sec-head h3 { font-family: 'Playfair Display', serif; }
     .tpl-boutique .site-nav { background: rgba(255, 247, 245, 0.9); border-bottom: 1px solid #f4d5cc; color: #3d2420; }
-    .tpl-boutique .site-monogram { background: #d46b4b; color: #fff; font-family: 'Playfair Display', serif; }
-    .tpl-boutique .site-nav-call { background: #d46b4b; color: #fff; }
-    .tpl-boutique .site-tag { background: #d46b4b; color: #fff; }
-    .tpl-boutique .cta-main { background: #d46b4b; color: #fff; }
+    .tpl-boutique .site-monogram, .tpl-boutique .site-nav-call, .tpl-boutique .site-tag, .tpl-boutique .cta-main, .tpl-boutique .sticky-wa { background: #d46b4b; color: #fff; }
     .tpl-boutique .cta-sub { background: rgba(255,255,255,0.92); color: #3d2420; }
-    .tpl-boutique .trust-item, .tpl-boutique .site-service-card, .tpl-boutique .review-card, .tpl-boutique .site-info-box {
-      background: #ffffff; border: 1px solid #f4d5cc;
-    }
-    .tpl-boutique .svc-pill { background: #fdebe6; color: #b85335; }
+    .tpl-boutique .trust-item, .tpl-boutique .site-service-card, .tpl-boutique .review-card, .tpl-boutique .site-info-box { background: #ffffff; border: 1px solid #f4d5cc; }
+    .tpl-boutique .svc-pill, .tpl-boutique .sticky-call { background: #fdebe6; color: #3d2420; }
     .tpl-boutique .sticky-bar { background: rgba(255, 255, 255, 0.94); border: 1px solid #f4d5cc; }
-    .tpl-boutique .sticky-call { background: #fdebe6; color: #3d2420; }
-    .tpl-boutique .sticky-wa { background: #d46b4b; color: #fff; }
 
     .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: rgba(255, 255, 255, 0.96);
-      color: #0b0e14;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 999;
+      position: fixed; bottom: 24px; right: 24px; background: rgba(255, 255, 255, 0.96); color: #0b0e14;
+      padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35); opacity: 0; transform: translateY(12px);
+      pointer-events: none; transition: all 0.25s ease; z-index: 999;
     }
-
     .toast.show { opacity: 1; transform: translateY(0); }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
+  <!-- GİRİŞ EKRANI -->
+  <div id="authGate" class="auth-overlay">
+    <form class="auth-card" onsubmit="handleLogin(event)">
+      <div class="auth-head">
+        <div class="brand-icon">D</div>
+        <h1>DemoCraft Studio</h1>
+        <p>Devam etmek için yetkili hesabınızla giriş yapın.</p>
+      </div>
+      <div id="authError" class="auth-error"></div>
+      <div>
+        <label>Kullanıcı Adı</label>
+        <input type="text" id="loginUser" placeholder="Kullanıcı adınız" required autocomplete="username" />
+      </div>
+      <div>
+        <label>Şifre</label>
+        <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Giriş Yap</button>
+    </form>
+  </div>
+
+  <!-- KULLANICI OLUŞTURMA MODALI (SADECE ADMIN) -->
+  <div id="userModal" class="modal-backdrop" onclick="if(event.target===this) closeUserModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-size:1.15rem; font-weight:700;">Kullanıcı Oluştur & Yönet</h2>
+          <p style="font-size:0.8rem; color:var(--text-muted);">Süreli hesap oluştur, özel giriş linkini arkadaşına at.</p>
+        </div>
+        <button class="modal-close" onclick="closeUserModal()">×</button>
+      </div>
+
+      <div class="form-stack">
+        <div>
+          <label>Kullanıcı Adı</label>
+          <input type="text" id="newUsername" placeholder="Örn: ahmet55" />
+        </div>
+        <div>
+          <label>Şifre</label>
+          <input type="text" id="newPassword" placeholder="Örn: 123456" />
+        </div>
+        <div>
+          <label>Üyelik Süresi</label>
+          <select id="newDuration" style="background:#191f2e; cursor:pointer;">
+            <option value="3600000">1 Saat</option>
+            <option value="86400000" selected>1 Gün</option>
+            <option value="604800000">1 Hafta</option>
+            <option value="2592000000">1 Ay</option>
+          </select>
+        </div>
+        <button class="btn btn-accent" onclick="createUser()">Kullanıcı Oluştur</button>
+      </div>
+
+      <div style="border-top:1px solid var(--glass-border); padding-top:14px;">
+        <label>Oluşturulan Kullanıcılar</label>
+        <div id="userList" class="user-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÜST MENÜ -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">D</div>
       <span>DemoCraft Studio</span>
     </div>
+
     <nav class="nav-tabs">
       <button class="nav-tab active" id="tabAdmin" onclick="switchTab('admin')">AI Satış Asistanı</button>
       <button class="nav-tab" id="tabBuilder" onclick="switchTab('builder')">Canlı Demo Oluşturucu</button>
     </nav>
+
+    <div class="topbar-right">
+      <span id="sessionInfo" class="session-pill hidden"></span>
+      <button id="btnCreateUser" class="btn btn-accent btn-sm hidden" onclick="openUserModal()">+ Kullanıcı Oluştur</button>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Çıkış Yap</button>
+    </div>
   </header>
 
   <main class="container">
@@ -1144,6 +1026,209 @@
   <div id="toast" class="toast">Kopyalandı!</div>
 
   <script>
+    /* ================= AUTH & USER MANAGEMENT ================= */
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'samsun55';
+    const USERS_KEY = 'democraft_users_v1';
+    const SESSION_KEY = 'democraft_session_v1';
+
+    function encodeToken(obj) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+    }
+
+    function decodeToken(str) {
+      try {
+        return JSON.parse(decodeURIComponent(escape(atob(str))));
+      } catch {
+        return null;
+      }
+    }
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveUsers(list) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(list));
+    }
+
+    function formatRemaining(expMs) {
+      const diff = expMs - Date.now();
+      if (diff <= 0) return 'Süresi Doldu';
+      const mins = Math.floor(diff / 60000);
+      const hrs = Math.floor(mins / 60);
+      const days = Math.floor(hrs / 24);
+      if (days >= 1) return `${days} gün ${hrs % 24} saat`;
+      if (hrs >= 1) return `${hrs} saat ${mins % 60} dk`;
+      return `${Math.max(1, mins)} dk`;
+    }
+
+    function importInviteFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const invite = params.get('invite');
+      if (!invite) return;
+      const data = decodeToken(invite);
+      if (!data || !data.u || !data.p || !data.exp) return;
+
+      const users = getUsers().filter(x => x.u !== data.u);
+      users.push(data);
+      saveUsers(users);
+
+      document.getElementById('loginUser').value = data.u;
+      showToast('Hesabınız cihaza tanımlandı, şifrenizle giriş yapın.');
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+      const errEl = document.getElementById('authError');
+      errEl.classList.remove('show');
+
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ u, role: 'admin', exp: null }));
+        applyAuthUI();
+        return;
+      }
+
+      const found = getUsers().find(x => x.u === u && x.p === p);
+      if (!found) {
+        errEl.textContent = 'Kullanıcı adı veya şifre hatalı.';
+        errEl.classList.add('show');
+        return;
+      }
+
+      if (Date.now() > found.exp) {
+        errEl.textContent = 'Üyelik süreniz dolmuştur. Yönetici ile iletişime geçin.';
+        errEl.classList.add('show');
+        return;
+      }
+
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ u: found.u, role: 'user', exp: found.exp }));
+      applyAuthUI();
+    }
+
+    function applyAuthUI() {
+      if (document.body.classList.contains('customer-mode')) return;
+
+      const raw = localStorage.getItem(SESSION_KEY);
+      const gate = document.getElementById('authGate');
+      const btnCreate = document.getElementById('btnCreateUser');
+      const infoPill = document.getElementById('sessionInfo');
+
+      if (!raw) {
+        gate.classList.remove('hidden');
+        return;
+      }
+
+      const session = JSON.parse(raw);
+      if (session.role === 'user' && session.exp && Date.now() > session.exp) {
+        logout('Üyelik süreniz doldu.');
+        return;
+      }
+
+      gate.classList.add('hidden');
+      infoPill.classList.remove('hidden');
+
+      if (session.role === 'admin') {
+        btnCreate.classList.remove('hidden');
+        infoPill.textContent = 'Admin';
+      } else {
+        btnCreate.classList.add('hidden');
+        infoPill.textContent = `${session.u} • Kalan: ${formatRemaining(session.exp)}`;
+      }
+    }
+
+    function logout(msg) {
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById('loginPass').value = '';
+      document.getElementById('authGate').classList.remove('hidden');
+      if (msg) {
+        const errEl = document.getElementById('authError');
+        errEl.textContent = msg;
+        errEl.classList.add('show');
+      }
+    }
+
+    function openUserModal() {
+      renderUserList();
+      document.getElementById('userModal').classList.add('open');
+    }
+
+    function closeUserModal() {
+      document.getElementById('userModal').classList.remove('open');
+    }
+
+    function createUser() {
+      const u = document.getElementById('newUsername').value.trim();
+      const p = document.getElementById('newPassword').value.trim();
+      const dur = Number(document.getElementById('newDuration').value);
+
+      if (!u || !p) {
+        showToast('Kullanıcı adı ve şifre girin.');
+        return;
+      }
+      if (u === ADMIN_USER) {
+        showToast('Admin kullanıcı adı kullanılamaz.');
+        return;
+      }
+
+      const users = getUsers().filter(x => x.u !== u);
+      users.unshift({ u, p, exp: Date.now() + dur });
+      saveUsers(users);
+
+      document.getElementById('newUsername').value = '';
+      document.getElementById('newPassword').value = '';
+      renderUserList();
+      showToast(`${u} kullanıcısı oluşturuldu!`);
+    }
+
+    function copyUserInvite(u) {
+      const user = getUsers().find(x => x.u === u);
+      if (!user) return;
+      const token = encodeToken(user);
+      const url = `${window.location.origin}${window.location.pathname}?invite=${encodeURIComponent(token)}`;
+      const text = `Giriş Linki: ${url}\nKullanıcı Adı: ${user.u}\nŞifre: ${user.p}`;
+      navigator.clipboard.writeText(text);
+      showToast('Giriş linki ve bilgileri kopyalandı!');
+    }
+
+    function deleteUser(u) {
+      saveUsers(getUsers().filter(x => x.u !== u));
+      renderUserList();
+      showToast('Kullanıcı silindi.');
+    }
+
+    function renderUserList() {
+      const container = document.getElementById('userList');
+      const users = getUsers();
+      if (users.length === 0) {
+        container.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Henüz kullanıcı oluşturulmadı.</p>';
+        return;
+      }
+
+      container.innerHTML = users.map(user => `
+        <div class="user-row">
+          <div class="user-row-top">
+            <div>
+              <strong>${escapeHtml(user.u)}</strong>
+              <span style="font-size:0.8rem; color:var(--text-muted); margin-left:8px;">Şifre: ${escapeHtml(user.p)}</span>
+            </div>
+            <span class="badge badge-rating">${formatRemaining(user.exp)}</span>
+          </div>
+          <div class="user-row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="copyUserInvite('${escapeHtml(user.u)}')">Giriş Linkini Kopyala</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteUser('${escapeHtml(user.u)}')">Sil</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    setInterval(applyAuthUI, 30000);
+
+    /* ================= SECTOR PRESETS & APP LOGIC ================= */
     const SECTOR_PRESETS = {
       'Berber': {
         tag: 'Erkek Kuaförü & Bakım',
@@ -1153,11 +1238,7 @@
         ctaText: 'WhatsApp Randevu',
         waText: 'Merhaba, saç/sakal kesimi için randevu almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80',
-        trust: [
-          ['10+ Yıl', 'Ustalık Deneyimi'],
-          ['%100 Hijyen', 'Steril Ekipman'],
-          ['Randevulu', 'Beklemeden Hizmet']
-        ],
+        trust: [['10+ Yıl', 'Ustalık Deneyimi'], ['%100 Hijyen', 'Steril Ekipman'], ['Randevulu', 'Beklemeden Hizmet']],
         gallery: [
           'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80',
@@ -1176,11 +1257,7 @@
         ctaText: 'Ücretsiz Fiyat Teklifi',
         waText: 'Merhaba, evden eve nakliyat için ücretsiz ekspertiz ve fiyat teklifi almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1200&q=80',
-        trust: [
-          ['Sigortalı', 'Tam Güvence'],
-          ['Asansörlü', 'Hasarsız Taşıma'],
-          ['81 İle', 'Zamanında Teslim']
-        ],
+        trust: [['Sigortalı', 'Tam Güvence'], ['Asansörlü', 'Hasarsız Taşıma'], ['81 İle', 'Zamanında Teslim']],
         gallery: [
           'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80',
@@ -1199,11 +1276,7 @@
         ctaText: 'WhatsApp Randevu',
         waText: 'Merhaba, saç tasarım ve bakım hizmetleriniz için randevu almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
-        trust: [
-          ['Orijinal', '1. Sınıf Ürünler'],
-          ['Uzman Ekip', 'Renk & Kesim'],
-          ['VIP İlgi', 'Randevulu Sistem']
-        ],
+        trust: [['Orijinal', '1. Sınıf Ürünler'], ['Uzman Ekip', 'Renk & Kesim'], ['VIP İlgi', 'Randevulu Sistem']],
         gallery: [
           'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80',
@@ -1222,11 +1295,7 @@
         ctaText: 'Fiyat & Randevu Al',
         waText: 'Merhaba, aracım için detailing/seramik kaplama fiyat bilgisi alabilir miyim?',
         hero: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1200&q=80',
-        trust: [
-          ['Garantili', 'Seramik Koruma'],
-          ['Profesyonel', 'Alman Ürünleri'],
-          ['Aynı Gün', 'Hızlı Teslimat']
-        ],
+        trust: [['Garantili', 'Seramik Koruma'], ['Profesyonel', 'Alman Ürünleri'], ['Aynı Gün', 'Hızlı Teslimat']],
         gallery: [
           'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&q=80',
@@ -1245,11 +1314,7 @@
         ctaText: 'Ücretsiz Ön Görüşme',
         waText: 'Merhaba, güzellik merkezi işlemleriniz hakkında bilgi ve randevu almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80',
-        trust: [
-          ['Onaylı', 'Yeni Nesil Cihaz'],
-          ['Uzman', 'Estetisyen Kadro'],
-          ['Steril', 'Hijyenik Ortam']
-        ],
+        trust: [['Onaylı', 'Yeni Nesil Cihaz'], ['Uzman', 'Estetisyen Kadro'], ['Steril', 'Hijyenik Ortam']],
         gallery: [
           'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=600&q=80',
@@ -1268,11 +1333,7 @@
         ctaText: 'Masa Ayırt / Sipariş',
         waText: 'Merhaba, masa rezervasyonu veya menü hakkında bilgi almak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80',
-        trust: [
-          ['Taze Kavrum', 'Nitelikli Çekirdek'],
-          ['El Yapımı', 'Günlük Tatlılar'],
-          ['Hızlı Wi-Fi', 'Çalışma Dostu']
-        ],
+        trust: [['Taze Kavrum', 'Nitelikli Çekirdek'], ['El Yapımı', 'Günlük Tatlılar'], ['Hızlı Wi-Fi', 'Çalışma Dostu']],
         gallery: [
           'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80',
@@ -1291,11 +1352,7 @@
         ctaText: 'Hızlı Muayene Randevusu',
         waText: 'Merhaba, diş muayenesi ve tedavi bilgisi için randevu oluşturmak istiyorum.',
         hero: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
-        trust: [
-          ['Uzman', 'Hekim Kadrosu'],
-          ['Ağrısız', 'Modern Tedavi'],
-          ['Dijital', 'Gülüş Tasarımı']
-        ],
+        trust: [['Uzman', 'Hekim Kadrosu'], ['Ağrısız', 'Modern Tedavi'], ['Dijital', 'Gülüş Tasarımı']],
         gallery: [
           'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80',
           'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80',
@@ -1580,7 +1637,6 @@
 
       document.getElementById('previewFrame').innerHTML = `
         <div class="site-root ${themeClass}">
-          <!-- STICKY HEADER -->
           <div class="site-nav">
             <div class="site-brand">
               <div class="site-monogram">${escapeHtml(monogram)}</div>
@@ -1592,7 +1648,6 @@
             <a href="${telLink}" class="site-nav-call">Hemen Ara</a>
           </div>
 
-          <!-- HERO -->
           <div class="site-hero" style="background-image:url('${heroImg}')">
             <div class="site-hero-overlay"></div>
             <div class="site-hero-inner">
@@ -1609,7 +1664,6 @@
             </div>
           </div>
 
-          <!-- TRUST STRIP -->
           <div class="site-trust">
             ${preset.trust.map(t => `
               <div class="trust-item">
@@ -1619,9 +1673,7 @@
             `).join('')}
           </div>
 
-          <!-- MAIN CONTENT -->
           <div class="site-body">
-            <!-- SERVICES -->
             <div>
               <div class="sec-head">
                 <h3>Öne Çıkan Hizmetlerimiz</h3>
@@ -1640,7 +1692,6 @@
               </div>
             </div>
 
-            <!-- GALLERY -->
             <div>
               <div class="sec-head">
                 <h3>Çalışmalarımızdan Kareler</h3>
@@ -1651,7 +1702,6 @@
               </div>
             </div>
 
-            <!-- REVIEWS -->
             <div>
               <div class="sec-head">
                 <h3>Müşteri Yorumları</h3>
@@ -1668,7 +1718,6 @@
               </div>
             </div>
 
-            <!-- CONTACT & LOCATION -->
             <div>
               <div class="sec-head">
                 <h3>İletişim & Konum</h3>
@@ -1696,7 +1745,6 @@
             </div>
           </div>
 
-          <!-- FLOATING STICKY BAR -->
           <div class="sticky-bar">
             <a href="${telLink}" class="sticky-btn sticky-call">Hemen Ara</a>
             <a href="${waLink}" target="_blank" class="sticky-btn sticky-wa">${escapeHtml(preset.ctaText)}</a>
@@ -1734,7 +1782,7 @@
 
     initDropdowns();
 
-    (function initFromUrl() {
+    (function initApp() {
       const params = new URLSearchParams(window.location.search);
       if (params.get('demo') === '1') {
         document.body.classList.add('customer-mode');
@@ -1751,6 +1799,8 @@
         selectTemplate(params.get('tpl') || 'Modern Minimal');
         switchTab('builder');
       } else {
+        importInviteFromUrl();
+        applyAuthUI();
         renderPreview();
       }
     })();
