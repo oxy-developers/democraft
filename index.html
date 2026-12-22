@@ -783,6 +783,8 @@
     function setBanner(type, html) { const el = document.getElementById('statusBanner'); el.className='status-banner '+type; el.innerHTML=html; }
 
     /* ==================== WHATSAPP ENGINE (FULL ACTIVE) ==================== */
+    const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
     function cleanPhoneWA(phone) {
       let d = String(phone || '').replace(/\D/g, '');
       if (d.length < 10) return '';
@@ -794,7 +796,16 @@
     }
     function waUrl(phone, text) {
       const d = cleanPhoneWA(phone), q = encodeURIComponent(text || '');
-      return d ? `https://wa.me/${d}?text=${q}` : `https://wa.me/?text=${q}`;
+      const useDesktopApp = !IS_MOBILE && !document.body.classList.contains('customer-mode');
+      if (useDesktopApp) {
+        return d ? `whatsapp://send?phone=${d}&text=${q}` : `whatsapp://send?text=${q}`;
+      }
+      return d ? `https://api.whatsapp.com/send?phone=${d}&text=${q}` : `https://api.whatsapp.com/send?text=${q}`;
+    }
+    function launchWhatsApp(phone, text) {
+      const url = waUrl(phone, text);
+      if (url.startsWith('whatsapp://')) window.location.href = url;
+      else window.open(url, '_blank');
     }
     function buildDemoUrl(opts) {
       const p = new URLSearchParams({ demo:'1', preset:opts.preset, tpl:opts.tpl, name:opts.name, sector:opts.sector, slogan:opts.slogan, phone:opts.phone, address:opts.address, hours:opts.hours, services:opts.services });
@@ -818,8 +829,8 @@
       const phone = document.getElementById('bPhone').value.trim();
       const url = getBuilderShareUrl();
       const msg = `Merhaba ${name} ekibi, Samsun'da yerel işletmelere özel modern web siteleri hazırlıyorum. İşletmeniz için özel hazırladığım ücretsiz canlı demoyu incelemek ister misiniz?\n\n${url}`;
-      window.open(waUrl(phone, msg), '_blank', 'noopener');
-      showToast(cleanPhoneWA(phone) ? 'WhatsApp sohbeti açılıyor...' : 'Numara boş/geçersiz — WhatsApp kişi seçimi açılıyor...');
+      launchWhatsApp(phone, msg);
+      showToast(cleanPhoneWA(phone) ? 'PC WhatsApp uygulaması açılıyor...' : 'Numara boş/geçersiz — WhatsApp kişi seçimi açılıyor...');
     }
 
     /* ==================== LEAD SEARCH & CARDS ==================== */
