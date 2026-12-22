@@ -158,33 +158,49 @@
     body.customer-mode .preview-shell, body.customer-mode .preview-stage { padding:0; border:none; border-radius:0; background:transparent; min-height:100vh; }
     body.customer-mode .preview-frame { border-radius:0; width:100% !important; border:none !important; max-height:none; min-height:100vh; box-shadow:none; }
 
-    /* AGENCY SALES BAR & FOOTER */
+    /* AGENCY SALES BAR + 5-THEME LIVE SWITCHER */
     .dm-agency-bar {
       position:sticky; top:0; z-index:75;
-      background:rgba(11,14,22,0.92); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      background:rgba(11,14,22,0.93); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
       border-bottom:1px solid rgba(255,255,255,0.14); color:#f8fafc;
-      padding:9px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;
-      font-family:'Inter',-apple-system,sans-serif; box-shadow:0 8px 24px rgba(0,0,0,0.28);
+      padding:8px 14px 9px; display:flex; flex-direction:column; gap:8px;
+      font-family:'Inter',-apple-system,sans-serif; box-shadow:0 10px 26px rgba(0,0,0,0.3);
     }
+    .dm-ag-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
     .dm-ag-left { display:flex; align-items:center; gap:9px; min-width:0; }
-    .dm-ag-pill { display:none; background:linear-gradient(135deg,#3b82f6,#06b6d4); color:#fff; font-size:0.65rem; font-weight:800; letter-spacing:0.06em; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+    .dm-ag-pill { display:none; background:linear-gradient(135deg,#3b82f6,#06b6d4); color:#fff; font-size:0.64rem; font-weight:800; letter-spacing:0.06em; padding:3px 8px; border-radius:999px; white-space:nowrap; }
     @container(min-width:560px){ .dm-ag-pill { display:inline-block; } }
-    .dm-ag-text { font-size:0.76rem; line-height:1.25; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; }
+    .dm-ag-text { font-size:0.75rem; line-height:1.25; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .dm-ag-text strong { color:#fff; font-weight:700; }
-    .dm-ag-sub { display:block; font-size:0.69rem; color:#94a3b8; }
+    .dm-ag-sub { display:block; font-size:0.68rem; color:#94a3b8; }
     .dm-ag-right { display:flex; align-items:center; gap:6px; flex-shrink:0; }
     .dm-ag-cta {
       background:#25d366; color:#052e16; text-decoration:none; padding:7px 12px; border-radius:999px;
-      font-size:0.75rem; font-weight:800; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+      font-size:0.74rem; font-weight:800; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
       box-shadow:0 4px 14px rgba(37,211,102,0.35); transition:0.15s;
     }
     .dm-ag-cta:hover { filter:brightness(1.06); transform:translateY(-1px); }
     .dm-ag-close {
       background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.16); color:#cbd5e1;
-      width:28px; height:28px; border-radius:999px; font-size:1rem; line-height:1; cursor:pointer;
+      width:27px; height:27px; border-radius:999px; font-size:1rem; line-height:1; cursor:pointer;
       display:grid; place-items:center; flex-shrink:0;
     }
     .dm-ag-close:hover { background:rgba(255,255,255,0.2); color:#fff; }
+
+    .dm-theme-strip {
+      display:flex; align-items:center; gap:6px; overflow-x:auto; padding-bottom:2px;
+      scrollbar-width:none; -ms-overflow-style:none;
+    }
+    .dm-theme-strip::-webkit-scrollbar { display:none; }
+    .dm-ts-lbl { font-size:0.67rem; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.06em; white-space:nowrap; margin-right:2px; }
+    .dm-ts-btn {
+      border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#cbd5e1;
+      padding:4px 10px; border-radius:999px; font-family:inherit; font-size:0.71rem; font-weight:600;
+      cursor:pointer; white-space:nowrap; transition:0.15s;
+    }
+    .dm-ts-btn:hover { background:rgba(255,255,255,0.15); color:#fff; }
+    .dm-ts-btn.active { background:#ffffff; color:#0b0e14; border-color:#ffffff; font-weight:700; }
+
     .dm-agency-foot {
       max-width:840px; margin:18px auto 14px; padding:18px; border-radius:20px;
       background:linear-gradient(135deg,#0f172a,#1e293b); border:1px solid rgba(255,255,255,0.14);
@@ -193,6 +209,16 @@
       box-shadow:0 14px 32px rgba(0,0,0,0.22);
     }
     .dm-agency-foot-wrap { padding:0 16px; }
+
+    /* LIVE GOOGLE MAP EMBED CARD */
+    .dm-map-card { padding:14px !important; display:flex; flex-direction:column; gap:10px; }
+    .dm-map-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .dm-map-dir {
+      text-decoration:none; font-size:0.74rem; font-weight:700; padding:6px 12px; border-radius:999px;
+      background:var(--sec-accent); color:#fff; white-space:nowrap;
+    }
+    .dm-map-frame { width:100%; height:220px; border-radius:14px; overflow:hidden; border:1px solid rgba(128,128,128,0.22); background:rgba(128,128,128,0.1); }
+    .dm-map-frame iframe { width:100%; height:100%; border:0; display:block; }
 
     /* SHARED DEMO COMPONENTS */
     .dm-shell { min-height:100%; position:relative; padding-bottom:96px; overflow-x:hidden; }
@@ -343,12 +369,10 @@
         </div>
         <button class="modal-close" onclick="closeQrModal()">×</button>
       </div>
-
       <div class="qr-preview-wrap">
         <canvas id="qrCanvas" width="720" height="900"></canvas>
         <img id="qrFallbackImg" class="qr-fallback-img" alt="QR Kod" />
       </div>
-
       <div>
         <label>Temiz Kısa Demo Linki</label>
         <div class="qr-url-row">
@@ -356,7 +380,6 @@
           <button class="btn btn-accent btn-sm" style="height:41px; white-space:nowrap;" onclick="copyActiveQrUrl()">Kopyala</button>
         </div>
       </div>
-
       <div class="qr-actions">
         <button class="btn btn-primary" onclick="downloadQrCard()">QR Kartı İndir (PNG)</button>
         <a id="qrOpenDemoBtn" href="#" target="_blank" rel="noopener" class="btn btn-ghost">Demoyu Aç ↗</a>
@@ -384,7 +407,7 @@
     <section id="adminView">
       <div class="glass-card" style="overflow:visible;">
         <h1 class="section-title">Samsun'da Web Sitesi Olmayan İşletmeleri Bul</h1>
-        <p class="section-sub">Sektör ve ilçe/mahalle seç; gerçek işletmeleri listele, kısa link veya QR kodla anında demo sun (otomatik CRM'e işlenir).</p>
+        <p class="section-sub">Sektör ve ilçe/mahalle seç; gerçek işletmeleri listele, kısa link veya QR kodla 5 tasarımlı canlı demo sun.</p>
         <div class="search-grid">
           <div>
             <label>Sektör Seç</label>
@@ -424,14 +447,14 @@
       <div class="builder-grid">
         <aside class="glass-card builder-sidebar">
           <h2 class="section-title" style="font-size:1.12rem;">Sektörel Demo Stüdyosu</h2>
-          <p class="section-sub" style="margin-bottom:12px;">7 sektörün her biri için 5 farklı mimari, kısa link ve QR sunum kartı.</p>
+          <p class="section-sub" style="margin-bottom:12px;">Canlı Google Harita, 5 temayı gezme çubuğu, kısa link ve QR sunum kartı.</p>
           <div class="form-stack">
             <div class="agency-config-box">
               <label style="color:#86efac; margin-bottom:2px;">Senin Ajans WhatsApp Numaran ("Yayına Al" Butonu)</label>
               <input type="text" id="bAgencyPhone" value="0551 098 63 67" oninput="onAgencyPhoneChange(this.value)" />
               <label class="wa-check-row" style="margin-bottom:0;">
-                <input type="checkbox" id="bShowAgencyBar" checked onchange="renderPreview()" />
-                <span>Müşteri demosunda "Sitemi Yayına Al" satış çubuğunu göster</span>
+                <input type="checkbox" id="bShowAgencyBar" checked onchange="toggleAgencyBarPref()" />
+                <span>Müşteri demosunda "5 Tasarımı Gez & Yayına Al" çubuğunu göster</span>
               </label>
             </div>
             <div><label>Sektör Seç (Özel İçerik & Modül)</label><select id="bSectorPreset" onchange="applySectorPreset(this.value)" style="background:#161b26; cursor:pointer;"></select></div>
@@ -445,13 +468,13 @@
                 <button class="tpl-btn" data-tpl="Sıcak Butik" onclick="selectTemplate('Sıcak Butik')" style="grid-column:1/-1;">5. Sıcak Butik<span>Kemerli Fotoğraf & Organik Stüdyo</span></button>
               </div>
             </div>
-            <div><label>İşletme Adı</label><input type="text" id="bName" value="Makas & Stil Erkek Kuaförü" oninput="renderPreview()" /></div>
-            <div><label>Sektör Etiketi</label><input type="text" id="bSector" value="Erkek Kuaförü & VIP Bakım" oninput="renderPreview()" /></div>
-            <div><label>Slogan</label><input type="text" id="bSlogan" value="Yüz hatlarınıza özel modern kesim, sıcak havlu sakal tasarımı ve VIP bakım." oninput="renderPreview()" /></div>
-            <div><label>İşletmenin Telefonu / WhatsApp</label><input type="text" id="bPhone" value="0555 000 00 00" oninput="renderPreview()" /></div>
-            <div><label>Adres</label><input type="text" id="bAddress" value="Cumhuriyet Mah. Atakum / Samsun" oninput="renderPreview()" /></div>
-            <div><label>Çalışma Saatleri</label><input type="text" id="bHours" value="Her Gün 09:00 - 21:00" oninput="renderPreview()" /></div>
-            <div><label>Hizmetler (Virgülle ayır)</label><textarea id="bServices" rows="2" oninput="renderPreview()">Modern Saç Kesimi & Fön, Sakal Tasarımı & Sıcak Havlu, Siyah Maske & Cilt Bakımı, Damat Tıraşı VIP Paketi</textarea></div>
+            <div><label>İşletme Adı</label><input type="text" id="bName" value="Makas & Stil Erkek Kuaförü" oninput="schedulePreview()" /></div>
+            <div><label>Sektör Etiketi</label><input type="text" id="bSector" value="Erkek Kuaförü & VIP Bakım" oninput="schedulePreview()" /></div>
+            <div><label>Slogan</label><input type="text" id="bSlogan" value="Yüz hatlarınıza özel modern kesim, sıcak havlu sakal tasarımı ve VIP bakım." oninput="schedulePreview()" /></div>
+            <div><label>İşletmenin Telefonu / WhatsApp</label><input type="text" id="bPhone" value="0555 000 00 00" oninput="schedulePreview()" /></div>
+            <div><label>Adres (Canlı Haritayı Günceller)</label><input type="text" id="bAddress" value="Cumhuriyet Mah. Atakum, Samsun" oninput="schedulePreview()" /></div>
+            <div><label>Çalışma Saatleri</label><input type="text" id="bHours" value="Her Gün 09:00 - 21:00" oninput="schedulePreview()" /></div>
+            <div><label>Hizmetler (Virgülle ayır)</label><textarea id="bServices" rows="2" oninput="schedulePreview()">Modern Saç Kesimi & Fön, Sakal Tasarımı & Sıcak Havlu, Siyah Maske & Cilt Bakımı, Damat Tıraşı VIP Paketi</textarea></div>
             <div><label>Kapak Fotoğrafı Yükle (İsteğe Bağlı)</label><input type="file" id="bPhoto" accept="image/*" onchange="handlePhotoUpload(event)" style="color:var(--muted); font-size:0.83rem;" /></div>
             <div class="builder-share-row">
               <button class="btn btn-accent" onclick="copyCustomerLink()">Kısa Demo Linkini Kopyala</button>
@@ -461,12 +484,13 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
               WhatsApp ile Müşteriye Gönder
             </button>
+            <button class="btn btn-ghost" onclick="saveBuilderToCrm()">+ CRM'e Ekle / Güncelle</button>
           </div>
         </aside>
 
         <div class="preview-shell">
           <div class="preview-toolbar">
-            <span style="font-size:0.86rem; color:var(--muted); font-weight:600;">Canlı Önizleme — Satış Çubuğu & WhatsApp Aktif</span>
+            <span style="font-size:0.86rem; color:var(--muted); font-weight:600;">Canlı Önizleme — Canlı Harita & 5 Tema Gezici Aktif</span>
             <div class="device-toggle">
               <button class="device-btn active" id="btnMobile" onclick="setDevice('mobile')">Mobil</button>
               <button class="device-btn" id="btnDesktop" onclick="setDevice('desktop')">Masaüstü</button>
@@ -483,7 +507,7 @@
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
           <div>
             <h1 class="section-title">Müşteri Takip & Satış Paneli (CRM)</h1>
-            <p class="section-sub" style="margin-bottom:0;">WhatsApp'tan yazdığın işletmeler buraya otomatik düşer. Durumları, tekliflerini ve satış cironu tek ekrandan takip et.</p>
+            <p class="section-sub" style="margin-bottom:0;">WhatsApp'tan yazdığın veya + CRM'e Ekle dediğin işletmeler buraya kaydedilir. Durumları, tekliflerini ve satış cironu tek ekrandan takip et.</p>
           </div>
           <div class="crm-controls">
             <button class="btn btn-accent btn-sm" onclick="toggleManualCrmForm()">+ Manuel Müşteri Ekle</button>
@@ -529,6 +553,7 @@
     const USERS_KEY = 'democraft_users_v1', SESSION_KEY = 'democraft_session_v1', CRM_KEY = 'democraft_crm_v1', AGENCY_KEY = 'democraft_agency_phone_v1';
     const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const TPL_KEYS = ['Modern Minimal','Klasik Lüks','Prestige Dark','Hızlı Randevu','Sıcak Butik'];
+    const TPL_SHORT = { 'Modern Minimal':'1. Minimal', 'Klasik Lüks':'2. Lüks', 'Prestige Dark':'3. Dark VIP', 'Hızlı Randevu':'4. Hızlı', 'Sıcak Butik':'5. Butik' };
     const WA_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>`;
     const WA_FAB = `<svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>`;
 
@@ -539,7 +564,6 @@
     const getUsers = () => { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } };
     const saveUsers = l => localStorage.setItem(USERS_KEY, JSON.stringify(l));
 
-    /* URL-SAFE BASE64 (KISA TEMİZ LİNK MOTORU) */
     function toUrlB64(obj) {
       const bytes = new TextEncoder().encode(JSON.stringify(obj));
       let bin = '';
@@ -559,13 +583,32 @@
     let currentAgencyPhone = localStorage.getItem(AGENCY_KEY) || DEFAULT_AGENCY_PHONE;
     let agencyBarDismissed = false;
     let activeQrMeta = { name:'', url:'' };
+    let previewDebounceTimer = null;
 
+    function schedulePreview() {
+      clearTimeout(previewDebounceTimer);
+      previewDebounceTimer = setTimeout(renderPreview, 250);
+    }
     function onAgencyPhoneChange(val) {
       currentAgencyPhone = val.trim() || DEFAULT_AGENCY_PHONE;
       localStorage.setItem(AGENCY_KEY, currentAgencyPhone);
+      schedulePreview();
+    }
+    function toggleAgencyBarPref() {
+      agencyBarDismissed = false;
       renderPreview();
     }
-    function dismissAgencyBar(btn) { agencyBarDismissed = true; const bar = btn.closest('.dm-agency-bar'); if (bar) bar.remove(); }
+    function dismissAgencyBar(btn) {
+      agencyBarDismissed = true;
+      const bar = btn.closest('.dm-agency-bar');
+      if (bar) bar.remove();
+    }
+    function reopenAgencyBar() {
+      agencyBarDismissed = false;
+      renderPreview();
+      if (document.body.classList.contains('customer-mode')) window.scrollTo({ top:0, behavior:'smooth' });
+      else { const f = document.getElementById('previewFrame'); if (f) f.scrollTo({ top:0, behavior:'smooth' }); }
+    }
 
     function formatRemaining(ms) {
       const d = ms - Date.now(); if (d <= 0) return 'Süresi Doldu';
@@ -599,7 +642,9 @@
       if (document.body.classList.contains('customer-mode')) return;
       const raw = localStorage.getItem(SESSION_KEY), gate = document.getElementById('authGate'), btnC = document.getElementById('btnCreateUser'), pill = document.getElementById('sessionInfo');
       if (!raw) { gate.classList.remove('hidden'); return; }
-      const s = JSON.parse(raw);
+      let s;
+      try { s = JSON.parse(raw); } catch { localStorage.removeItem(SESSION_KEY); gate.classList.remove('hidden'); return; }
+      if (!s || !s.role) { localStorage.removeItem(SESSION_KEY); gate.classList.remove('hidden'); return; }
       if (s.role === 'user' && s.exp && Date.now() > s.exp) { logout('Üyelik süreniz doldu.'); return; }
       gate.classList.add('hidden'); pill.classList.remove('hidden');
       if (s.role === 'admin') { btnC.classList.remove('hidden'); pill.textContent = 'Admin'; }
@@ -763,7 +808,6 @@
       ctx.arcTo(x, y, x + w, y, r);
       ctx.closePath();
     }
-
     function wrapCanvasText(ctx, text, maxWidth, maxLines = 2) {
       const words = String(text || '').split(/\s+/);
       const lines = [];
@@ -779,7 +823,6 @@
       if (line) lines.push(line);
       return lines.slice(0, maxLines);
     }
-
     function openQrModal({ name, sector, tpl, url }) {
       activeQrMeta = { name: name || 'İşletme Demosu', url };
       document.getElementById('qrModalTitle').textContent = `${activeQrMeta.name} — QR Kart`;
@@ -798,27 +841,23 @@
         const ctx = canvas.getContext('2d');
         const W = canvas.width, H = canvas.height;
 
-        // Arka plan koyu gradient
         const grad = ctx.createLinearGradient(0, 0, W, H);
         grad.addColorStop(0, '#0b0e14');
         grad.addColorStop(1, '#151c2c');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        // Üst renkli ışık parlaması
         const glow = ctx.createRadialGradient(W / 2, 0, 10, W / 2, 0, 420);
         glow.addColorStop(0, accent + '55');
         glow.addColorStop(1, 'transparent');
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, W, 420);
 
-        // İnce çerçeve
         ctx.strokeStyle = 'rgba(255,255,255,0.14)';
         ctx.lineWidth = 3;
         drawRoundedRect(ctx, 20, 20, W - 40, H - 40, 32);
         ctx.stroke();
 
-        // Üst rozet
         ctx.fillStyle = accent;
         drawRoundedRect(ctx, W / 2 - 140, 56, 280, 38, 19);
         ctx.fill();
@@ -827,25 +866,21 @@
         ctx.textAlign = 'center';
         ctx.fillText('CANLI WEB SİTESİ DEMOSU', W / 2, 81);
 
-        // İşletme adı (2 satıra kadar otomatik sarma)
         ctx.fillStyle = '#ffffff';
         ctx.font = '800 38px Inter, sans-serif';
         const lines = wrapCanvasText(ctx, activeQrMeta.name, W - 110, 2);
-        lines.forEach((ln, i) => ctx.fillText(ln, W / 2, 146 + i * 44));
+        lines.forEach((ln, i) => ctx.fillText(ln, W / 2, 146 + i * 44, W - 96));
 
-        // Alt başlık
         const subY = 146 + lines.length * 44 + 6;
         ctx.fillStyle = '#94a3b8';
         ctx.font = '600 20px Inter, sans-serif';
-        ctx.fillText(`${sector}  •  ${tpl}`, W / 2, subY);
+        ctx.fillText(`${sector}  •  ${tpl}`, W / 2, subY, W - 96);
 
-        // Beyaz QR Kutusu
         const boxSize = 440, boxX = (W - boxSize) / 2, boxY = 264;
         ctx.fillStyle = '#ffffff';
         drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 28);
         ctx.fill();
 
-        // QR Matrisini Vektörel Çiz
         const qr = window.qrcode(0, 'M');
         qr.addData(url);
         qr.make();
@@ -861,57 +896,44 @@
           }
         }
 
-        // Alt yönlendirme metni
         ctx.fillStyle = '#f8fafc';
         ctx.font = '700 23px Inter, sans-serif';
         ctx.fillText('Telefonunuzun kamerasıyla okutun', W / 2, 766);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 18px Inter, sans-serif';
-        ctx.fillText('İşletmenize özel hazırlanan site anında açılır', W / 2, 800);
+        ctx.fillText('İşletmenize özel 5 farklı tasarım anında açılır', W / 2, 800);
 
-        // Alt ajans bilgisi
         ctx.fillStyle = '#4ade80';
         ctx.font = '700 18px Inter, sans-serif';
-        ctx.fillText(`DemoCraft Studio  •  WhatsApp: ${currentAgencyPhone || DEFAULT_AGENCY_PHONE}`, W / 2, 854);
+        ctx.fillText(`DemoCraft Studio  •  WhatsApp: ${currentAgencyPhone || DEFAULT_AGENCY_PHONE}`, W / 2, 854, W - 80);
       } else {
         canvas.style.display = 'none';
         fallbackImg.style.display = 'block';
         fallbackImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(url)}`;
       }
-
       document.getElementById('qrModal').classList.add('open');
     }
-
     function closeQrModal() { document.getElementById('qrModal').classList.remove('open'); }
     function copyActiveQrUrl() { navigator.clipboard.writeText(activeQrMeta.url); showToast('Kısa demo linki kopyalandı!'); }
     function downloadQrCard() {
       const canvas = document.getElementById('qrCanvas');
       if (canvas.style.display === 'none') return showToast('QR görseline sağ tıklayıp kaydedebilirsiniz.');
       const slug = normTr(activeQrMeta.name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'demo';
-      const a = document.createElement('a');
-      a.download = `${slug}-qr-kart.png`;
-      a.href = canvas.toDataURL('image/png');
-      a.click();
+      const a = document.createElement('a'); a.download = `${slug}-qr-kart.png`; a.href = canvas.toDataURL('image/png'); a.click();
       showToast('QR sunum kartı PNG olarak indirildi!');
     }
     function openQrModalForBuilder() {
-      openQrModal({
-        name: document.getElementById('bName').value.trim() || 'İşletme Adı',
-        sector: currentBuilderSector,
-        tpl: currentTemplate,
-        url: getBuilderShareUrl()
-      });
+      openQrModal({ name:document.getElementById('bName').value.trim() || 'İşletme Adı', sector:currentBuilderSector, tpl:currentTemplate, url:getBuilderShareUrl() });
     }
     function openQrModalForLead(idx) {
       const { lead, tpl, demoUrl } = getLeadPayload(idx);
-      openQrModal({ name: lead.name, sector: selectedSector, tpl, url: demoUrl });
+      openQrModal({ name:lead.name, sector:selectedSector, tpl, url:demoUrl });
     }
     function openQrModalForCrm(id) {
       const item = getCrm().find(x => x.id === id); if (!item) return;
-      const sec = SECTOR_PRESETS[item.sector] ? item.sector : 'Berber';
-      const p = SECTOR_PRESETS[sec];
+      const sec = SECTOR_PRESETS[item.sector] ? item.sector : 'Berber', p = SECTOR_PRESETS[sec];
       const url = buildDemoUrl({ preset:sec, tpl:item.tpl||p.defaultTpl, name:item.name, sector:p.tag, slogan:p.slogan, phone:item.phone||'0555 000 00 00', address:item.address||'Samsun', hours:p.hours, services:p.services });
-      openQrModal({ name: item.name, sector: sec, tpl: item.tpl || p.defaultTpl, url });
+      openQrModal({ name:item.name, sector:sec, tpl:item.tpl || p.defaultTpl, url });
     }
 
     /* ==================== MINI CRM ENGINE ==================== */
@@ -952,7 +974,8 @@
     }
     function updateCrmField(id, field, val) {
       const list = getCrm(), item = list.find(x => x.id === id); if (!item) return;
-      item[field] = val; if (field === 'status') item.lastContact = Date.now();
+      item[field] = val;
+      if (field === 'status') item.lastContact = Date.now();
       saveCrm(list);
       if (field === 'status' || field === 'price') renderCrmKpis();
       if (field === 'status') renderCrm();
@@ -960,7 +983,9 @@
     function deleteCrmItem(id) { saveCrm(getCrm().filter(x => x.id !== id)); renderCrm(); showToast('Kayıt CRM\'den silindi.'); }
     function sendCrmFollowUp(id) {
       const item = getCrm().find(x => x.id === id); if (!item) return;
-      const msg = `Merhaba ${item.name} ekibi, geçtiğimiz günlerde işletmeniz için hazırladığım örnek web sitesi demosunu paylaşmıştım. İnceleme fırsatınız oldu mu? Dilerseniz birkaç dakika konuşabiliriz.${item.demoUrl ? `\n\nDemo linki:\n${item.demoUrl}` : ''}`;
+      const sec = SECTOR_PRESETS[item.sector] ? item.sector : 'Berber', p = SECTOR_PRESETS[sec];
+      const freshUrl = buildDemoUrl({ preset:sec, tpl:item.tpl||p.defaultTpl, name:item.name, sector:p.tag, slogan:p.slogan, phone:item.phone||'0555 000 00 00', address:item.address||'Samsun', hours:p.hours, services:p.services });
+      const msg = `Merhaba ${item.name} ekibi, geçtiğimiz günlerde işletmeniz için hazırladığım örnek web sitesi demosunu paylaşmıştım. İnceleme fırsatınız oldu mu? Dilerseniz birkaç dakika konuşabiliriz.\n\nDemo linki:\n${freshUrl}`;
       updateCrmField(id, 'lastContact', Date.now());
       launchWhatsApp(item.phone, msg);
       showToast('Takip mesajı WhatsApp\'ta açılıyor...');
@@ -971,6 +996,7 @@
       document.getElementById('bName').value = item.name || '';
       document.getElementById('bPhone').value = item.phone || '0555 000 00 00';
       document.getElementById('bAddress').value = item.address || 'Samsun';
+      agencyBarDismissed = false;
       selectTemplate(item.tpl || 'Modern Minimal');
       switchTab('builder');
     }
@@ -999,7 +1025,7 @@
       if (crmFilter !== 'Tümü') list = list.filter(x => x.status === crmFilter);
       if (q) list = list.filter(x => normTr(x.name).includes(q) || normTr(x.phone).includes(q) || normTr(x.note).includes(q) || normTr(x.sector).includes(q));
       const c = document.getElementById('crmList');
-      if (!list.length) { c.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:42px 20px; color:var(--muted); border:1px dashed var(--border); border-radius:18px;">Bu filtrede henüz müşteri kaydı yok. AI Satış Asistanı'ndan bir işletmeye <strong>WhatsApp'ta Aç</strong> dediğinde buraya otomatik düşer.</div>`; return; }
+      if (!list.length) { c.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:42px 20px; color:var(--muted); border:1px dashed var(--border); border-radius:18px;">Bu filtrede henüz müşteri kaydı yok. AI Satış Asistanı'ndan <strong>+ CRM'e Ekle</strong> veya <strong>WhatsApp'ta Aç</strong> dediğinde buraya kaydedilir.</div>`; return; }
       c.innerHTML = list.map(item => `
         <div class="crm-card">
           <div class="lead-header">
@@ -1095,7 +1121,8 @@
       let d = String(phone || '').replace(/\D/g, '');
       if (d.length < 10) return '';
       if (d.startsWith('0090')) d = d.slice(2);
-      else if (d.startsWith('90') && d.length >= 12) d = d.slice(0,12);
+      if (d.startsWith('900') && d.length >= 13) d = '90' + d.slice(3, 13);
+      else if (d.startsWith('90') && d.length >= 12) d = d.slice(0, 12);
       else if (d.startsWith('0') && d.length === 11) d = '90' + d.slice(1);
       else if (d.length === 10) d = '90' + d;
       return d;
@@ -1143,13 +1170,21 @@
       });
     }
     function copyCustomerLink() { navigator.clipboard.writeText(getBuilderShareUrl()); showToast('Temiz kısa demo linki kopyalandı!'); }
+    function saveBuilderToCrm() {
+      const name = document.getElementById('bName').value.trim(); if (!name) return showToast('İşletme adı girin.');
+      const phone = document.getElementById('bPhone').value.trim();
+      const address = document.getElementById('bAddress').value.trim();
+      const url = getBuilderShareUrl();
+      upsertCrm({ name, phone:phone!=='0555 000 00 00'?phone:'', sector:currentBuilderSector, address, tpl:currentTemplate, demoUrl:url, status:'Mesaj Atıldı' });
+      showToast(`${name} CRM'e kaydedildi!`);
+    }
     function sendBuilderViaWhatsApp() {
       const name = document.getElementById('bName').value.trim() || 'İşletmeniz';
       const phone = document.getElementById('bPhone').value.trim();
       const address = document.getElementById('bAddress').value.trim();
       const url = getBuilderShareUrl();
-      const msg = `Merhaba ${name} ekibi, Samsun'da yerel işletmelere özel modern web siteleri hazırlıyorum. İşletmeniz için özel hazırladığım ücretsiz canlı demoyu incelemek ister misiniz?\n\n${url}`;
-      upsertCrm({ name, phone, sector:currentBuilderSector, address, tpl:currentTemplate, demoUrl:url, status:'Mesaj Atıldı' });
+      const msg = `Merhaba ${name} ekibi, Samsun'da yerel işletmelere özel modern web siteleri hazırlıyorum. İşletmeniz için 5 farklı tasarımla hazırladığım ücretsiz canlı demoyu incelemek ister misiniz?\n\n${url}`;
+      upsertCrm({ name, phone:phone!=='0555 000 00 00'?phone:'', sector:currentBuilderSector, address, tpl:currentTemplate, demoUrl:url, status:'Mesaj Atıldı' });
       launchWhatsApp(phone, msg);
       showToast(cleanPhoneWA(phone) ? 'CRM\'e kaydedildi, PC WhatsApp açılıyor...' : 'CRM\'e kaydedildi — WhatsApp kişi seçimi açılıyor...');
     }
@@ -1175,6 +1210,10 @@
       } finally { btn.disabled = false; btn.textContent = 'İşletmeleri Bul & Analiz Et'; }
     }
 
+    function syncLeadInput(idx, field, val) {
+      if (currentLeads[idx]) currentLeads[idx][field] = val;
+    }
+
     function getLeadPayload(idx) {
       const lead = currentLeads[idx], preset = SECTOR_PRESETS[selectedSector] || SECTOR_PRESETS['Berber'];
       const phone = document.getElementById(`phone-${idx}`)?.value?.trim() || lead.phone || '';
@@ -1182,14 +1221,14 @@
       const autoLink = document.getElementById(`autolink-${idx}`)?.checked;
       const demoUrl = buildDemoUrl({ preset:selectedSector, tpl, name:lead.name, sector:preset.tag, slogan:preset.slogan, phone:phone && phone!=='Belirtilmemiş' ? phone : '0555 000 00 00', address:lead.address || selectedLocation, hours:preset.hours, services:preset.services });
       let msg = (document.getElementById(`msg-${idx}`)?.value || '').trim();
-      if (autoLink && !msg.includes('?d=') && !msg.includes('?demo=1')) msg = `${msg}\n\nSize özel hazırladığım ücretsiz canlı demo:\n${demoUrl}`;
+      if (autoLink && !msg.includes('?d=') && !msg.includes('?demo=1')) msg = `${msg}\n\nSize özel hazırladığım ücretsiz canlı demo (5 farklı tasarım):\n${demoUrl}`;
       return { phone, msg, tpl, demoUrl, lead };
     }
     function saveLeadToCrm(idx, silent = false) {
       const { phone, tpl, demoUrl, lead } = getLeadPayload(idx);
       upsertCrm({ name:lead.name, phone:phone!=='Belirtilmemiş'?phone:'', sector:selectedSector, address:lead.address || selectedLocation, tpl, demoUrl, status:'Mesaj Atıldı' });
       renderLeads();
-      if (!silent) showToast(`${lead.name} CRM'e kaydedildi!`);
+      if (!silent) showToast(`${lead.name} CRM'e eklendi!`);
     }
     function openWhatsApp(idx) {
       const { phone, msg } = getLeadPayload(idx);
@@ -1210,6 +1249,7 @@
       document.getElementById('bName').value = lead.name || '';
       document.getElementById('bPhone').value = phone && phone !== 'Belirtilmemiş' ? phone : '0555 000 00 00';
       document.getElementById('bAddress').value = lead.address || selectedLocation;
+      agencyBarDismissed = false;
       selectTemplate(tpl);
       switchTab('builder');
       showToast(`${selectedSector} — ${tpl} demosu hazır!`);
@@ -1233,21 +1273,22 @@
             <span class="badge badge-rating">${esc(lead.rating)}</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div><label>WhatsApp / Telefon</label><input type="text" id="phone-${idx}" value="${esc(ph)}" placeholder="05XX XXX XX XX" /></div>
-            <div><label>Demo Tasarımı (5 Seçenek)</label><select id="tpl-${idx}" style="background:#161b26; cursor:pointer;">${TPL_KEYS.map(t=>`<option value="${t}" ${t===rec?'selected':''}>${t}</option>`).join('')}</select></div>
+            <div><label>WhatsApp / Telefon</label><input type="text" id="phone-${idx}" value="${esc(ph)}" placeholder="05XX XXX XX XX" oninput="syncLeadInput(${idx},'phone',this.value)" /></div>
+            <div><label>Demo Tasarımı (5 Seçenek)</label><select id="tpl-${idx}" style="background:#161b26; cursor:pointer;" onchange="syncLeadInput(${idx},'recommendedTemplate',this.value)">${TPL_KEYS.map(t=>`<option value="${t}" ${t===rec?'selected':''}>${t}</option>`).join('')}</select></div>
           </div>
           <div class="verify-row">
             <a href="${maps}" target="_blank" class="btn btn-ghost btn-sm">Haritada Gör ↗</a>
             <a href="${gchk}" target="_blank" class="btn btn-ghost btn-sm">Google'da Kontrol ↗</a>
           </div>
           <div class="ai-box"><div style="color:var(--muted);">${esc(lead.reason || `${selectedSector} için özel interaktif demo hazır.`)}</div></div>
-          <div><label>WhatsApp Satış Mesajı</label><textarea id="msg-${idx}" rows="3">${esc(lead.whatsappMessage || '')}</textarea></div>
+          <div><label>WhatsApp Satış Mesajı</label><textarea id="msg-${idx}" rows="3" oninput="syncLeadInput(${idx},'whatsappMessage',this.value)">${esc(lead.whatsappMessage || '')}</textarea></div>
           <label class="wa-check-row"><input type="checkbox" id="autolink-${idx}" checked /><span>WhatsApp'ta açarken kısa demo linkini otomatik ekle</span></label>
           <div class="lead-actions">
             <button class="btn btn-primary" onclick="createQuickDemo(${idx})">Demoyu Düzenle</button>
             <button class="btn btn-whatsapp" onclick="openWhatsApp(${idx})">${WA_SVG} WhatsApp'ta Aç</button>
             <button class="btn btn-ghost" onclick="openQrModalForLead(${idx})">QR Kart Göster</button>
             <button class="btn btn-ghost" onclick="copyMessage(${idx})">Mesajı Kopyala</button>
+            <button class="btn ${crmRec ? 'btn-ghost' : 'btn-accent'}" style="grid-column:1/-1;" onclick="saveLeadToCrm(${idx})">${crmRec ? '✓ CRM\'de Kayıtlı (Bilgileri Güncelle)' : '+ CRM\'e Ekle'}</button>
           </div>`;
         g.appendChild(c);
       });
@@ -1269,6 +1310,11 @@
       document.querySelectorAll('.tpl-btn').forEach(b => b.classList.toggle('active', b.dataset.tpl === currentTemplate));
       renderPreview();
     }
+    function switchDemoTheme(tpl) {
+      selectTemplate(tpl);
+      if (document.body.classList.contains('customer-mode')) window.scrollTo({ top:0, behavior:'smooth' });
+      else { const f = document.getElementById('previewFrame'); if (f) f.scrollTo({ top:0, behavior:'smooth' }); }
+    }
     function setDevice(m) {
       document.getElementById('previewFrame').classList.toggle('mobile', m==='mobile');
       document.getElementById('btnMobile').classList.toggle('active', m==='mobile');
@@ -1276,7 +1322,7 @@
     }
     function handlePhotoUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { uploadedPhotoUrl = ev.target.result; renderPreview(); }; r.readAsDataURL(f); }
 
-    /* ==================== INTERACTIVE WIDGET & AGENCY SALES BAR ==================== */
+    /* ==================== INTERACTIVE WIDGET, LIVE MAP & AGENCY BAR ==================== */
     function pickChip(k, i, btn) {
       const p = SECTOR_PRESETS[currentBuilderSector] || SECTOR_PRESETS['Berber'];
       const g = (p.widget?.groups || []).find(x => x.k === k);
@@ -1292,28 +1338,41 @@
       const text = p.widget?.msg ? p.widget.msg(widgetState, name) : p.waText;
       launchWhatsApp(phone, text);
     }
-    function pickCafeTab(cat) { activeCafeCat = cat; renderPreview(); }
+    function pickCafeTabIdx(idx) {
+      const p = SECTOR_PRESETS[currentBuilderSector];
+      if (!p?.cafeMenu) return;
+      const cats = Object.keys(p.cafeMenu);
+      if (cats[idx]) { activeCafeCat = cats[idx]; renderPreview(); }
+    }
 
     function shouldShowAgencyBar() { const el = document.getElementById('bShowAgencyBar'); return el ? el.checked : true; }
     function getAgencyBuyUrl(bizName) {
       const msg = `Merhaba, *${bizName}* için hazırladığınız *${currentTemplate}* web sitesi demosunu inceledim ve beğendim. Sitemi yayına almak için fiyat ve detayları görüşebilir miyiz?`;
       return waUrl(currentAgencyPhone || DEFAULT_AGENCY_PHONE, msg);
     }
+
     function renderAgencyTopBar(bizName) {
       if (!shouldShowAgencyBar() || agencyBarDismissed) return '';
       const buyUrl = getAgencyBuyUrl(bizName);
       return `
         <div class="dm-agency-bar">
-          <div class="dm-ag-left">
-            <span class="dm-ag-pill">ÖZEL DEMO</span>
-            <div class="dm-ag-text"><strong>${esc(bizName)}</strong> için hazırlandı<span class="dm-ag-sub">Sitenizi 24 saatte yayına alalım</span></div>
+          <div class="dm-ag-top">
+            <div class="dm-ag-left">
+              <span class="dm-ag-pill">ÖZEL DEMO</span>
+              <div class="dm-ag-text"><strong>${esc(bizName)}</strong> için hazırlandı<span class="dm-ag-sub">Beğendiğiniz tasarımı 24 saatte yayına alalım</span></div>
+            </div>
+            <div class="dm-ag-right">
+              <a ${waLinkAttrs(buyUrl)} class="dm-ag-cta">${WA_SVG} Yayına Al</a>
+              <button type="button" class="dm-ag-close" title="Çubuğu Gizle" onclick="dismissAgencyBar(this)">×</button>
+            </div>
           </div>
-          <div class="dm-ag-right">
-            <a ${waLinkAttrs(buyUrl)} class="dm-ag-cta">${WA_SVG} Yayına Al</a>
-            <button type="button" class="dm-ag-close" title="Çubuğu Gizle" onclick="dismissAgencyBar(this)">×</button>
+          <div class="dm-theme-strip">
+            <span class="dm-ts-lbl">5 Tasarımı Gez:</span>
+            ${TPL_KEYS.map(t => `<button type="button" class="dm-ts-btn ${t===currentTemplate?'active':''}" onclick="switchDemoTheme('${t}')">${TPL_SHORT[t]}</button>`).join('')}
           </div>
         </div>`;
     }
+
     function renderAgencyFooterCard(bizName) {
       if (!shouldShowAgencyBar()) return '';
       const buyUrl = getAgencyBuyUrl(bizName);
@@ -1321,11 +1380,32 @@
         <div class="dm-agency-foot-wrap">
           <div class="dm-agency-foot">
             <div>
-              <div style="font-size:0.68rem; font-weight:800; letter-spacing:0.1em; color:#60a5fa; text-transform:uppercase; margin-bottom:4px;">ÖZEL TASARIM ÖNİZLEMESİ</div>
+              <div style="font-size:0.68rem; font-weight:800; letter-spacing:0.1em; color:#60a5fa; text-transform:uppercase; margin-bottom:4px;">SEÇİLİ TASARIM: ${esc(currentTemplate.toUpperCase())}</div>
               <div style="font-size:0.92rem; font-weight:700; line-height:1.35;">Bu demo <strong>${esc(bizName)}</strong> için özel hazırlanmıştır.</div>
-              <div style="font-size:0.78rem; color:#94a3b8; margin-top:3px;">Kendi alan adınız, fotoğraflarınız ve bilgilerinizi ekleyip 24 saat içinde yayına alalım.</div>
+              <div style="font-size:0.78rem; color:#94a3b8; margin-top:3px;">Kendi alan adınız ve fotoğraflarınızla 24 saat içinde yayına alalım.</div>
             </div>
-            <a ${waLinkAttrs(buyUrl)} class="dm-ag-cta" style="padding:11px 18px; font-size:0.82rem;">${WA_SVG} Sitemi Yayına Al</a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              ${agencyBarDismissed ? `<button type="button" class="dm-ts-btn" style="padding:9px 13px;" onclick="reopenAgencyBar()">5 Tasarımı Gör</button>` : ''}
+              <a ${waLinkAttrs(buyUrl)} class="dm-ag-cta" style="padding:11px 18px; font-size:0.82rem;">${WA_SVG} Sitemi Yayına Al</a>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderLiveMap(name, address, mapLink, cardCls) {
+      const mapQuery = (address && address.trim().length >= 4) ? address.trim() : `${name}, Samsun`;
+      const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      return `
+        <div class="${cardCls} dm-map-card">
+          <div class="dm-map-head">
+            <div>
+              <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--sec-accent);">CANLI KONUM & HARİTA</div>
+              <div style="font-weight:700;font-size:0.85rem;margin-top:2px;">${esc(address || 'Samsun')}</div>
+            </div>
+            <a href="${mapLink}" target="_blank" rel="noopener" class="dm-map-dir">Yol Tarifi ↗</a>
+          </div>
+          <div class="dm-map-frame">
+            <iframe src="${embedSrc}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="${esc(name)} Konum Haritası"></iframe>
           </div>
         </div>`;
     }
@@ -1335,7 +1415,7 @@
       if (p.steps) html += `<div><div style="font-weight:800;font-size:1.02rem;margin-bottom:10px;">Nasıl Çalışıyoruz?</div><div class="dm-steps">${p.steps.map(s=>`<div class="dm-step ${cardCls}"><span style="font-weight:800;font-size:0.78rem;color:var(--sec-accent);">${s[0]}</span><strong style="font-size:0.84rem;">${esc(s[1])}</strong><span style="font-size:0.74rem;opacity:0.74;line-height:1.4;">${esc(s[2])}</span></div>`).join('')}</div></div>`;
       if (p.cafeMenu) {
         const cats = Object.keys(p.cafeMenu), items = p.cafeMenu[activeCafeCat] || p.cafeMenu[cats[0]];
-        html += `<div class="${cardCls}" style="padding:17px;"><div style="font-weight:800;font-size:1.05rem;margin-bottom:10px;">Canlı Dijital Menü</div><div class="dm-chips" style="margin-bottom:6px;">${cats.map(c=>`<button type="button" class="dm-chip ${c===activeCafeCat?'active':''}" onclick="pickCafeTab('${esc(c)}')">${esc(c)}</button>`).join('')}</div><div class="dm-menu-grid">${items.map(it=>`<div class="dm-menu-row" style="background:${darkMode?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.035)'};border:1px solid ${darkMode?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.06)'};"><div><div style="font-weight:700;font-size:0.86rem;">${esc(it[0])}</div><div style="font-size:0.73rem;opacity:0.7;">${esc(it[1])}</div></div><span style="font-size:0.68rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--sec-accent);color:#fff;white-space:nowrap;">${esc(it[2])}</span></div>`).join('')}</div></div>`;
+        html += `<div class="${cardCls}" style="padding:17px;"><div style="font-weight:800;font-size:1.05rem;margin-bottom:10px;">Canlı Dijital Menü</div><div class="dm-chips" style="margin-bottom:6px;">${cats.map((c,ci)=>`<button type="button" class="dm-chip ${c===activeCafeCat?'active':''}" onclick="pickCafeTabIdx(${ci})">${esc(c)}</button>`).join('')}</div><div class="dm-menu-grid">${items.map(it=>`<div class="dm-menu-row" style="background:${darkMode?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.035)'};border:1px solid ${darkMode?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.06)'};"><div><div style="font-weight:700;font-size:0.86rem;">${esc(it[0])}</div><div style="font-size:0.73rem;opacity:0.7;">${esc(it[1])}</div></div><span style="font-size:0.68rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--sec-accent);color:#fff;white-space:nowrap;">${esc(it[2])}</span></div>`).join('')}</div></div>`;
       }
       if (p.promo) html += `<div style="background:linear-gradient(135deg,var(--sec-accent),#1e293b);color:#fff;border-radius:18px;padding:18px;"><div style="font-weight:800;font-size:0.96rem;margin-bottom:4px;">✦ ${esc(p.promo.t)}</div><div style="font-size:0.8rem;opacity:0.9;">${esc(p.promo.s)}</div></div>`;
       return html;
@@ -1365,6 +1445,10 @@
       const heroImg = uploadedPhotoUrl || p.hero;
       const mono = name.charAt(0).toUpperCase();
 
+      if (document.body.classList.contains('customer-mode')) {
+        document.title = `${name} — ${sector}`;
+      }
+
       const waLink = waUrl(phone, p.waText);
       const svcWa = s => waLinkAttrs(waUrl(phone, `Merhaba ${name}, *${s}* hakkında bilgi ve fiyat alabilir miyim?`));
       const telLink = `tel:${phone.replace(/\s+/g,'')}`;
@@ -1375,19 +1459,19 @@
       const footCard = renderAgencyFooterCard(name);
 
       if (currentTemplate === 'Modern Minimal') {
-        frame.innerHTML = `<div class="dm-shell a1" style="${accentStyle}">${topBar}<div class="a1-nav"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><div style="width:28px;height:28px;border-radius:8px;background:var(--sec-accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:0.82rem;flex-shrink:0;">${esc(mono)}</div><strong style="font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(name)}</strong></div><a ${waLinkAttrs(waLink)} style="background:#25d366;color:#052e16;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:0.75rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${WA_SVG} Yaz</a></div><div class="a1-hero"><span style="display:inline-flex;align-items:center;gap:6px;background:#e8e8ed;padding:5px 12px;border-radius:999px;font-size:0.73rem;font-weight:700;"><span class="dm-pulse"></span> ${esc(sector)} • ★ 4.9</span><h1>${esc(name)}</h1><p style="color:#6e6e73;font-size:0.95rem;max-width:540px;margin:0 auto 18px;">${esc(slogan)}</p><div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;"><a ${waLinkAttrs(waLink)} style="background:var(--sec-accent);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:700;font-size:0.85rem;display:inline-flex;align-items:center;gap:6px;">${WA_SVG} ${esc(p.cta)}</a><a href="${mapLink}" target="_blank" style="background:#fff;color:#1d1d1f;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600;font-size:0.85rem;border:1px solid #d2d2d7;">Yol Tarifi</a></div><img src="${heroImg}" class="a1-hero-img" alt="${esc(name)}" /></div><div class="a1-body"><div class="a1-bento3">${p.trust.map(t=>`<div class="a1-card" style="text-align:center;"><div style="font-weight:800;font-size:1rem;color:var(--sec-accent);">${esc(t[0])}</div><div style="font-size:0.72rem;color:#6e6e73;">${esc(t[1])}</div></div>`).join('')}</div>${renderInteractiveWidget(p, 'a1-card')}${renderSectorExtras(p, 'a1-card', false)}<div><h2 style="font-size:1.12rem;font-weight:800;margin-bottom:10px;">Öne Çıkan Hizmetler</h2><div class="a1-list">${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'Özel',d:'Detaylı bilgi için WhatsApp\'tan ulaşın.'}; return `<a ${svcWa(s)} class="a1-row"><div><div style="font-weight:700;font-size:0.9rem;">${esc(s)} <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:#f0f0f5;color:var(--sec-accent);margin-left:4px;">${esc(m.t)}</span></div><div style="font-size:0.76rem;color:#6e6e73;margin-top:2px;">${esc(m.d)}</div></div><span style="color:#16a34a;font-size:0.78rem;font-weight:700;white-space:nowrap;">Sor →</span></a>`; }).join('')}</div></div><div class="a1-gal"><img src="${p.gallery[0]}" style="height:212px;" /><div style="display:grid;gap:10px;"><img src="${p.gallery[1]}" style="height:101px;" /><img src="${p.gallery[2]}" style="height:101px;" /></div></div><div style="display:grid;grid-template-columns:1fr;gap:10px;">${p.reviews.map(r=>`<div class="a1-card"><div style="color:#f59e0b;font-size:0.82rem;">★★★★★</div><p style="font-size:0.85rem;margin:5px 0;">"${esc(r.t)}"</p><div style="font-size:0.73rem;color:#6e6e73;font-weight:600;">${esc(r.a)} • ${esc(r.d)}</div></div>`).join('')}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div class="a1-card"><div style="font-size:0.7rem;color:#6e6e73;font-weight:700;">SAATLER & TEL</div><div style="font-weight:700;font-size:0.85rem;margin-top:4px;">${esc(hours)}</div><div style="font-size:0.82rem;color:var(--sec-accent);font-weight:700;margin-top:2px;">${esc(phone)}</div></div><div class="a1-card"><div style="font-size:0.7rem;color:#6e6e73;font-weight:700;">ADRES</div><div style="font-weight:700;font-size:0.83rem;margin-top:4px;">${esc(address)}</div><a href="${mapLink}" target="_blank" style="font-size:0.76rem;color:var(--sec-accent);font-weight:700;text-decoration:none;">Haritada Aç →</a></div></div></div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, false)}</div>`;
+        frame.innerHTML = `<div class="dm-shell a1" style="${accentStyle}">${topBar}<div class="a1-nav"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><div style="width:28px;height:28px;border-radius:8px;background:var(--sec-accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:0.82rem;flex-shrink:0;">${esc(mono)}</div><strong style="font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(name)}</strong></div><a ${waLinkAttrs(waLink)} style="background:#25d366;color:#052e16;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:0.75rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;">${WA_SVG} Yaz</a></div><div class="a1-hero"><span style="display:inline-flex;align-items:center;gap:6px;background:#e8e8ed;padding:5px 12px;border-radius:999px;font-size:0.73rem;font-weight:700;"><span class="dm-pulse"></span> ${esc(sector)} • ★ 4.9</span><h1>${esc(name)}</h1><p style="color:#6e6e73;font-size:0.95rem;max-width:540px;margin:0 auto 18px;">${esc(slogan)}</p><div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;"><a ${waLinkAttrs(waLink)} style="background:var(--sec-accent);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:700;font-size:0.85rem;display:inline-flex;align-items:center;gap:6px;">${WA_SVG} ${esc(p.cta)}</a><a href="${mapLink}" target="_blank" rel="noopener" style="background:#fff;color:#1d1d1f;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600;font-size:0.85rem;border:1px solid #d2d2d7;">Yol Tarifi</a></div><img src="${heroImg}" class="a1-hero-img" alt="${esc(name)}" /></div><div class="a1-body"><div class="a1-bento3">${p.trust.map(t=>`<div class="a1-card" style="text-align:center;"><div style="font-weight:800;font-size:1rem;color:var(--sec-accent);">${esc(t[0])}</div><div style="font-size:0.72rem;color:#6e6e73;">${esc(t[1])}</div></div>`).join('')}</div>${renderInteractiveWidget(p, 'a1-card')}${renderSectorExtras(p, 'a1-card', false)}<div><h2 style="font-size:1.12rem;font-weight:800;margin-bottom:10px;">Öne Çıkan Hizmetler</h2><div class="a1-list">${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'Özel',d:'Detaylı bilgi için WhatsApp\'tan ulaşın.'}; return `<a ${svcWa(s)} class="a1-row"><div><div style="font-weight:700;font-size:0.9rem;">${esc(s)} <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:#f0f0f5;color:var(--sec-accent);margin-left:4px;">${esc(m.t)}</span></div><div style="font-size:0.76rem;color:#6e6e73;margin-top:2px;">${esc(m.d)}</div></div><span style="color:#16a34a;font-size:0.78rem;font-weight:700;white-space:nowrap;">Sor →</span></a>`; }).join('')}</div></div><div class="a1-gal"><img src="${p.gallery[0]}" style="height:212px;" /><div style="display:grid;gap:10px;"><img src="${p.gallery[1]}" style="height:101px;" /><img src="${p.gallery[2]}" style="height:101px;" /></div></div><div style="display:grid;grid-template-columns:1fr;gap:10px;">${p.reviews.map(r=>`<div class="a1-card"><div style="color:#f59e0b;font-size:0.82rem;">★★★★★</div><p style="font-size:0.85rem;margin:5px 0;">"${esc(r.t)}"</p><div style="font-size:0.73rem;color:#6e6e73;font-weight:600;">${esc(r.a)} • ${esc(r.d)}</div></div>`).join('')}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div class="a1-card"><div style="font-size:0.7rem;color:#6e6e73;font-weight:700;">ÇALIŞMA SAATLERİ</div><div style="font-weight:700;font-size:0.85rem;margin-top:4px;">${esc(hours)}</div></div><div class="a1-card"><div style="font-size:0.7rem;color:#6e6e73;font-weight:700;">TELEFON</div><div style="font-size:0.86rem;color:var(--sec-accent);font-weight:800;margin-top:4px;">${esc(phone)}</div></div></div>${renderLiveMap(name, address, mapLink, 'a1-card')}</div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, false)}</div>`;
       }
       else if (currentTemplate === 'Klasik Lüks') {
-        frame.innerHTML = `<div class="dm-shell a2" style="${accentStyle}">${topBar}<div class="a2-head"><div style="font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--sec-accent);font-weight:700;">${esc(sector)}</div><div class="a2-serif" style="font-size:1.5rem;font-weight:700;margin-top:2px;">${esc(name)}</div></div><div class="a2-hero"><div class="a2-frame"><img src="${heroImg}" alt="${esc(name)}" /></div><p class="a2-serif" style="font-style:italic;font-size:1.1rem;color:#4a3f35;max-width:520px;margin:0 auto 18px;">"${esc(slogan)}"</p><a ${waLinkAttrs(waLink)} style="display:inline-flex;align-items:center;gap:8px;background:#1e1915;color:#f8f4ec;text-decoration:none;padding:13px 26px;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;">${WA_SVG} ${esc(p.cta)}</a></div><div class="a2-body"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">${p.trust.map(t=>`<div class="a2-card" style="padding:12px 8px;"><div class="a2-serif" style="font-weight:700;font-size:1rem;color:var(--sec-accent);">${esc(t[0])}</div><div style="font-size:0.7rem;color:#6b5d4f;">${esc(t[1])}</div></div>`).join('')}</div>${renderInteractiveWidget(p, 'a2-card')}${renderSectorExtras(p, 'a2-card', false)}<div><h2 class="a2-sec">Hizmet Menüsü</h2>${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'Özel',d:'Detaylı bilgi için ulaşın.'}; return `<a ${svcWa(s)} class="a2-menu-row"><div><div style="display:flex;align-items:baseline;gap:8px;"><span class="a2-serif" style="color:var(--sec-accent);font-weight:700;">0${i+1}</span><strong style="font-size:0.93rem;">${esc(s)}</strong><span style="font-size:0.7rem;color:var(--sec-accent);">(${esc(m.t)})</span></div><div style="font-size:0.77rem;color:#6b5d4f;margin-top:3px;padding-left:24px;">${esc(m.d)}</div></div><span style="font-size:0.72rem;color:var(--sec-accent);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;white-space:nowrap;">Sor →</span></a>`; }).join('')}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${p.gallery.map(img=>`<div class="a2-frame" style="margin:0;padding:4px;"><img src="${img}" style="height:115px;" /></div>`).join('')}</div>${p.reviews.map(r=>`<div class="a2-card" style="text-align:center;border-top:2px solid var(--sec-accent);"><div style="color:var(--sec-accent);margin-bottom:5px;">★★★★★</div><p class="a2-serif" style="font-style:italic;font-size:1rem;margin-bottom:7px;">"${esc(r.t)}"</p><span style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#7a6a58;">— ${esc(r.a)} • ${esc(r.d)}</span></div>`).join('')}<div style="text-align:center;font-size:0.84rem;color:#5a4d40;line-height:1.8;padding:10px 0;"><div><strong>${esc(address)}</strong></div><div>${esc(hours)} • <a href="${telLink}" style="color:var(--sec-accent);font-weight:700;">${esc(phone)}</a></div></div></div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, true)}</div>`;
+        frame.innerHTML = `<div class="dm-shell a2" style="${accentStyle}">${topBar}<div class="a2-head"><div style="font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--sec-accent);font-weight:700;">${esc(sector)}</div><div class="a2-serif" style="font-size:1.5rem;font-weight:700;margin-top:2px;">${esc(name)}</div></div><div class="a2-hero"><div class="a2-frame"><img src="${heroImg}" alt="${esc(name)}" /></div><p class="a2-serif" style="font-style:italic;font-size:1.1rem;color:#4a3f35;max-width:520px;margin:0 auto 18px;">"${esc(slogan)}"</p><a ${waLinkAttrs(waLink)} style="display:inline-flex;align-items:center;gap:8px;background:#1e1915;color:#f8f4ec;text-decoration:none;padding:13px 26px;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;">${WA_SVG} ${esc(p.cta)}</a></div><div class="a2-body"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">${p.trust.map(t=>`<div class="a2-card" style="padding:12px 8px;"><div class="a2-serif" style="font-weight:700;font-size:1rem;color:var(--sec-accent);">${esc(t[0])}</div><div style="font-size:0.7rem;color:#6b5d4f;">${esc(t[1])}</div></div>`).join('')}</div>${renderInteractiveWidget(p, 'a2-card')}${renderSectorExtras(p, 'a2-card', false)}<div><h2 class="a2-sec">Hizmet Menüsü</h2>${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'Özel',d:'Detaylı bilgi için ulaşın.'}; return `<a ${svcWa(s)} class="a2-menu-row"><div><div style="display:flex;align-items:baseline;gap:8px;"><span class="a2-serif" style="color:var(--sec-accent);font-weight:700;">0${i+1}</span><strong style="font-size:0.93rem;">${esc(s)}</strong><span style="font-size:0.7rem;color:var(--sec-accent);">(${esc(m.t)})</span></div><div style="font-size:0.77rem;color:#6b5d4f;margin-top:3px;padding-left:24px;">${esc(m.d)}</div></div><span style="font-size:0.72rem;color:var(--sec-accent);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;white-space:nowrap;">Sor →</span></a>`; }).join('')}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${p.gallery.map(img=>`<div class="a2-frame" style="margin:0;padding:4px;"><img src="${img}" style="height:115px;" /></div>`).join('')}</div>${p.reviews.map(r=>`<div class="a2-card" style="text-align:center;border-top:2px solid var(--sec-accent);"><div style="color:var(--sec-accent);margin-bottom:5px;">★★★★★</div><p class="a2-serif" style="font-style:italic;font-size:1rem;margin-bottom:7px;">"${esc(r.t)}"</p><span style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#7a6a58;">— ${esc(r.a)} • ${esc(r.d)}</span></div>`).join('')}<div style="text-align:center;font-size:0.84rem;color:#5a4d40;line-height:1.8;"><div>${esc(hours)} • <a href="${telLink}" style="color:var(--sec-accent);font-weight:700;">${esc(phone)}</a></div></div>${renderLiveMap(name, address, mapLink, 'a2-card')}</div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, true)}</div>`;
       }
       else if (currentTemplate === 'Prestige Dark') {
-        frame.innerHTML = `<div class="dm-shell a3" style="${accentStyle}">${topBar}<div class="a3-hero" style="background-image:url('${heroImg}')"><div class="a3-hero-in"><span style="display:inline-flex;align-items:center;gap:6px;color:var(--sec-accent);font-size:0.73rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;"><span class="dm-pulse"></span> ★ 4.9 • ${esc(sector)}</span><h1 style="font-size:clamp(1.95rem,5cqi,3rem);font-weight:800;line-height:1.05;margin:8px 0 10px;">${esc(name)}</h1><p style="opacity:0.84;font-size:0.93rem;max-width:520px;margin-bottom:18px;">${esc(slogan)}</p><div style="display:flex;gap:10px;flex-wrap:wrap;"><a ${waLinkAttrs(waLink)} style="background:var(--sec-accent);color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:700;font-size:0.85rem;display:inline-flex;align-items:center;gap:7px;">${WA_SVG} ${esc(p.cta)}</a><a href="${mapLink}" target="_blank" style="background:rgba(255,255,255,0.12);color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:600;font-size:0.85rem;border:1px solid rgba(255,255,255,0.22);">Yol Tarifi</a></div></div></div><div class="a3-glass">${p.trust.map(t=>`<div><div style="color:var(--sec-accent);font-weight:800;font-size:0.96rem;">${esc(t[0])}</div><div style="font-size:0.69rem;opacity:0.75;">${esc(t[1])}</div></div>`).join('')}</div><div class="a3-body">${renderInteractiveWidget(p, 'a3-card')}${renderSectorExtras(p, 'a3-card', true)}<div><h2 style="font-size:1.12rem;font-weight:800;margin-bottom:12px;">Özel Hizmetlerimiz</h2><div class="a3-grid2">${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'VIP',d:'WhatsApp\'tan anında bilgi alın.'}; return `<a ${svcWa(s)} class="a3-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;"><div style="display:flex;justify-content:space-between;gap:6px;"><strong style="font-size:0.9rem;">${esc(s)}</strong><span style="font-size:0.68rem;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.08);color:var(--sec-accent);white-space:nowrap;">${esc(m.t)}</span></div><div style="font-size:0.76rem;opacity:0.72;">${esc(m.d)}</div><span style="font-size:0.74rem;color:#25d366;font-weight:700;">WhatsApp'tan Sor →</span></a>`; }).join('')}</div></div><div style="display:grid;gap:10px;"><img src="${p.gallery[0]}" style="width:100%;height:195px;object-fit:cover;border-radius:16px;" /><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><img src="${p.gallery[1]}" style="width:100%;height:120px;object-fit:cover;border-radius:16px;" /><img src="${p.gallery[2]}" style="width:100%;height:120px;object-fit:cover;border-radius:16px;" /></div></div><div class="a3-grid2">${p.reviews.map(r=>`<div class="a3-card"><div style="color:#f59e0b;font-size:0.82rem;">★★★★★</div><p style="font-size:0.83rem;opacity:0.88;margin:6px 0;">"${esc(r.t)}"</p><span style="font-size:0.72rem;opacity:0.65;">${esc(r.a)} • ${esc(r.d)}</span></div>`).join('')}</div><div class="a3-card"><div style="font-size:0.7rem;color:var(--sec-accent);font-weight:700;letter-spacing:0.08em;">İLETİŞİM & KONUM</div><div style="font-weight:700;margin-top:4px;">${esc(address)}</div><div style="font-size:0.83rem;opacity:0.76;margin-top:3px;">${esc(hours)} • ${esc(phone)}</div></div></div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, true)}</div>`;
+        frame.innerHTML = `<div class="dm-shell a3" style="${accentStyle}">${topBar}<div class="a3-hero" style="background-image:url('${heroImg}')"><div class="a3-hero-in"><span style="display:inline-flex;align-items:center;gap:6px;color:var(--sec-accent);font-size:0.73rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;"><span class="dm-pulse"></span> ★ 4.9 • ${esc(sector)}</span><h1 style="font-size:clamp(1.95rem,5cqi,3rem);font-weight:800;line-height:1.05;margin:8px 0 10px;">${esc(name)}</h1><p style="opacity:0.84;font-size:0.93rem;max-width:520px;margin-bottom:18px;">${esc(slogan)}</p><div style="display:flex;gap:10px;flex-wrap:wrap;"><a ${waLinkAttrs(waLink)} style="background:var(--sec-accent);color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:700;font-size:0.85rem;display:inline-flex;align-items:center;gap:7px;">${WA_SVG} ${esc(p.cta)}</a><a href="${mapLink}" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.12);color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:600;font-size:0.85rem;border:1px solid rgba(255,255,255,0.22);">Yol Tarifi</a></div></div></div><div class="a3-glass">${p.trust.map(t=>`<div><div style="color:var(--sec-accent);font-weight:800;font-size:0.96rem;">${esc(t[0])}</div><div style="font-size:0.69rem;opacity:0.75;">${esc(t[1])}</div></div>`).join('')}</div><div class="a3-body">${renderInteractiveWidget(p, 'a3-card')}${renderSectorExtras(p, 'a3-card', true)}<div><h2 style="font-size:1.12rem;font-weight:800;margin-bottom:12px;">Özel Hizmetlerimiz</h2><div class="a3-grid2">${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'VIP',d:'WhatsApp\'tan anında bilgi alın.'}; return `<a ${svcWa(s)} class="a3-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;"><div style="display:flex;justify-content:space-between;gap:6px;"><strong style="font-size:0.9rem;">${esc(s)}</strong><span style="font-size:0.68rem;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.08);color:var(--sec-accent);white-space:nowrap;">${esc(m.t)}</span></div><div style="font-size:0.76rem;opacity:0.72;">${esc(m.d)}</div><span style="font-size:0.74rem;color:#25d366;font-weight:700;">WhatsApp'tan Sor →</span></a>`; }).join('')}</div></div><div style="display:grid;gap:10px;"><img src="${p.gallery[0]}" style="width:100%;height:195px;object-fit:cover;border-radius:16px;" /><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><img src="${p.gallery[1]}" style="width:100%;height:120px;object-fit:cover;border-radius:16px;" /><img src="${p.gallery[2]}" style="width:100%;height:120px;object-fit:cover;border-radius:16px;" /></div></div><div class="a3-grid2">${p.reviews.map(r=>`<div class="a3-card"><div style="color:#f59e0b;font-size:0.82rem;">★★★★★</div><p style="font-size:0.83rem;opacity:0.88;margin:6px 0;">"${esc(r.t)}"</p><span style="font-size:0.72rem;opacity:0.65;">${esc(r.a)} • ${esc(r.d)}</span></div>`).join('')}</div><div class="a3-card"><div style="font-size:0.7rem;color:var(--sec-accent);font-weight:700;letter-spacing:0.08em;">SAATLER & TELEFON</div><div style="font-size:0.86rem;font-weight:700;margin-top:4px;">${esc(hours)} • ${esc(phone)}</div></div>${renderLiveMap(name, address, mapLink, 'a3-card')}</div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, true)}</div>`;
       }
       else if (currentTemplate === 'Hızlı Randevu') {
-        frame.innerHTML = `<div class="dm-shell a4" style="${accentStyle}">${topBar}<div class="a4-banner" style="background-image:url('${heroImg}')"></div><div class="a4-profile"><div class="a4-box"><div style="display:flex;align-items:center;gap:13px;"><div style="width:56px;height:56px;border-radius:17px;background:var(--sec-accent);color:#fff;font-size:1.45rem;font-weight:800;display:grid;place-items:center;flex-shrink:0;">${esc(mono)}</div><div><div style="font-weight:800;font-size:1.08rem;line-height:1.2;">${esc(name)} <span style="color:#0284c7;">✓</span></div><div style="font-size:0.78rem;color:#64748b;margin-top:2px;">${esc(sector)} • ★ 4.9</div><div style="font-size:0.73rem;color:#16a34a;font-weight:700;margin-top:2px;"><span class="dm-pulse"></span> Şimdi Açık (${esc(hours)})</div></div></div><p style="font-size:0.83rem;color:#475569;margin-top:11px;">${esc(slogan)}</p><div class="a4-quick"><a ${waLinkAttrs(waLink)} style="background:#25d366;color:#052e16;">${WA_SVG} WhatsApp</a><a href="${telLink}" style="background:var(--sec-accent);color:#fff;">Hemen Ara</a><a href="${mapLink}" target="_blank" style="background:#e2e8f0;color:#0f172a;">Yol Tarifi</a></div></div></div><div class="a4-body">${renderInteractiveWidget(p, 'a4-box')}<div class="a4-box"><div style="font-weight:800;font-size:0.98rem;margin-bottom:6px;">Hizmet Seç & Anında Sor</div>${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'Hızlı',d:'Anında fiyat & randevu onayı.'}; return `<div class="a4-svc"><div><div style="font-weight:700;font-size:0.87rem;">${esc(s)} <span style="font-size:0.68rem;color:var(--sec-accent);">• ${esc(m.t)}</span></div><div style="font-size:0.74rem;color:#64748b;">${esc(m.d)}</div></div><a ${svcWa(s)} style="background:#16a34a;color:#fff;text-decoration:none;padding:7px 12px;border-radius:10px;font-size:0.75rem;font-weight:700;white-space:nowrap;">Seç →</a></div>`; }).join('')}</div>${renderSectorExtras(p, 'a4-box', false)}<div class="a4-box"><div style="font-weight:800;font-size:0.94rem;margin-bottom:10px;">Fotoğraflar</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${p.gallery.map(img=>`<img src="${img}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;" />`).join('')}</div></div><div class="a4-box"><div style="font-weight:800;font-size:0.94rem;margin-bottom:6px;">Onaylı Müşteri Yorumları</div>${p.reviews.map(r=>`<div style="padding:9px 0;border-bottom:1px solid #f1f5f9;"><div style="color:#f59e0b;font-size:0.8rem;">★★★★★</div><div style="font-size:0.83rem;margin:3px 0;">"${esc(r.t)}"</div><div style="font-size:0.72rem;color:#64748b;font-weight:600;">${esc(r.a)} • ${esc(r.d)}</div></div>`).join('')}</div><div class="a4-box" style="font-size:0.83rem;color:#475569;"><strong>Adres:</strong> ${esc(address)}<br><strong>Telefon:</strong> ${esc(phone)}</div></div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, false)}</div>`;
+        frame.innerHTML = `<div class="dm-shell a4" style="${accentStyle}">${topBar}<div class="a4-banner" style="background-image:url('${heroImg}')"></div><div class="a4-profile"><div class="a4-box"><div style="display:flex;align-items:center;gap:13px;"><div style="width:56px;height:56px;border-radius:17px;background:var(--sec-accent);color:#fff;font-size:1.45rem;font-weight:800;display:grid;place-items:center;flex-shrink:0;">${esc(mono)}</div><div><div style="font-weight:800;font-size:1.08rem;line-height:1.2;">${esc(name)} <span style="color:#0284c7;">✓</span></div><div style="font-size:0.78rem;color:#64748b;margin-top:2px;">${esc(sector)} • ★ 4.9</div><div style="font-size:0.73rem;color:#16a34a;font-weight:700;margin-top:2px;"><span class="dm-pulse"></span> Şimdi Açık (${esc(hours)})</div></div></div><p style="font-size:0.83rem;color:#475569;margin-top:11px;">${esc(slogan)}</p><div class="a4-quick"><a ${waLinkAttrs(waLink)} style="background:#25d366;color:#052e16;">${WA_SVG} WhatsApp</a><a href="${telLink}" style="background:var(--sec-accent);color:#fff;">Hemen Ara</a><a href="${mapLink}" target="_blank" rel="noopener" style="background:#e2e8f0;color:#0f172a;">Yol Tarifi</a></div></div></div><div class="a4-body">${renderInteractiveWidget(p, 'a4-box')}<div class="a4-box"><div style="font-weight:800;font-size:0.98rem;margin-bottom:6px;">Hizmet Seç & Anında Sor</div>${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'Hızlı',d:'Anında fiyat & randevu onayı.'}; return `<div class="a4-svc"><div><div style="font-weight:700;font-size:0.87rem;">${esc(s)} <span style="font-size:0.68rem;color:var(--sec-accent);">• ${esc(m.t)}</span></div><div style="font-size:0.74rem;color:#64748b;">${esc(m.d)}</div></div><a ${svcWa(s)} style="background:#16a34a;color:#fff;text-decoration:none;padding:7px 12px;border-radius:10px;font-size:0.75rem;font-weight:700;white-space:nowrap;">Seç →</a></div>`; }).join('')}</div>${renderSectorExtras(p, 'a4-box', false)}<div class="a4-box"><div style="font-weight:800;font-size:0.94rem;margin-bottom:10px;">Fotoğraflar</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${p.gallery.map(img=>`<img src="${img}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;" />`).join('')}</div></div><div class="a4-box"><div style="font-weight:800;font-size:0.94rem;margin-bottom:6px;">Onaylı Müşteri Yorumları</div>${p.reviews.map(r=>`<div style="padding:9px 0;border-bottom:1px solid #f1f5f9;"><div style="color:#f59e0b;font-size:0.8rem;">★★★★★</div><div style="font-size:0.83rem;margin:3px 0;">"${esc(r.t)}"</div><div style="font-size:0.72rem;color:#64748b;font-weight:600;">${esc(r.a)} • ${esc(r.d)}</div></div>`).join('')}</div>${renderLiveMap(name, address, mapLink, 'a4-box')}</div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, false)}</div>`;
       }
       else {
-        frame.innerHTML = `<div class="dm-shell a5" style="${accentStyle}">${topBar}<div class="a5-hero"><div class="a5-arch"><img src="${heroImg}" alt="${esc(name)}" /></div><div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--sec-accent);font-weight:800;margin-bottom:6px;">✦ ${esc(sector)}</div><h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.85rem,4.5cqi,2.65rem);line-height:1.1;margin-bottom:10px;">${esc(name)}</h1><p style="font-size:0.92rem;color:#6e534b;max-width:460px;margin:0 auto 18px;">${esc(slogan)}</p><a ${waLinkAttrs(waLink)} style="display:inline-flex;align-items:center;gap:7px;background:var(--sec-accent);color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:700;font-size:0.86rem;">${WA_SVG} ${esc(p.cta)}</a></div><div class="a5-body"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">${p.trust.map(t=>`<div class="a5-card" style="padding:12px 8px;"><div style="font-weight:800;font-size:0.95rem;color:var(--sec-accent);">${esc(t[0])}</div><div style="font-size:0.7rem;color:#7d5e55;">${esc(t[1])}</div></div>`).join('')}</div>${renderInteractiveWidget(p, 'a5-card')}<div><h2 style="text-align:center;font-family:'Playfair Display',serif;font-size:1.32rem;margin-bottom:12px;">Özenle Sunduğumuz Hizmetler</h2><div style="display:grid;gap:10px;">${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'Özel',d:'Bilgi almak için dokunun.'}; return `<a ${svcWa(s)} class="a5-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;"><div><div style="font-weight:700;font-size:0.9rem;">✦ ${esc(s)} <span style="font-size:0.7rem;color:var(--sec-accent);">(${esc(m.t)})</span></div><div style="font-size:0.77rem;color:#7a5b52;margin-top:2px;">${esc(m.d)}</div></div><span style="color:#16a34a;font-size:0.76rem;font-weight:700;white-space:nowrap;">Sor →</span></a>`; }).join('')}</div></div>${renderSectorExtras(p, 'a5-card', false)}<div class="a5-gal">${p.gallery.map(img=>`<img src="${img}" alt="${esc(name)}" />`).join('')}</div><div style="display:flex;flex-direction:column;gap:10px;">${p.reviews.map(r=>`<div class="a5-bubble"><div style="color:var(--sec-accent);font-size:0.82rem;margin-bottom:4px;">★★★★★</div><p style="font-size:0.86rem;margin-bottom:5px;">"${esc(r.t)}"</p><span style="font-size:0.74rem;font-weight:700;color:#8a6a60;">— ${esc(r.a)} • ${esc(r.d)}</span></div>`).join('')}</div><div class="a5-card" style="text-align:center;font-size:0.85rem;"><div style="font-weight:800;margin-bottom:4px;">Bizi Ziyaret Edin</div><div style="color:#6e534b;">${esc(address)}</div><div style="color:#6e534b;margin:4px 0 10px;">${esc(hours)} • ${esc(phone)}</div><a href="${mapLink}" target="_blank" style="color:var(--sec-accent);font-weight:700;text-decoration:none;">Haritada Yol Tarifi Al →</a></div></div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, false)}</div>`;
+        frame.innerHTML = `<div class="dm-shell a5" style="${accentStyle}">${topBar}<div class="a5-hero"><div class="a5-arch"><img src="${heroImg}" alt="${esc(name)}" /></div><div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--sec-accent);font-weight:800;margin-bottom:6px;">✦ ${esc(sector)}</div><h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.85rem,4.5cqi,2.65rem);line-height:1.1;margin-bottom:10px;">${esc(name)}</h1><p style="font-size:0.92rem;color:#6e534b;max-width:460px;margin:0 auto 18px;">${esc(slogan)}</p><a ${waLinkAttrs(waLink)} style="display:inline-flex;align-items:center;gap:7px;background:var(--sec-accent);color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:700;font-size:0.86rem;">${WA_SVG} ${esc(p.cta)}</a></div><div class="a5-body"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">${p.trust.map(t=>`<div class="a5-card" style="padding:12px 8px;"><div style="font-weight:800;font-size:0.95rem;color:var(--sec-accent);">${esc(t[0])}</div><div style="font-size:0.7rem;color:#7d5e55;">${esc(t[1])}</div></div>`).join('')}</div>${renderInteractiveWidget(p, 'a5-card')}<div><h2 style="text-align:center;font-family:'Playfair Display',serif;font-size:1.32rem;margin-bottom:12px;">Özenle Sunduğumuz Hizmetler</h2><div style="display:grid;gap:10px;">${svcs.map((s,i)=>{ const m=p.meta[i]||{t:'Özel',d:'Bilgi almak için dokunun.'}; return `<a ${svcWa(s)} class="a5-card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;"><div><div style="font-weight:700;font-size:0.9rem;">✦ ${esc(s)} <span style="font-size:0.7rem;color:var(--sec-accent);">(${esc(m.t)})</span></div><div style="font-size:0.77rem;color:#7a5b52;margin-top:2px;">${esc(m.d)}</div></div><span style="color:#16a34a;font-size:0.76rem;font-weight:700;white-space:nowrap;">Sor →</span></a>`; }).join('')}</div></div>${renderSectorExtras(p, 'a5-card', false)}<div class="a5-gal">${p.gallery.map(img=>`<img src="${img}" alt="${esc(name)}" />`).join('')}</div><div style="display:flex;flex-direction:column;gap:10px;">${p.reviews.map(r=>`<div class="a5-bubble"><div style="color:var(--sec-accent);font-size:0.82rem;margin-bottom:4px;">★★★★★</div><p style="font-size:0.86rem;margin-bottom:5px;">"${esc(r.t)}"</p><span style="font-size:0.74rem;font-weight:700;color:#8a6a60;">— ${esc(r.a)} • ${esc(r.d)}</span></div>`).join('')}</div><div class="a5-card" style="text-align:center;font-size:0.85rem;"><div style="font-weight:800;margin-bottom:4px;">Çalışma Saatleri & İletişim</div><div style="color:#6e534b;">${esc(hours)} • <strong>${esc(phone)}</strong></div></div>${renderLiveMap(name, address, mapLink, 'a5-card')}</div>${footCard}${renderFloatingAndDock(telLink, waLink, p.cta, false)}</div>`;
       }
     }
 
