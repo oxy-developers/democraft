@@ -79,8 +79,8 @@
     .glass-card { background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); border-radius: var(--radius-lg); padding: 24px; }
     .section-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; }
     .section-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; }
-    .search-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
-    @media (max-width: 780px) { .search-grid { grid-template-columns: 1fr; } }
+    .search-grid { display: grid; grid-template-columns: 1fr 1.25fr auto; gap: 12px; align-items: end; }
+    @media (max-width: 820px) { .search-grid { grid-template-columns: 1fr; } }
 
     label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
     input[type="text"], input[type="password"], textarea, select {
@@ -88,25 +88,77 @@
       color: var(--text-main); padding: 12px 14px; border-radius: var(--radius-md); font-family: inherit; font-size: 0.94rem; outline: none;
     }
 
-    /* DROPDOWNS */
+    /* ANIMATED DROPDOWNS & ACCORDION NEIGHBORHOODS */
     .custom-dropdown { position: relative; width: 100%; }
     .dropdown-trigger {
       width: 100%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border); color: var(--text-main);
       padding: 12px 14px; border-radius: var(--radius-md); font-family: inherit; font-size: 0.94rem; font-weight: 500;
-      display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .dropdown-arrow { width: 16px; height: 16px; transition: transform 0.28s ease; opacity: 0.75; }
+    .dropdown-trigger:hover, .custom-dropdown.open .dropdown-trigger {
+      border-color: rgba(255, 255, 255, 0.38); background: rgba(255, 255, 255, 0.1);
+    }
+    .dropdown-arrow { width: 16px; height: 16px; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); opacity: 0.75; flex-shrink: 0; }
     .custom-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
+
     .dropdown-menu {
-      position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: rgba(18, 22, 31, 0.96);
-      backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 16px; padding: 6px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55); z-index: 100; max-height: 260px; overflow-y: auto;
-      opacity: 0; transform: translateY(-10px) scale(0.98); pointer-events: none; transition: 0.22s ease;
+      position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: rgba(16, 20, 29, 0.97);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px; padding: 8px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62); z-index: 120;
+      max-height: 340px; overflow-y: auto; opacity: 0; transform: translateY(-10px) scale(0.98);
+      pointer-events: none; transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .custom-dropdown.open .dropdown-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-    .dropdown-item { width: 100%; border: none; background: transparent; color: var(--text-main); padding: 10px 12px; border-radius: 10px; font-family: inherit; font-size: 0.9rem; text-align: left; cursor: pointer; transition: 0.15s; }
-    .dropdown-item:hover { background: rgba(255, 255, 255, 0.1); transform: translateX(3px); }
+    .dropdown-menu::-webkit-scrollbar { width: 6px; }
+    .dropdown-menu::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 999px; }
+
+    .dropdown-search {
+      width: 100%; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff; padding: 9px 12px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 8px; outline: none;
+    }
+    .dropdown-search:focus { border-color: rgba(59, 130, 246, 0.6); }
+
+    .dropdown-hint {
+      font-size: 0.73rem; color: var(--text-muted); padding: 2px 8px 8px; display: block;
+    }
+
+    .dropdown-item {
+      width: 100%; border: none; background: transparent; color: var(--text-main); padding: 10px 12px;
+      border-radius: 10px; font-family: inherit; font-size: 0.9rem; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; transition: background 0.15s ease;
+    }
+    .dropdown-item:hover { background: rgba(255, 255, 255, 0.09); }
     .dropdown-item.selected { background: rgba(59, 130, 246, 0.22); color: #93c5fd; font-weight: 600; }
+
+    .district-group { margin-bottom: 2px; }
+    .district-row {
+      width: 100%; border: none; background: transparent; color: var(--text-main); padding: 10px 12px;
+      border-radius: 10px; font-family: inherit; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; transition: background 0.15s ease;
+    }
+    .district-row:hover { background: rgba(255, 255, 255, 0.09); }
+    .district-row.expanded { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
+    .district-meta { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+    .district-row.expanded .district-meta { color: #93c5fd; }
+
+    .neighborhood-list {
+      max-height: 0; overflow: hidden; opacity: 0; padding-left: 10px; margin-left: 10px;
+      border-left: 2px solid rgba(59, 130, 246, 0.35);
+      transition: max-height 0.32s ease, opacity 0.24s ease, padding 0.24s ease;
+    }
+    .district-group.open .neighborhood-list {
+      max-height: 520px; opacity: 1; padding-top: 4px; padding-bottom: 6px;
+    }
+
+    .nb-item {
+      width: 100%; border: none; background: transparent; color: #cbd5e1; padding: 7px 10px;
+      border-radius: 8px; font-family: inherit; font-size: 0.84rem; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; transition: 0.15s;
+    }
+    .nb-item:hover { background: rgba(255, 255, 255, 0.1); color: #fff; transform: translateX(3px); }
+    .nb-item.all-dist { color: #60a5fa; font-weight: 700; }
+    .nb-item.selected { background: rgba(59, 130, 246, 0.25); color: #fff; font-weight: 600; }
 
     .btn { border: none; border-radius: var(--radius-md); padding: 12px 20px; font-family: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; }
     .btn-sm { height: 36px; padding: 0 14px; font-size: 0.82rem; border-radius: 10px; }
@@ -114,10 +166,12 @@
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-whatsapp { background: #22c55e; color: #052e16; }
     .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
-    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text-main); border: 1px solid var(--glass-border); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text-main); border: 1px solid var(--glass-border); text-decoration: none; }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
 
     .status-banner { margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.88rem; display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .status-banner.info { display: flex; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.35); color: #bfdbfe; }
+    .status-banner.success { display: flex; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); color: #bbf7d0; }
     .status-banner.warn { display: flex; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; }
 
     .leads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; margin-top: 24px; }
@@ -126,8 +180,10 @@
     .lead-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .lead-name { font-size: 1.08rem; font-weight: 700; }
     .lead-meta { font-size: 0.84rem; color: var(--text-muted); margin-top: 4px; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
     .badge-rating { background: rgba(250, 204, 21, 0.16); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.3); }
+    .badge-verified { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); display: inline-block; margin-top: 6px; }
+    .verify-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .ai-box { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: var(--radius-md); padding: 12px; font-size: 0.85rem; }
     .ai-box strong { color: #93c5fd; }
     .lead-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
@@ -157,11 +213,7 @@
     body.customer-mode .preview-shell, body.customer-mode .preview-stage { padding: 0; border: none; border-radius: 0; background: transparent; min-height: 100vh; }
     body.customer-mode .preview-frame { border-radius: 0; width: 100% !important; border: none !important; max-height: none; min-height: 100vh; box-shadow: none; }
 
-    /* =====================================================================
-       5 COMPLETELY DIFFERENT TEMPLATE ARCHITECTURES
-       ===================================================================== */
-
-    /* --- 1. MODERN MINIMAL (APPLE / BENTO ARCHITECTURE) --- */
+    /* 5 DISTINCT ARCHITECTURES */
     .t1-wrap { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; background: #f5f5f7; color: #1d1d1f; min-height: 100%; padding-bottom: 40px; }
     .t1-nav { position: sticky; top: 12px; z-index: 20; margin: 0 16px; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,0.82); backdrop-filter: blur(18px); border: 1px solid rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
     .t1-hero { max-width: 860px; margin: 0 auto; padding: 34px 20px 20px; text-align: center; }
@@ -182,9 +234,7 @@
     .t1-gal img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; }
     .t1-gal-col { display: flex; flex-direction: column; gap: 10px; }
 
-    /* --- 2. KLASİK LÜKS (EDITORIAL / MAGAZINE ARCHITECTURE) --- */
     .t2-wrap { font-family: 'Inter', sans-serif; background: #f8f4ec; color: #1e1915; min-height: 100%; padding-bottom: 44px; }
-    .t2-serif { font-family: 'Playfair Display', serif; }
     .t2-top { text-align: center; padding: 22px 20px 16px; border-bottom: 1px solid #dfd3c0; }
     .t2-kicker { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: #9c7640; font-weight: 700; }
     .t2-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
@@ -200,7 +250,6 @@
     .t2-quote { text-align: center; padding: 24px 18px; background: #fffdf9; border-top: 2px solid #9c7640; border-bottom: 1px solid #dfd3c0; }
     .t2-quote p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; margin-bottom: 8px; }
 
-    /* --- 3. PRESTIGE DARK (CINEMATIC VIP ARCHITECTURE) --- */
     .t3-wrap { font-family: 'Plus Jakarta Sans', sans-serif; background: #07080c; color: #f4f4f5; min-height: 100%; padding-bottom: 90px; position: relative; }
     .t3-hero { position: relative; min-height: 410px; background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 22px 48px; }
     .t3-ov { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,8,12,0.3) 0%, rgba(7,8,12,0.65) 55%, #07080c 100%); }
@@ -213,7 +262,6 @@
     .t3-card { background: #11141e; border: 1px solid #202638; border-radius: 16px; padding: 16px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; }
     .t3-dock { position: sticky; bottom: 14px; margin: 0 18px; padding: 8px; border-radius: 16px; background: rgba(17, 20, 30, 0.92); border: 1px solid #2b3248; backdrop-filter: blur(14px); display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; z-index: 30; }
 
-    /* --- 4. HIZLI RANDEVU (APP / BOOKING PROFILE ARCHITECTURE) --- */
     .t4-wrap { font-family: 'Inter', sans-serif; background: #eef2f6; color: #0f172a; min-height: 100%; padding-bottom: 36px; }
     .t4-banner { height: 150px; background-size: cover; background-position: center; position: relative; }
     .t4-profile { max-width: 760px; margin: -38px auto 16px; padding: 0 16px; position: relative; z-index: 2; }
@@ -228,7 +276,6 @@
     .t4-svc-row:last-child { border-bottom: none; }
     .t4-book-btn { background: #16a34a; color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
 
-    /* --- 5. SICAK BUTİK (ORGANIC / ARCH STUDIO ARCHITECTURE) --- */
     .t5-wrap { font-family: 'Plus Jakarta Sans', sans-serif; background: #fdf6f2; color: #3a2621; min-height: 100%; padding-bottom: 44px; }
     .t5-hero { max-width: 820px; margin: 0 auto; padding: 28px 20px 18px; text-align: center; }
     .t5-arch { width: 230px; height: 260px; margin: 0 auto 20px; border-radius: 140px 140px 24px 24px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 18px 40px rgba(180, 90, 60, 0.14); }
@@ -257,14 +304,8 @@
         <p>Devam etmek için yetkili hesabınızla giriş yapın.</p>
       </div>
       <div id="authError" class="auth-error"></div>
-      <div>
-        <label>Kullanıcı Adı</label>
-        <input type="text" id="loginUser" placeholder="Kullanıcı adınız" required autocomplete="username" />
-      </div>
-      <div>
-        <label>Şifre</label>
-        <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password" />
-      </div>
+      <div><label>Kullanıcı Adı</label><input type="text" id="loginUser" placeholder="Kullanıcı adınız" required autocomplete="username" /></div>
+      <div><label>Şifre</label><input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password" /></div>
       <button type="submit" class="btn btn-primary" style="width:100%;">Giriş Yap</button>
     </form>
   </div>
@@ -320,7 +361,7 @@
     <section id="adminView">
       <div class="glass-card" style="overflow: visible;">
         <h1 class="section-title">Samsun'da Web Sitesi Olmayan İşletmeleri Bul</h1>
-        <p class="section-sub">Sektör ve Samsun ilçesini seç; Gemini AI işletmeleri tarasın, sektöre özel benzersiz demo ve WhatsApp mesajı hazırlasın.</p>
+        <p class="section-sub">Sektör, ilçe ve mahalle seç; canlı Google aramasıyla sadece gerçek ve web sitesi olmayan işletmeleri bul.</p>
         <div class="search-grid">
           <div>
             <label>Sektör Seç</label>
@@ -332,16 +373,22 @@
               <div class="dropdown-menu" id="sectorMenu"></div>
             </div>
           </div>
+
           <div>
-            <label>Konum (Samsun İlçeleri)</label>
+            <label>Konum (Samsun İlçe / Mahalle)</label>
             <div class="custom-dropdown" id="locationDropdown">
               <button type="button" class="dropdown-trigger" onclick="toggleDropdown('locationDropdown')">
                 <span id="locationSelectedText">Atakum, Samsun</span>
                 <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
-              <div class="dropdown-menu" id="locationMenu"></div>
+              <div class="dropdown-menu" id="locationMenu">
+                <input type="text" id="locSearchInput" class="dropdown-search" placeholder="İlçe veya mahalle ara..." oninput="filterLocations(this.value)" onclick="event.stopPropagation()" />
+                <span class="dropdown-hint">İlçeye 1 kez tıkla: mahalleler açılır • 2. kez tıkla: tüm ilçe seçilir</span>
+                <div id="locationAccordion"></div>
+              </div>
             </div>
           </div>
+
           <button class="btn btn-primary" id="searchBtn" onclick="findLeads()">İşletmeleri Bul & Analiz Et</button>
         </div>
         <div id="statusBanner" class="status-banner"></div>
@@ -518,7 +565,27 @@
     }
     setInterval(applyAuthUI, 30000);
 
-    /* SECTOR PRESETS */
+    /* SAMSUN İLÇELERİ VE MAHALLELERİ */
+    const SAMSUN_LOCATIONS = {
+      'Atakum': ['Cumhuriyet', 'Mimarsinan', 'Yenimahalle', 'Körfez', 'Denizevleri', 'Güzelyalı', 'Esenevler', 'İstiklal', 'Mevlana', 'Atatepe', 'Balaç', 'Alanlı', 'Çobanlı', 'Kurupelit', 'Büyükoyumca', 'İncesu', 'Taflan'],
+      'İlkadım': ['Kale', 'Ulugazi', 'Çiftlik', '19 Mayıs', 'Hürriyet', 'Bahçelievler', 'Kılıçdede', 'Fevzi Çakmak', 'Hançerli', 'Kadıköy', 'Liman', 'Baruthane', 'Kalkanca', 'Derebahçe', 'Kazım Karabekir', 'Reşadiye', 'İstasyon', 'Zeytinlik', 'Hastane', 'Pazar'],
+      'Canik': ['Karşıyaka', 'Kuzey Yıldızı', 'Yeni Mahalle', 'Gaziosmanpaşa', 'Belediyeevleri', 'Hasköy', 'Soğuksu', 'Yavuz Selim', 'Uludağ', 'Toptepe', 'Devgeriş', 'Düvecik', 'Hacı İsmail'],
+      'Tekkeköy': ['19 Mayıs', '23 Nisan', 'Cumhuriyet', 'Hürriyet', 'İstiklal', 'Kirazlık', 'Kutlukent', 'Sanayi', 'Şabanoğlu', 'Çırakman'],
+      'Bafra': ['Altınyaprak', 'Cumhuriyet', 'Emirefendi', 'Fatih', 'Fevzi Çakmak', 'Gazipaşa', 'Hacınabi', 'İshaklı', 'İsmetpaşa', 'Kızılırmak', 'Mevlana', 'Tabakhane'],
+      'Çarşamba': ['Orta', 'Sarıcalı', 'Sungurlu', 'Kirazlıkçay', 'Çay', 'Hasbahçe', 'Üçköprü', 'Yeşilırmak', 'Beyyenice'],
+      'Terme': ['Fenköy', 'Çay', 'Yeni Mahalle', 'Cumhuriyet', 'Elmalık', 'Yalı', 'Sakarya', 'Bahçelievler'],
+      'Vezirköprü': ['Atatürk', 'Cumhuriyet', 'Esentepe', 'Fatih', 'Fazıl Ahmet Paşa', 'Mehmet Paşa', 'Nalbantlı', 'Yeni Mahalle'],
+      'Havza': ['25 Mayıs', 'Bahçelievler', 'Boyalıca', 'Değirmenüstü', 'İcadiye', 'İnönü', 'Medrese', 'Memduhiye', 'Yeni Mahalle'],
+      'Kavak': ['19 Mayıs', 'Bahçelievler', 'Mehmetpaşa', 'Soğuksu', 'Yaşardoğu', 'Yeni Cami'],
+      '19 Mayıs': ['Atatürk', 'Ballıca', 'Cumhuriyet', 'Dereköy', 'İstiklal', 'Pazar', 'Yörükler'],
+      'Alaçam': ['Alparslan', 'Çeşme', 'Fatih', 'Yeni Cami', 'Yenicami', 'Yenice'],
+      'Ladik': ['Bahşi', 'Hacıalipınar', 'İskaniye', 'Koğa', 'Saray', 'Şehreküstü'],
+      'Ayvacık': ['Eyüp Sultan', 'Fatih', 'Orhangazi', 'Söğütpınar'],
+      'Salıpazarı': ['Bereket', 'Gökçeli', 'Orta', 'Yavaşbey', 'Yeni'],
+      'Asarcık': ['Biçincik', 'İmamlı', 'Yeni'],
+      'Yakakent': ['Hürriyet', 'Liman', 'Merkez', 'Yalı']
+    };
+
     const SECTOR_PRESETS = {
       'Berber': {
         tag: 'Erkek Kuaförü & Bakım', slogan: 'Yüz hatlarınıza özel modern kesim, sakal tasarımı ve VIP bakım deneyimi.',
@@ -634,42 +701,130 @@
       }
     };
 
-    const SAMSUN_DISTRICTS = ['Atakum', 'İlkadım', 'Canik', 'Tekkeköy', 'Bafra', 'Çarşamba', 'Terme', 'Vezirköprü', 'Havza', 'Kavak', 'Ladik', 'Alaçam', '19 Mayıs', 'Ayvacık', 'Salıpazarı', 'Asarcık', 'Yakakent'];
-
-    let selectedSector = 'Berber', selectedLocation = 'Atakum, Samsun', currentBuilderSector = 'Berber', currentTemplate = 'Modern Minimal', uploadedPhotoUrl = '', currentLeads = [];
+    let selectedSector = 'Berber';
+    let selectedLocation = 'Atakum, Samsun';
+    let expandedDistrict = null;
+    let currentBuilderSector = 'Berber';
+    let currentTemplate = 'Modern Minimal';
+    let uploadedPhotoUrl = '';
+    let currentLeads = [];
 
     function initDropdowns() {
       const sm = document.getElementById('sectorMenu'), ps = document.getElementById('bSectorPreset');
       sm.innerHTML = ''; ps.innerHTML = '';
       Object.keys(SECTOR_PRESETS).forEach(sec => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'dropdown-item' + (sec === selectedSector ? ' selected' : '');
-        b.textContent = sec; b.onclick = () => selectSectorOption(sec); sm.appendChild(b);
-        const o = document.createElement('option'); o.value = sec; o.textContent = sec; ps.appendChild(o);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dropdown-item' + (sec === selectedSector ? ' selected' : '');
+        b.textContent = sec;
+        b.onclick = () => selectSectorOption(sec);
+        sm.appendChild(b);
+
+        const o = document.createElement('option');
+        o.value = sec; o.textContent = sec; ps.appendChild(o);
       });
-      const lm = document.getElementById('locationMenu'); lm.innerHTML = '';
-      SAMSUN_DISTRICTS.forEach(d => {
-        const fl = `${d}, Samsun`, b = document.createElement('button'); b.type = 'button';
-        b.className = 'dropdown-item' + (fl === selectedLocation ? ' selected' : '');
-        b.textContent = d; b.onclick = () => selectLocationOption(fl); lm.appendChild(b);
+      renderLocationAccordion('');
+    }
+
+    function renderLocationAccordion(query) {
+      const container = document.getElementById('locationAccordion');
+      container.innerHTML = '';
+      const q = (query || '').trim().toLowerCase();
+
+      Object.entries(SAMSUN_LOCATIONS).forEach(([district, neighborhoods]) => {
+        const distMatches = district.toLowerCase().includes(q);
+        const matchingNbs = q ? neighborhoods.filter(nb => nb.toLowerCase().includes(q)) : neighborhoods;
+
+        if (q && !distMatches && matchingNbs.length === 0) return;
+
+        const isOpen = q ? true : (expandedDistrict === district);
+        const group = document.createElement('div');
+        group.className = 'district-group' + (isOpen ? ' open' : '');
+
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'district-row' + (isOpen ? ' expanded' : '');
+        row.innerHTML = `
+          <span>${escapeHtml(district)}</span>
+          <span class="district-meta">${isOpen ? 'Tüm ilçe için tekrar tıkla' : neighborhoods.length + ' mahalle ›'}</span>
+        `;
+        row.onclick = (e) => {
+          e.stopPropagation();
+          if (expandedDistrict === district && !q) {
+            selectLocationOption(`${district}, Samsun`);
+          } else {
+            expandedDistrict = district;
+            renderLocationAccordion('');
+          }
+        };
+
+        const list = document.createElement('div');
+        list.className = 'neighborhood-list';
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'nb-item all-dist' + (selectedLocation === `${district}, Samsun` ? ' selected' : '');
+        allBtn.innerHTML = `<span>Tüm ${escapeHtml(district)} (İlçe Geneli)</span><span>✓</span>`;
+        allBtn.onclick = (e) => {
+          e.stopPropagation();
+          selectLocationOption(`${district}, Samsun`);
+        };
+        list.appendChild(allBtn);
+
+        (distMatches ? neighborhoods : matchingNbs).forEach(nb => {
+          const fullVal = `${nb} Mah., ${district}, Samsun`;
+          const nbBtn = document.createElement('button');
+          nbBtn.type = 'button';
+          nbBtn.className = 'nb-item' + (selectedLocation === fullVal ? ' selected' : '');
+          nbBtn.textContent = `${nb} Mahallesi`;
+          nbBtn.onclick = (e) => {
+            e.stopPropagation();
+            selectLocationOption(fullVal);
+          };
+          list.appendChild(nbBtn);
+        });
+
+        group.appendChild(row);
+        group.appendChild(list);
+        container.appendChild(group);
       });
+    }
+
+    function filterLocations(val) {
+      renderLocationAccordion(val);
     }
 
     function toggleDropdown(id) {
       const t = document.getElementById(id), open = t.classList.contains('open');
       document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open'));
-      if (!open) t.classList.add('open');
+      if (!open) {
+        t.classList.add('open');
+        if (id === 'locationDropdown') {
+          document.getElementById('locSearchInput').value = '';
+          renderLocationAccordion('');
+        }
+      }
     }
+
     function selectSectorOption(sec) {
-      selectedSector = sec; document.getElementById('sectorSelectedText').textContent = sec;
+      selectedSector = sec;
+      document.getElementById('sectorSelectedText').textContent = sec;
       document.querySelectorAll('#sectorMenu .dropdown-item').forEach(el => el.classList.toggle('selected', el.textContent === sec));
       document.getElementById('sectorDropdown').classList.remove('open');
     }
-    function selectLocationOption(fl) {
-      selectedLocation = fl; document.getElementById('locationSelectedText').textContent = fl;
-      document.querySelectorAll('#locationMenu .dropdown-item').forEach(el => el.classList.toggle('selected', `${el.textContent}, Samsun` === fl));
+
+    function selectLocationOption(fullLoc) {
+      selectedLocation = fullLoc;
+      expandedDistrict = null;
+      document.getElementById('locationSelectedText').textContent = fullLoc;
       document.getElementById('locationDropdown').classList.remove('open');
     }
-    document.addEventListener('click', e => { if (!e.target.closest('.custom-dropdown')) document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open')); });
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.custom-dropdown')) {
+        document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open'));
+      }
+    });
 
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
     function switchTab(tab) {
@@ -683,17 +838,31 @@
 
     async function findLeads() {
       const btn = document.getElementById('searchBtn');
-      btn.disabled = true; btn.textContent = 'Gemini AI Tarıyor...';
-      setBanner('info', `<span><strong>${selectedLocation}</strong> bölgesindeki <strong>${selectedSector}</strong> işletmeleri taranıyor...</span>`);
+      btn.disabled = true; btn.textContent = 'Google Canlı Taranıyor...';
+      setBanner('info', `<span><strong>${selectedLocation}</strong> bölgesinde web sitesi olmayan gerçek <strong>${selectedSector}</strong> işletmeleri Google'da taranıyor...</span>`);
       try {
-        const res = await fetch('/api/find-leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sector: selectedSector, location: selectedLocation }) });
+        const res = await fetch('/api/find-leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sector: selectedSector, location: selectedLocation })
+        });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Sunucu yanıt vermedi');
+
         currentLeads = data.leads || [];
-        setBanner(currentLeads.length ? 'info' : 'warn', currentLeads.length ? `<span><strong>${currentLeads.length} işletme</strong> bulundu.</span>` : '<span>Sonuç bulunamadı.</span>');
+        if (currentLeads.length === 0) {
+          setBanner('warn', `<span><strong>${selectedLocation}</strong> konumunda web sitesi olmayan doğrulanmış işletme bulunamadı. Farklı bir mahalle veya tüm ilçeyi seçip tekrar deneyin.</span>`);
+        } else if (data.verified) {
+          setBanner('success', `<span>✓ Canlı Google aramasıyla <strong>${currentLeads.length} gerçek işletme</strong> doğrulandı (${data.sourcesCount || 1}+ kaynak tarandı).</span>`);
+        } else {
+          setBanner('warn', `<span><strong>${currentLeads.length} işletme</strong> listelendi. Mesaj atmadan önce karttaki "Haritada Gör" butonuyla teyit edin.</span>`);
+        }
         renderLeads();
-      } catch (err) { setBanner('warn', `<span>Canlı API hatası: ${err.message}</span>`); }
-      finally { btn.disabled = false; btn.textContent = 'İşletmeleri Bul & Analiz Et'; }
+      } catch (err) {
+        setBanner('warn', `<span>Arama Hatası: ${err.message}</span>`);
+      } finally {
+        btn.disabled = false; btn.textContent = 'İşletmeleri Bul & Analiz Et';
+      }
     }
 
     function cleanPhoneForWhatsApp(phone) {
@@ -706,14 +875,36 @@
     function renderLeads() {
       const g = document.getElementById('leadsGrid'); g.innerHTML = '';
       currentLeads.forEach((lead, idx) => {
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lead.name + ' ' + lead.address)}`;
+        const googleCheckUrl = `https://www.google.com/search?q=${encodeURIComponent('"' + lead.name + '" ' + selectedLocation)}`;
+
         const card = document.createElement('div'); card.className = 'lead-card';
         card.innerHTML = `
           <div class="lead-header">
-            <div><div class="lead-name">${escapeHtml(lead.name)}</div><div class="lead-meta">${escapeHtml(lead.address || '')}</div><div class="lead-meta">Tel: ${escapeHtml(lead.phone || 'Belirtilmemiş')}</div></div>
-            <span class="badge badge-rating">★ ${escapeHtml(String(lead.rating || '4.9'))}</span>
+            <div>
+              <div class="lead-name">${escapeHtml(lead.name)}</div>
+              <div class="lead-meta">${escapeHtml(lead.address || '')}</div>
+              <div class="lead-meta">Tel: ${escapeHtml(lead.phone || 'Belirtilmemiş')}</div>
+              <span class="badge badge-verified">Web Sitesi Yok • ${escapeHtml(lead.foundOn || 'Google Arama')}</span>
+            </div>
+            <span class="badge badge-rating">★ ${escapeHtml(String(lead.rating || 'Bilinmiyor'))}</span>
           </div>
-          <div class="ai-box"><div><strong>Önerilen Şablon:</strong> ${escapeHtml(lead.recommendedTemplate || 'Modern Minimal')}</div><div style="margin-top:4px; color:var(--text-muted);">${escapeHtml(lead.reason || '')}</div></div>
-          <div><label>WhatsApp Satış Mesajı</label><textarea id="msg-${idx}" rows="3">${escapeHtml(lead.whatsappMessage || '')}</textarea></div>
+
+          <div class="verify-row">
+            <a href="${mapsUrl}" target="_blank" class="btn btn-ghost btn-sm">Haritada Gör ↗</a>
+            <a href="${googleCheckUrl}" target="_blank" class="btn btn-ghost btn-sm">Google'da Kontrol ↗</a>
+          </div>
+
+          <div class="ai-box">
+            <div><strong>Önerilen Şablon:</strong> ${escapeHtml(lead.recommendedTemplate || 'Modern Minimal')}</div>
+            <div style="margin-top:4px; color:var(--text-muted);">${escapeHtml(lead.reason || '')}</div>
+          </div>
+
+          <div>
+            <label>WhatsApp Satış Mesajı</label>
+            <textarea id="msg-${idx}" rows="3">${escapeHtml(lead.whatsappMessage || '')}</textarea>
+          </div>
+
           <div class="lead-actions">
             <button class="btn btn-primary btn-full" onclick="createQuickDemo(${idx})">Hızlı Demo Oluştur</button>
             <button class="btn btn-whatsapp" onclick="openWhatsApp(${idx})">WhatsApp'ta Aç</button>
@@ -769,7 +960,6 @@
       const r = new FileReader(); r.onload = ev => { uploadedPhotoUrl = ev.target.result; renderPreview(); }; r.readAsDataURL(f);
     }
 
-    /* 5 DISTINCT ARCHITECTURES RENDERER */
     function renderPreview() {
       const preset = SECTOR_PRESETS[currentBuilderSector] || SECTOR_PRESETS['Berber'];
       const name = document.getElementById('bName').value.trim() || 'İşletme Adı';
@@ -831,8 +1021,7 @@
               </div>
             </div>
           </div>`;
-      }
-      else if (currentTemplate === 'Klasik Lüks') {
+      } else if (currentTemplate === 'Klasik Lüks') {
         frame.innerHTML = `
           <div class="t2-wrap">
             <div class="t2-top">
@@ -867,8 +1056,7 @@
               </div>
             </div>
           </div>`;
-      }
-      else if (currentTemplate === 'Prestige Dark') {
+      } else if (currentTemplate === 'Prestige Dark') {
         frame.innerHTML = `
           <div class="t3-wrap">
             <div class="t3-hero" style="background-image:url('${heroImg}')">
@@ -911,8 +1099,7 @@
               <a href="${waLink}" target="_blank" style="background:#eab308; color:#07080c; text-decoration:none; padding:12px; border-radius:12px; text-align:center; font-weight:800; font-size:0.84rem;">${escapeHtml(preset.ctaText)}</a>
             </div>
           </div>`;
-      }
-      else if (currentTemplate === 'Hızlı Randevu') {
+      } else if (currentTemplate === 'Hızlı Randevu') {
         frame.innerHTML = `
           <div class="t4-wrap">
             <div class="t4-banner" style="background-image:url('${heroImg}')"></div>
@@ -957,9 +1144,7 @@
               </div>
             </div>
           </div>`;
-      }
-      else {
-        /* 5. SICAK BUTİK (ORGANIC / ARCH STUDIO) */
+      } else {
         frame.innerHTML = `
           <div class="t5-wrap">
             <div class="t5-hero">
