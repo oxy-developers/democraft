@@ -42,6 +42,8 @@ export default async function handler(req, res) {
     'migros', 'bim', 'a101', 'şok', 'carrefour'
   ];
 
+  const NOISE_REGEX = /(sokak|sokağı|cadde|caddesi|bulvarı|mahallesi|durağı|durak|camii|cami|okulu|lisesi|parkı|apartmanı|sitesi|belediyesi|müdürlüğü|hastanesi)$/i;
+
   const SOCIAL_DOMAINS = [
     'instagram.com', 'facebook.com', 'fb.com', 'tiktok.com', 'youtube.com',
     'twitter.com', 'x.com', 'google.com', 'goo.gl', 'wa.me', 'linktr.ee', 'armut.com'
@@ -56,9 +58,7 @@ export default async function handler(req, res) {
 
   function calcDistKm(lat1, lon1, lat2, lon2) {
     if (!lat2 || !lon2) return 99;
-    const dLat = (lat2 - lat1) * 111;
-    const dLon = (lon2 - lon1) * 85;
-    return Math.sqrt(dLat * dLat + dLon * dLon);
+    return Math.sqrt(Math.pow((lat2 - lat1) * 111, 2) + Math.pow((lon2 - lon1) * 85, 2));
   }
 
   function getCoords(loc) {
@@ -72,7 +72,7 @@ export default async function handler(req, res) {
   }
 
   function defaultTemplateForSector(sec) {
-    const map = {
+    return {
       'Berber': 'Prestige Dark',
       'Evden Eve Nakliyat': 'Hızlı Randevu',
       'Kadın Kuaförü': 'Sıcak Butik',
@@ -80,8 +80,7 @@ export default async function handler(req, res) {
       'Güzellik Merkezi': 'Klasik Lüks',
       'Kafe & Kahveci': 'Sıcak Butik',
       'Diş Kliniği': 'Modern Minimal'
-    };
-    return map[sec] || 'Modern Minimal';
+    }[sec] || 'Modern Minimal';
   }
 
   async function fetchTimeout(url, options = {}, ms = 6000) {
@@ -97,26 +96,26 @@ export default async function handler(req, res) {
     }
   }
 
-  function firstSuccess(promises) {
+  function firstValidResponse(promises) {
     return new Promise((resolve) => {
       let pending = promises.length;
-      if (pending === 0) return resolve({ ok: false, data: [], errors: [] });
-      const errors = [];
+      if (!pending) return resolve({ ok: false, data: [], status: 'empty' });
+      const statuses = [];
       let done = false;
       promises.forEach(p => {
         Promise.resolve(p).then(res => {
-          if (!done && res && res.ok && res.data.length > 0) {
+          if (!done && res && res.ok) {
             done = true;
             resolve(res);
           } else {
-            if (res && res.error) errors.push(res.error);
+            if (res?.status) statuses.push(res.status);
             pending--;
-            if (!done && pending === 0) resolve({ ok: false, data: [], errors });
+            if (!done && pending === 0) resolve({ ok: false, data: [], status: statuses.join(',') || 'fail' });
           }
         }).catch(err => {
-          errors.push(err?.message || 'Hata');
+          statuses.push(err?.name === 'AbortError' ? 'timeout' : 'err');
           pending--;
-          if (!done && pending === 0) resolve({ ok: false, data: [], errors });
+          if (!done && pending === 0) resolve({ ok: false, data: [], status: statuses.join(',') });
         });
       });
     });
@@ -143,26 +142,22 @@ export default async function handler(req, res) {
             generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
           })
         },
-        6500
+        6000
       );
       if (r.ok) {
         const gData = await r.json();
         const raw = gData.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
-        const cleaned = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
-        const parsed = JSON.parse(cleaned);
+        const parsed = JSON.parse(raw.replace(/```json/gi, '').replace(/```/g, '').trim());
         if (Array.isArray(parsed)) {
           parsed.forEach(item => {
             if (item && item.name) aiMap[normTr(item.name)] = item;
           });
         }
       }
-    } catch {
-      // Gemini yanıt vermezse varsayılan satış mesajları kullanılır
-    }
+    } catch { /* varsayılan mesajlar kullanılır */ }
     return aiMap;
   }
 
-  // SADECE AI ANALİZ MODU (Tarayıcı haritadan bulduğunda burayı çağırır)
   if (action === 'analyze') {
     const list = Array.isArray(incomingPlaces) ? incomingPlaces.slice(0, 12) : [];
     const aiMap = await enrichWithGemini(sector || 'İşletme', list);
@@ -173,7 +168,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Sektör ve konum bilgisi zorunludur.' });
   }
 
-  // 1. EĞER SERPER_API_KEY TANIMLIYSA -> CANLI GOOGLE HARİTALAR (TELEFONLU & PUANLI)
+  // 1. SERPER_API_KEY VARSA -> CANLI GOOGLE HARİTALAR (TELEFONLU & YILDIZ PUANLI)
   if (SERPER_KEY) {
     try {
       const qText = forceWide ? `${sector} Samsun` : `${sector} ${location}`;
@@ -186,15 +181,16 @@ export default async function handler(req, res) {
       if (sr.ok) {
         const sData = await sr.json();
         const rawPlaces = Array.isArray(sData.places) ? sData.places : [];
+        let webFiltered = 0;
         const filtered = rawPlaces
           .filter(p => {
             if (!p.title) return false;
             const l = normTr(p.title);
             if (CHAIN_BLACKLIST.some(c => l.includes(c))) return false;
-            if (hasRealWebsite(p.website)) return false;
+            if (hasRealWebsite(p.website)) { webFiltered++; return false; }
             return true;
           })
-          .slice(0, 10)
+          .slice(0, 12)
           .map(p => ({
             name: p.title.trim(),
             address: (p.address || location).trim(),
@@ -215,49 +211,78 @@ export default async function handler(req, res) {
           };
         });
 
-        return res.status(200).json({ leads, engine: 'Google Maps (Serper)', expandedNote: '' });
+        return res.status(200).json({
+          leads,
+          engine: 'Google Haritalar (Canlı)',
+          diagnostics: `Google: ${rawPlaces.length} bulundu, ${webFiltered} web siteli elendi`
+        });
       }
-    } catch {
-      // Serper hata verirse ücretsiz harita motoruna düş
-    }
+    } catch { /* ücretsiz açık harita motoruna düş */ }
   }
 
-  // 2. ÜCRETSİZ AÇIK HARİTA MOTORU (HIZLI İNDEKSLİ OVERPASS + PHOTON)
-  function buildIndexedOverpass(sec, box) {
+  // 2. ÜCRETSİZ 3 MOTORLU AÇIK HARİTA (OVERPASS + PHOTON SAMSUN BBOX + NOMINATIM)
+  function buildOverpassQuery(sec, box) {
     const b = `${box.south},${box.west},${box.north},${box.east}`;
     const map = {
-      'Berber': [`node["shop"="hairdresser"](${b});`, `way["shop"="hairdresser"](${b});`],
-      'Kadın Kuaförü': [`node["shop"="hairdresser"](${b});`, `way["shop"="hairdresser"](${b});`, `node["shop"="beauty"](${b});`, `way["shop"="beauty"](${b});`],
-      'Evden Eve Nakliyat': [`node["office"="moving_company"](${b});`, `way["office"="moving_company"](${b});`, `node["office"="logistics"](${b});`, `way["office"="logistics"](${b});`, `node["office"="transport"](${b});`, `way["office"="transport"](${b});`],
-      'Oto Detailing': [`node["amenity"="car_wash"](${b});`, `way["amenity"="car_wash"](${b});`, `node["shop"="car_repair"](${b});`, `way["shop"="car_repair"](${b});`],
-      'Güzellik Merkezi': [`node["shop"="beauty"](${b});`, `way["shop"="beauty"](${b});`, `node["shop"="cosmetics"](${b});`, `way["shop"="cosmetics"](${b});`],
-      'Kafe & Kahveci': [`node["amenity"="cafe"](${b});`, `way["amenity"="cafe"](${b});`, `node["shop"="coffee"](${b});`, `way["shop"="coffee"](${b});`],
-      'Diş Kliniği': [`node["amenity"="dentist"](${b});`, `way["amenity"="dentist"](${b});`, `node["healthcare"="dentist"](${b});`, `way["healthcare"="dentist"](${b});`]
+      'Berber': [
+        'node["shop"="hairdresser"];way["shop"="hairdresser"];',
+        'node["shop"="barber"];way["shop"="barber"];',
+        'node["name"~"berber|barber|erkek kuaför|erkek kuafor",i];'
+      ],
+      'Kadın Kuaförü': [
+        'node["shop"="hairdresser"];way["shop"="hairdresser"];',
+        'node["shop"="beauty"];way["shop"="beauty"];',
+        'node["name"~"kuaför|kuafor|saç tasarım",i];'
+      ],
+      'Evden Eve Nakliyat': [
+        'node["office"~"moving|logistics|transport",i];way["office"~"moving|logistics|transport",i];',
+        'node["name"~"nakliyat|nakliye|taşımacılık|tasimacilik",i];',
+        'way["name"~"nakliyat|nakliye|taşımacılık|tasimacilik",i];'
+      ],
+      'Oto Detailing': [
+        'node["amenity"="car_wash"];way["amenity"="car_wash"];',
+        'node["shop"="car_repair"];way["shop"="car_repair"];',
+        'node["name"~"oto yıkama|oto yikama|oto kuaför|detailing|seramik|pasta cila",i];'
+      ],
+      'Güzellik Merkezi': [
+        'node["shop"="beauty"];way["shop"="beauty"];',
+        'node["name"~"güzellik|guzellik|estetik|lazer|cilt bakım",i];'
+      ],
+      'Kafe & Kahveci': [
+        'node["amenity"="cafe"];way["amenity"="cafe"];',
+        'node["shop"="coffee"];way["shop"="coffee"];'
+      ],
+      'Diş Kliniği': [
+        'node["amenity"="dentist"];way["amenity"="dentist"];',
+        'node["healthcare"="dentist"];way["healthcare"="dentist"];',
+        'node["name"~"diş|dent",i];'
+      ]
     };
-    const filters = map[sec] || [`node["shop"](${b});`];
-    return `[out:json][timeout:10];(${filters.join('')});out center tags 80;`;
+    const filters = map[sec] || ['node["shop"];'];
+    return `[out:json][timeout:10][bbox:${b}];(${filters.join('')});out center tags 80;`;
   }
 
-  async function queryOverpassRace(sec, box) {
-    const q = buildIndexedOverpass(sec, box);
+  async function queryOverpass(sec, box) {
+    const q = buildOverpassQuery(sec, box);
     const mirrors = [
       'https://overpass-api.de/api/interpreter',
-      'https://overpass.kumi.systems/api/interpreter',
-      'https://z.overpass-api.de/api/interpreter'
+      'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+      'https://overpass.private.coffee/api/interpreter'
     ];
-    return firstSuccess(mirrors.map(async ep => {
+    return firstValidResponse(mirrors.map(async ep => {
       try {
         const r = await fetchTimeout(ep, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-            'User-Agent': 'DemoCraftStudio/2.0'
+            'User-Agent': 'DemoCraftStudio/2.1'
           },
           body: 'data=' + encodeURIComponent(q)
-        }, 5000);
-        if (!r.ok) return { ok: false, data: [], error: `Overpass ${r.status}` };
+        }, 5500);
+        if (!r.ok) return { ok: false, data: [], status: String(r.status) };
         const json = await r.json();
-        const items = (json.elements || []).map(el => {
+        if (!Array.isArray(json.elements)) return { ok: false, data: [], status: 'badjson' };
+        const items = json.elements.map(el => {
           const t = el.tags || {};
           const addr = [t['addr:street'], t['addr:housenumber'] ? `No:${t['addr:housenumber']}` : '', t['addr:neighbourhood'] || t['addr:suburb'], t['addr:district'] || 'Samsun'].filter(Boolean).join(', ');
           return {
@@ -270,37 +295,37 @@ export default async function handler(req, res) {
             source: 'Overpass'
           };
         });
-        return { ok: true, data: items };
+        return { ok: true, data: items, status: `ok:${items.length}` };
       } catch (e) {
-        return { ok: false, data: [], error: e.message };
+        return { ok: false, data: [], status: e.name === 'AbortError' ? 'timeout' : 'err' };
       }
     }));
   }
 
+  const KW_MAP = {
+    'Berber': ['berber', 'kuaför'],
+    'Evden Eve Nakliyat': ['nakliyat', 'nakliye'],
+    'Kadın Kuaförü': ['kuaför', 'güzellik'],
+    'Oto Detailing': ['oto yıkama', 'oto kuaför'],
+    'Güzellik Merkezi': ['güzellik', 'estetik'],
+    'Kafe & Kahveci': ['cafe', 'kafe'],
+    'Diş Kliniği': ['diş', 'dent']
+  };
+
   async function queryPhoton(sec, geo) {
-    const kwMap = {
-      'Berber': ['berber', 'kuaför'],
-      'Evden Eve Nakliyat': ['nakliyat', 'nakliye'],
-      'Kadın Kuaförü': ['kuaför', 'güzellik'],
-      'Oto Detailing': ['oto yıkama', 'oto kuaför', 'oto bakım'],
-      'Güzellik Merkezi': ['güzellik', 'estetik'],
-      'Kafe & Kahveci': ['cafe', 'kafe', 'kahve'],
-      'Diş Kliniği': ['diş', 'dent']
-    };
     const skipKeys = new Set(['highway', 'boundary', 'place', 'waterway', 'landuse', 'natural', 'railway', 'aeroway', 'route']);
     const items = [];
-    await Promise.all((kwMap[sec] || [sec]).map(async kw => {
+    let status = 'ok';
+    await Promise.all((KW_MAP[sec] || [sec]).map(async kw => {
       try {
-        const r = await fetchTimeout(`https://photon.komoot.io/api/?q=${encodeURIComponent(kw)}&lat=${geo.lat}&lon=${geo.lon}&limit=25`, {
-          headers: { 'User-Agent': 'DemoCraftStudio/2.0' }
-        }, 4500);
-        if (!r.ok) return;
+        // Samsun il sınırlarına kilitli bbox (minLon,minLat,maxLon,maxLat)
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(kw)}&bbox=35.30,40.85,37.10,41.70&lat=${geo.lat}&lon=${geo.lon}&limit=25`;
+        const r = await fetchTimeout(url, { headers: { 'User-Agent': 'DemoCraftStudio/2.1' } }, 5000);
+        if (!r.ok) { status = String(r.status); return; }
         const data = await r.json();
         (data.features || []).forEach(f => {
           const p = f.properties || {}, c = f.geometry?.coordinates || [];
           if (!p.name || skipKeys.has(p.osm_key)) return;
-          const dist = calcDistKm(geo.lat, geo.lon, c[1], c[0]);
-          if (dist > 55) return;
           const addr = [p.street, p.housenumber ? `No:${p.housenumber}` : '', p.district || p.locality, p.city || 'Samsun'].filter(Boolean).join(', ');
           items.push({
             name: p.name.trim(),
@@ -312,60 +337,93 @@ export default async function handler(req, res) {
             source: 'Photon'
           });
         });
-      } catch { /* devam */ }
+      } catch { status = 'err'; }
     }));
-    return items;
+    return { data: items, status: `${status}:${items.length}` };
+  }
+
+  async function queryNominatim(sec) {
+    const skipClass = new Set(['highway', 'boundary', 'place', 'waterway', 'landuse', 'natural', 'railway']);
+    const items = [];
+    let status = 'ok';
+    for (const kw of (KW_MAP[sec] || [sec]).slice(0, 2)) {
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=15&countrycodes=tr&bounded=1&viewbox=35.30,41.70,37.10,40.85&q=${encodeURIComponent(kw)}`;
+        const r = await fetchTimeout(url, { headers: { 'User-Agent': 'DemoCraftStudio/2.1 (samsun-local-search)' } }, 5000);
+        if (!r.ok) { status = String(r.status); continue; }
+        const arr = await r.json();
+        (Array.isArray(arr) ? arr : []).forEach(it => {
+          if (!it.name || skipClass.has(it.class)) return;
+          const a = it.address || {};
+          const addr = [a.road, a.suburb || a.neighbourhood, a.town || a.county || 'Samsun'].filter(Boolean).join(', ');
+          items.push({
+            name: it.name.trim(),
+            address: addr || location,
+            phone: (it.extratags?.phone || it.extratags?.['contact:phone'] || '').trim() || 'Belirtilmemiş',
+            website: (it.extratags?.website || it.extratags?.['contact:website'] || '').trim(),
+            lat: parseFloat(it.lat) || 0,
+            lon: parseFloat(it.lon) || 0,
+            source: 'Nominatim'
+          });
+        });
+      } catch { status = 'err'; }
+    }
+    return { data: items, status: `${status}:${items.length}` };
   }
 
   function rankAndFilter(raw, sec, centerGeo) {
     const seen = new Set();
     const out = [];
+    let webFiltered = 0;
+
     for (const item of raw) {
       if (!item.name || item.name.length < 2) continue;
       const lower = normTr(item.name);
+      if (NOISE_REGEX.test(lower)) continue;
       if (CHAIN_BLACKLIST.some(c => lower.includes(c))) continue;
-      if (hasRealWebsite(item.website)) continue;
+      if (hasRealWebsite(item.website)) { webFiltered++; continue; }
       if (sec === 'Berber' && /bayan|kadın|güzellik|gelin|tırnak|lazer|epilasyon|tesettür/.test(lower)) continue;
       if (sec === 'Kadın Kuaförü' && /berber|erkek kuaför|barber|damat/.test(lower)) continue;
       if (seen.has(lower)) continue;
       seen.add(lower);
 
       const distKm = calcDistKm(centerGeo.lat, centerGeo.lon, item.lat, item.lon);
-      let score = 0;
-      if (item.phone && item.phone !== 'Belirtilmemiş') score += 30;
-      if (sec === 'Berber' && /berber|erkek|barber/.test(lower)) score += 18;
-      if (sec === 'Kadın Kuaförü' && /bayan|kadın|saç|stüdyo|güzellik/.test(lower)) score += 18;
-      score -= Math.min(distKm, 40);
+      let score = (item.phone && item.phone !== 'Belirtilmemiş' ? 30 : 0) - Math.min(distKm, 50);
+      if (sec === 'Berber' && /berber|erkek|barber/.test(lower)) score += 15;
+      if (sec === 'Evden Eve Nakliyat' && /nakliyat|nakliye|taşıma/.test(lower)) score += 15;
       out.push({ ...item, distKm, score });
     }
     out.sort((a, b) => b.score - a.score);
-    return out.slice(0, 10);
+    return { items: out.slice(0, 12), webFiltered };
   }
 
   try {
     const geo = getCoords(location);
-    // Tüm Samsun metropol + ilçe kapsamı (indeksli sorgu olduğu için 1 sn'de döner, sonra en yakından sıralarız)
     const box = forceWide
-      ? { south: '41.05', north: '41.66', west: '35.40', east: '37.05' }
+      ? { south: '40.90', north: '41.68', west: '35.35', east: '37.05' }
       : {
-          south: Math.min(geo.lat - 0.12, 41.18).toFixed(4),
-          north: Math.max(geo.lat + 0.12, 41.40).toFixed(4),
-          west: Math.min(geo.lon - 0.16, 36.18).toFixed(4),
-          east: Math.max(geo.lon + 0.16, 36.52).toFixed(4)
+          south: Math.min(geo.lat - 0.14, 41.15).toFixed(4),
+          north: Math.max(geo.lat + 0.14, 41.42).toFixed(4),
+          west: Math.min(geo.lon - 0.18, 36.15).toFixed(4),
+          east: Math.max(geo.lon + 0.18, 36.55).toFixed(4)
         };
 
-    const [ovRes, phItems] = await Promise.all([
-      queryOverpassRace(sector, box),
-      queryPhoton(sector, geo)
+    const [ovRes, phRes, nomRes] = await Promise.all([
+      queryOverpass(sector, box),
+      queryPhoton(sector, geo),
+      queryNominatim(sector)
     ]);
 
-    const places = rankAndFilter([...(ovRes.data || []), ...phItems], sector, geo);
+    const combined = [...(ovRes.data || []), ...(phRes.data || []), ...(nomRes.data || [])];
+    const { items: places, webFiltered } = rankAndFilter(combined, sector, geo);
+    const diag = `Overpass(${ovRes.status}) • Photon(${phRes.status}) • Nominatim(${nomRes.status}) • Web siteli elenen:${webFiltered}`;
+
     if (places.length === 0) {
       return res.status(200).json({
         leads: [],
         needClientFallback: true,
-        engine: 'Server OSM',
-        errors: ovRes.errors || []
+        engine: 'Açık Harita',
+        diagnostics: diag
       });
     }
 
@@ -377,7 +435,7 @@ export default async function handler(req, res) {
         name: p.name,
         address: p.address,
         phone: p.phone,
-        rating: p.distKm < 60 ? `~${p.distKm.toFixed(1)} km` : 'Samsun',
+        rating: p.distKm < 70 ? `~${p.distKm.toFixed(1)} km` : 'Samsun',
         foundOn: `Açık Harita (${p.source})`,
         recommendedTemplate: ai.recommendedTemplate || fallbackTpl,
         reason: ai.reason || `${sector} sektörü için modern ve müşteri odaklı tasarım.`,
@@ -388,9 +446,10 @@ export default async function handler(req, res) {
     return res.status(200).json({
       leads,
       engine: 'Açık Harita (Sunucu)',
-      needClientFallback: false
+      needClientFallback: false,
+      diagnostics: diag
     });
   } catch (error) {
-    return res.status(200).json({ leads: [], needClientFallback: true, errors: [error.message] });
+    return res.status(200).json({ leads: [], needClientFallback: true, diagnostics: `Sunucu hatası: ${error.message}` });
   }
 }
