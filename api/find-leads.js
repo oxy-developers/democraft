@@ -46,7 +46,8 @@ export default async function handler(req, res) {
 
   const SOCIAL_DOMAINS = [
     'instagram.com', 'facebook.com', 'fb.com', 'tiktok.com', 'youtube.com',
-    'twitter.com', 'x.com', 'google.com', 'goo.gl', 'wa.me', 'linktr.ee', 'armut.com'
+    'twitter.com', 'x.com', 'google.com', 'goo.gl', 'wa.me', 'linktr.ee', 'armut.com',
+    'business.site', 'foursquare.com', 'yandex.com', 'firmasec.com', 'bulurum.com'
   ];
 
   function hasRealWebsite(urlStr) {
@@ -142,7 +143,7 @@ export default async function handler(req, res) {
             generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
           })
         },
-        6000
+        5500
       );
       if (r.ok) {
         const gData = await r.json();
@@ -168,37 +169,68 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Sektör ve konum bilgisi zorunludur.' });
   }
 
-  // 1. SERPER_API_KEY VARSA -> CANLI GOOGLE HARİTALAR (TELEFONLU & YILDIZ PUANLI)
+  // 1. SERPER_API_KEY VARSA -> CANLI GOOGLE HARİTALAR (SAYFA 1 + GEREKİRSE SAYFA 2)
+  let serperStatus = SERPER_KEY ? 'denendi' : 'anahtar-yok';
+
   if (SERPER_KEY) {
     try {
       const qText = forceWide ? `${sector} Samsun` : `${sector} ${location}`;
-      const sr = await fetchTimeout('https://google.serper.dev/places', {
-        method: 'POST',
-        headers: { 'X-API-KEY': SERPER_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ q: qText, gl: 'tr', hl: 'tr', num: 20 })
-      }, 6500);
 
-      if (sr.ok) {
+      async function fetchSerperPage(pageNum) {
+        const sr = await fetchTimeout('https://google.serper.dev/places', {
+          method: 'POST',
+          headers: { 'X-API-KEY': SERPER_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q: qText, gl: 'tr', hl: 'tr', page: pageNum })
+        }, 6000);
+
+        if (!sr.ok) {
+          const txt = await sr.text().catch(() => '');
+          throw new Error(`HTTP ${sr.status} ${txt.slice(0, 60)}`);
+        }
         const sData = await sr.json();
-        const rawPlaces = Array.isArray(sData.places) ? sData.places : [];
-        let webFiltered = 0;
-        const filtered = rawPlaces
-          .filter(p => {
-            if (!p.title) return false;
-            const l = normTr(p.title);
-            if (CHAIN_BLACKLIST.some(c => l.includes(c))) return false;
-            if (hasRealWebsite(p.website)) { webFiltered++; return false; }
-            return true;
-          })
-          .slice(0, 12)
-          .map(p => ({
+        return Array.isArray(sData.places) ? sData.places : [];
+      }
+
+      let rawPlaces = await fetchSerperPage(1);
+
+      const seenSerper = new Set();
+      let webFiltered = 0;
+
+      function filterSerperList(list) {
+        const out = [];
+        for (const p of list) {
+          if (!p.title) continue;
+          const l = normTr(p.title);
+          if (seenSerper.has(l)) continue;
+          seenSerper.add(l);
+          if (CHAIN_BLACKLIST.some(c => l.includes(c))) continue;
+          if (hasRealWebsite(p.website)) { webFiltered++; continue; }
+          out.push({
             name: p.title.trim(),
             address: (p.address || location).trim(),
             phone: (p.phoneNumber || 'Belirtilmemiş').trim(),
             rating: p.rating ? `★ ${p.rating} (${p.ratingCount || 0})` : 'Google Haritalar',
             foundOn: 'Google Haritalar (Canlı)'
-          }));
+          });
+        }
+        return out;
+      }
 
+      let filtered = filterSerperList(rawPlaces);
+
+      // 1. sayfada web sitesi olmayan az kişi çıktıysa 2. sayfayı da tara (yerel küçük esnaflar genelde burada olur)
+      if (filtered.length < 5 && rawPlaces.length >= 8) {
+        try {
+          const page2 = await fetchSerperPage(2);
+          rawPlaces = [...rawPlaces, ...page2];
+          filtered = [...filtered, ...filterSerperList(page2)];
+        } catch { /* sayfa 2 opsiyonel */ }
+      }
+
+      filtered = filtered.slice(0, 12);
+      serperStatus = `ok:${rawPlaces.length},web-elenen:${webFiltered},kalan:${filtered.length}`;
+
+      if (filtered.length > 0) {
         const aiMap = await enrichWithGemini(sector, filtered);
         const fallbackTpl = defaultTemplateForSector(sector);
         const leads = filtered.map(p => {
@@ -214,13 +246,15 @@ export default async function handler(req, res) {
         return res.status(200).json({
           leads,
           engine: 'Google Haritalar (Canlı)',
-          diagnostics: `Google: ${rawPlaces.length} bulundu, ${webFiltered} web siteli elendi`
+          diagnostics: `Serper(${serperStatus})`
         });
       }
-    } catch { /* ücretsiz açık harita motoruna düş */ }
+    } catch (e) {
+      serperStatus = `hata:${e.message}`;
+    }
   }
 
-  // 2. ÜCRETSİZ 3 MOTORLU AÇIK HARİTA (OVERPASS + PHOTON SAMSUN BBOX + NOMINATIM)
+  // 2. ÜCRETSİZ 3 MOTORLU AÇIK HARİTA (YEDEK)
   function buildOverpassQuery(sec, box) {
     const b = `${box.south},${box.west},${box.north},${box.east}`;
     const map = {
@@ -275,10 +309,10 @@ export default async function handler(req, res) {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-            'User-Agent': 'DemoCraftStudio/2.1'
+            'User-Agent': 'DemoCraftStudio/2.2'
           },
           body: 'data=' + encodeURIComponent(q)
-        }, 5500);
+        }, 5000);
         if (!r.ok) return { ok: false, data: [], status: String(r.status) };
         const json = await r.json();
         if (!Array.isArray(json.elements)) return { ok: false, data: [], status: 'badjson' };
@@ -318,9 +352,8 @@ export default async function handler(req, res) {
     let status = 'ok';
     await Promise.all((KW_MAP[sec] || [sec]).map(async kw => {
       try {
-        // Samsun il sınırlarına kilitli bbox (minLon,minLat,maxLon,maxLat)
         const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(kw)}&bbox=35.30,40.85,37.10,41.70&lat=${geo.lat}&lon=${geo.lon}&limit=25`;
-        const r = await fetchTimeout(url, { headers: { 'User-Agent': 'DemoCraftStudio/2.1' } }, 5000);
+        const r = await fetchTimeout(url, { headers: { 'User-Agent': 'DemoCraftStudio/2.2' } }, 4500);
         if (!r.ok) { status = String(r.status); return; }
         const data = await r.json();
         (data.features || []).forEach(f => {
@@ -349,7 +382,7 @@ export default async function handler(req, res) {
     for (const kw of (KW_MAP[sec] || [sec]).slice(0, 2)) {
       try {
         const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=15&countrycodes=tr&bounded=1&viewbox=35.30,41.70,37.10,40.85&q=${encodeURIComponent(kw)}`;
-        const r = await fetchTimeout(url, { headers: { 'User-Agent': 'DemoCraftStudio/2.1 (samsun-local-search)' } }, 5000);
+        const r = await fetchTimeout(url, { headers: { 'User-Agent': 'DemoCraftStudio/2.2 (samsun-local-search)' } }, 4500);
         if (!r.ok) { status = String(r.status); continue; }
         const arr = await r.json();
         (Array.isArray(arr) ? arr : []).forEach(it => {
@@ -416,7 +449,7 @@ export default async function handler(req, res) {
 
     const combined = [...(ovRes.data || []), ...(phRes.data || []), ...(nomRes.data || [])];
     const { items: places, webFiltered } = rankAndFilter(combined, sector, geo);
-    const diag = `Overpass(${ovRes.status}) • Photon(${phRes.status}) • Nominatim(${nomRes.status}) • Web siteli elenen:${webFiltered}`;
+    const diag = `Serper(${serperStatus}) • Overpass(${ovRes.status}) • Photon(${phRes.status}) • Nominatim(${nomRes.status}) • Web siteli elenen:${webFiltered}`;
 
     if (places.length === 0) {
       return res.status(200).json({
@@ -450,6 +483,6 @@ export default async function handler(req, res) {
       diagnostics: diag
     });
   } catch (error) {
-    return res.status(200).json({ leads: [], needClientFallback: true, diagnostics: `Sunucu hatası: ${error.message}` });
+    return res.status(200).json({ leads: [], needClientFallback: true, diagnostics: `Serper(${serperStatus}) | Sunucu hatası: ${error.message}` });
   }
 }
