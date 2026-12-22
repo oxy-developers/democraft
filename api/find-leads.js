@@ -13,30 +13,35 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'GEMINI_API_KEY tanımlı değil.' });
   }
 
-  const prompt = `
-    Google Arama kullanarak "${location}" bölgesindeki gerçek "${sector}" işletmelerini araştır.
+  if (!sector || !location) {
+    return res.status(400).json({ error: 'Sektör ve konum bilgisi zorunludur.' });
+  }
 
-    GÖREVİN VE KATI KURALLAR:
-    1. Önce bu bölgede yaklaşık 10-15 gerçek yerel işletme tespit et.
-    2. Her bir işletmenin kendi resmi web sitesi (.com, .com.tr, .net, .org, .ist vb.) olup olmadığını Google'da kontrol et.
-    3. Kendi resmi web sitesi OLAN büyük/kurumsal veya zincir işletmeleri KESİNLİKLE ELEME LİSTESİNE AL VE SONUCA EKLEME.
-    4. SADECE kendi resmi web sitesi OLMAYAN (yalnızca Google Haritalar kaydı, Instagram/Facebook sayfası veya rehber kaydı bulunan) 5 gerçek yerel işletmeyi seç.
-    5. Eğer bir işletmenin web sitesi olduğundan şüpheleniyorsan onu listeye alma, yerine web sitesi olmayan başka bir yerel işletme bul.
+  const prompt = `
+    Google Arama'yı aktif olarak kullanarak "${location}" konumunda GERÇEKTEN VAR OLAN "${sector}" işletmelerini ara (Google Haritalar, Yandex Haritalar, Instagram, yerel rehber kayıtları).
+
+    KESİN VE TAVİZSİZ KURALLAR (İHLAL ETME):
+    1. ASLA İSİM, ADRES VEYA TELEFON NUMARASI UYDURMA. Yalnızca Google Arama sonuçlarında birebir adı geçen, gerçekten faaliyet gösteren işletmeleri yaz.
+    2. Eğer bu mahallede/ilçede sadece 2 veya 3 gerçek işletme bulabiliyorsan SADECE o kadarını döndür. Sayıyı 5'e tamamlamak için kesinlikle hayali işletme ekleme.
+    3. Bulduğun her işletmenin kendi resmi web sitesi (.com, .com.tr, .net, .org, .ist vb.) olup olmadığını Google'da kontrol et.
+    4. Kendi resmi web sitesi OLAN işletmeleri KESİNLİKLE LİSTEYE ALMA. Sadece kendi web sitesi olmayan (yalnızca Google Haritalar, Instagram, Facebook veya rehber sayfalarında bulunan) gerçek yerel işletmeleri seç.
+    5. Telefon numarasını veya Google puanını arama sonuçlarında birebir görmüyorsan asla tahmin etme, telefon için "Belirtilmemiş", puan için "Bilinmiyor" yaz.
 
     Elimdeki şablonlar SADECE şunlardır: ["Modern Minimal", "Klasik Lüks", "Prestige Dark", "Hızlı Randevu", "Sıcak Butik"].
 
-    FORMAT KURALLARI:
-    - Yanıtı SADECE geçerli bir JSON dizisi olarak ver, başka hiçbir yazı veya markdown ekleme.
-    - Metinlerin içinde kesinlikle çift tırnak (") veya alt satıra geçiş (Enter) kullanma, gerekirse tek tırnak (') kullan.
+    ÇIKTI FORMATI:
+    - Sadece geçerli bir JSON dizisi döndür. Başka hiçbir açıklama veya markdown işareti ekleme.
+    - Metinlerin içinde çift tırnak (") veya alt satır (Enter) kullanma, gerekirse tek tırnak (') kullan.
 
     [
       {
-        "name": "İşletme Adı",
-        "address": "Açık Adres",
-        "phone": "Telefon veya Belirtilmemiş",
-        "rating": "4.8",
+        "name": "Aramada Birebir Bulunan Gerçek İşletme Adı",
+        "address": "Aramada Bulunan Gerçek Adres / Mahalle",
+        "phone": "Aramada Bulunan Gerçek Telefon veya Belirtilmemiş",
+        "rating": "4.8 veya Bilinmiyor",
         "hasWebsite": false,
-        "onlinePresence": "Sadece Google Haritalar / Sadece Instagram",
+        "websiteUrl": "",
+        "foundOn": "Google Haritalar / Instagram / Rehber",
         "recommendedTemplate": "Modern Minimal",
         "reason": "1 kısa cümleyle neden bu şablon?",
         "whatsappMessage": "Kısa, samimi WhatsApp satış mesajı"
@@ -44,30 +49,22 @@ export default async function handler(req, res) {
     ]
   `;
 
-  async function callGemini(useSearch) {
-    const body = {
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.2,
-        maxOutputTokens: 4096
-      }
-    };
+  const NON_WEBSITE_DOMAINS = [
+    'instagram.com', 'facebook.com', 'fb.com', 'google.com', 'goo.gl',
+    'yandex.com', 'firmasec.com', 'bulurum.com', 'foursquare.com',
+    'armut.com', 'yellowpages.com', 'nerede.co', 'harita.com',
+    'tiktok.com', 'youtube.com', 'x.com', 'twitter.com', 'linkedin.com'
+  ];
 
-    if (useSearch) {
-      body.tools = [{ google_search: {} }];
-    } else {
-      body.generationConfig.responseMimeType = 'application/json';
+  function hasRealWebsite(lead) {
+    if (lead.hasWebsite === true) return true;
+    const url = String(lead.websiteUrl || '').trim().toLowerCase();
+    if (!url || url === 'yok' || url === 'none' || url === 'null' || url === 'belirtilmemiş') {
+      return false;
     }
-
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_KEY}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      }
-    );
-    return { ok: r.ok, data: await r.json() };
+    const isSocialOrDirectory = NON_WEBSITE_DOMAINS.some(d => url.includes(d));
+    if (isSocialOrDirectory) return false;
+    return url.includes('.') && (url.includes('http') || url.includes('www.') || /\.[a-z]{2,}/.test(url));
   }
 
   function safeParseLeads(rawText) {
@@ -89,28 +86,64 @@ export default async function handler(req, res) {
       if (lastObjEnd !== -1) {
         return JSON.parse(cleaned.substring(0, lastObjEnd + 1) + ']');
       }
-      throw new Error('JSON ayrıştırılamadı, lütfen tekrar deneyin.');
+      throw new Error('Arama sonucu okunamadı, lütfen tekrar deneyin.');
     }
   }
 
   try {
-    let result = await callGemini(true);
-    if (!result.ok) {
-      result = await callGemini(false);
+    const r = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          tools: [{ google_search: {} }],
+          generationConfig: {
+            temperature: 0.1,
+            maxOutputTokens: 4096
+          }
+        })
+      }
+    );
+
+    const data = await r.json();
+
+    if (!r.ok) {
+      const exactMsg = data?.error?.message || JSON.stringify(data);
+      return res.status(500).json({ error: `Canlı Google Arama Hatası: ${exactMsg}` });
     }
 
-    if (!result.ok) {
-      const exactMsg = result.data?.error?.message || JSON.stringify(result.data);
-      return res.status(500).json({ error: `Gemini: ${exactMsg}` });
-    }
+    const candidate = data.candidates?.[0];
+    const grounding = candidate?.groundingMetadata || {};
+    const chunks = grounding.groundingChunks || [];
+    const searchQueries = grounding.webSearchQueries || [];
 
-    const textResult = result.data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+    const textResult = candidate?.content?.parts?.map(p => p.text || '').join('') || '[]';
     let leads = safeParseLeads(textResult);
 
-    // Ek güvenlik: hasWebsite true dönen veya metinde web sitesi olanları ele
-    leads = leads.filter(lead => lead && lead.hasWebsite !== true);
+    if (!Array.isArray(leads)) leads = [];
 
-    return res.status(200).json({ leads });
+    // Web sitesi olanları ve boş kayıtları sunucu tarafında kesin olarak ele
+    leads = leads
+      .filter(lead => lead && lead.name && !hasRealWebsite(lead))
+      .map(lead => ({
+        name: String(lead.name).trim(),
+        address: String(lead.address || location).trim(),
+        phone: String(lead.phone || 'Belirtilmemiş').trim(),
+        rating: String(lead.rating || 'Bilinmiyor').trim(),
+        foundOn: String(lead.foundOn || 'Google Arama').trim(),
+        recommendedTemplate: String(lead.recommendedTemplate || 'Modern Minimal').trim(),
+        reason: String(lead.reason || '').trim(),
+        whatsappMessage: String(lead.whatsappMessage || '').trim()
+      }));
+
+    return res.status(200).json({
+      leads,
+      verified: chunks.length > 0 || searchQueries.length > 0,
+      sourcesCount: chunks.length,
+      searchQueries
+    });
   } catch (error) {
     return res.status(500).json({ error: `İşlem hatası: ${error.message}` });
   }
