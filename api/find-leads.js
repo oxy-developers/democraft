@@ -13,95 +13,132 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Sektör ve konum bilgisi zorunludur.' });
   }
 
-  // 1. Konumu koordinata çevir (OpenStreetMap Nominatim - Ücretsiz)
-  async function geocodeLocation(loc) {
-    const queries = [loc];
-    // Eğer mahalle araması sonuç vermezse ilçe geneline düş
-    if (loc.includes('Mah.')) {
-      const parts = loc.split(',').map(s => s.trim());
-      if (parts.length >= 2) queries.push(parts.slice(1).join(', '));
-    }
+  // Samsun 17 ilçe hazır koordinatları (Nominatim beklemesini sıfırlar)
+  const DISTRICT_COORDS = {
+    'atakum': [41.3320, 36.2715],
+    'ilkadım': [41.2867, 36.3300],
+    'canik': [41.2660, 36.3530],
+    'tekkeköy': [41.2130, 36.4600],
+    'bafra': [41.5678, 35.9069],
+    'çarşamba': [41.1992, 36.7275],
+    'terme': [41.2092, 36.9739],
+    'vezirköprü': [41.1436, 35.4547],
+    'havza': [40.9700, 35.6625],
+    'kavak': [41.0744, 36.0406],
+    '19 mayıs': [41.4917, 36.0825],
+    'alaçam': [41.6106, 35.5975],
+    'ladik': [40.9106, 35.8906],
+    'ayvacık': [40.9900, 36.6300],
+    'salıpazarı': [41.0819, 36.8267],
+    'asarcık': [41.0369, 36.2286],
+    'yakakent': [41.6336, 35.5289]
+  };
 
-    for (const q of queries) {
-      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=tr&q=${encodeURIComponent(q)}`;
-      const r = await fetch(url, {
-        headers: { 'User-Agent': 'DemoCraftStudio/1.0 (Samsun Local Lead Finder)' }
-      });
-      if (!r.ok) continue;
-      const arr = await r.json();
-      if (arr && arr.length > 0) {
-        return {
-          lat: parseFloat(arr[0].lat),
-          lon: parseFloat(arr[0].lon),
-          isNeighborhood: loc.includes('Mah.') && q === loc
-        };
+  function getCoords(loc) {
+    const lower = loc.toLowerCase();
+    for (const [dist, coords] of Object.entries(DISTRICT_COORDS)) {
+      if (lower.includes(dist)) {
+        return { lat: coords[0], lon: coords[1] };
       }
     }
-    // Varsayılan Samsun merkez
-    return { lat: 41.2867, lon: 36.33, isNeighborhood: false };
+    return { lat: 41.2867, lon: 36.3300 };
   }
 
-  // 2. Sektöre göre OpenStreetMap (Overpass) sorgusu oluştur
-  function buildOverpassQuery(sec, lat, lon, radius) {
-    const around = `(around:${radius},${lat},${lon})`;
-    const filters = {
-      'Berber': [
-        `nwr["shop"="hairdresser"]${around};`,
-        `nwr["name"~"berber|erkek kuaför",i]${around};`
-      ],
-      'Evden Eve Nakliyat': [
-        `nwr["office"="moving_company"]${around};`,
-        `nwr["name"~"nakliyat|nakliye|taşımacılık",i]${around};`
-      ],
-      'Kadın Kuaförü': [
-        `nwr["shop"="hairdresser"]${around};`,
-        `nwr["name"~"kuaför|saç tasarım|güzellik",i]${around};`
-      ],
-      'Oto Detailing': [
-        `nwr["amenity"="car_wash"]${around};`,
-        `nwr["shop"="car_repair"]${around};`,
-        `nwr["name"~"detailing|oto kuaför|oto yıkama|seramik|pasta cila",i]${around};`
-      ],
-      'Güzellik Merkezi': [
-        `nwr["shop"="beauty"]${around};`,
-        `nwr["name"~"güzellik|estetik|lazer|cilt bakım",i]${around};`
-      ],
-      'Kafe & Kahveci': [
-        `nwr["amenity"="cafe"]${around};`,
-        `nwr["shop"="coffee"]${around};`
-      ],
-      'Diş Kliniği': [
-        `nwr["amenity"="dentist"]${around};`,
-        `nwr["healthcare"="dentist"]${around};`,
-        `nwr["name"~"diş|dent",i]${around};`
-      ]
+  // Hızlı tag tabanlı Overpass sorgusu (yavaş regex yok)
+  function buildFastOverpassQuery(sec, lat, lon) {
+    const d = 0.045; // ~5 km kutu
+    const bbox = `${(lat - d).toFixed(4)},${(lon - d).toFixed(4)},${(lat + d).toFixed(4)},${(lon + d).toFixed(4)}`;
+
+    const tagMap = {
+      'Berber': [`nwr["shop"="hairdresser"](${bbox});`],
+      'Kadın Kuaförü': [`nwr["shop"="hairdresser"](${bbox});`, `nwr["shop"="beauty"](${bbox});`],
+      'Evden Eve Nakliyat': [`nwr["office"="moving_company"](${bbox});`, `nwr["office"="logistics"](${bbox});`, `nwr["shop"="storage_rental"](${bbox});`],
+      'Oto Detailing': [`nwr["amenity"="car_wash"](${bbox});`, `nwr["shop"="car_repair"](${bbox});`],
+      'Güzellik Merkezi': [`nwr["shop"="beauty"](${bbox});`, `nwr["shop"="cosmetics"](${bbox});`],
+      'Kafe & Kahveci': [`nwr["amenity"="cafe"](${bbox});`, `nwr["shop"="coffee"](${bbox});`],
+      'Diş Kliniği': [`nwr["amenity"="dentist"](${bbox});`, `nwr["healthcare"="dentist"](${bbox});`]
     };
 
-    const selected = filters[sec] || [`nwr["name"~"${sec}",i]${around};`];
-    return `[out:json][timeout:20];(${selected.join('')});out center 40;`;
+    const filters = tagMap[sec] || [`nwr["shop"](${bbox});`];
+    return `[out:json][timeout:8];(${filters.join('')});out center 30;`;
   }
 
-  async function fetchOverpass(query) {
+  async function fetchOverpassFast(query) {
     const endpoints = [
       'https://overpass-api.de/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter'
     ];
     for (const ep of endpoints) {
       try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5500);
         const r = await fetch(ep, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: `data=${encodeURIComponent(query)}`
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'User-Agent': 'DemoCraftStudio/1.0'
+          },
+          body: `data=${encodeURIComponent(query)}`,
+          signal: controller.signal
         });
+        clearTimeout(timer);
         if (r.ok) {
           const data = await r.json();
-          if (data && Array.isArray(data.elements)) return data.elements;
+          if (data && Array.isArray(data.elements) && data.elements.length > 0) {
+            return data.elements;
+          }
         }
       } catch {
-        // Diğer sunucuyu dene
+        // Sıradaki sunucuya geç
       }
     }
     return [];
+  }
+
+  // Yedek: Nominatim doğrudan işletme araması (çok hızlı)
+  async function fetchNominatimPOIs(sec, loc) {
+    const keywordMap = {
+      'Berber': ['berber', 'kuaför'],
+      'Evden Eve Nakliyat': ['nakliyat', 'nakliye'],
+      'Kadın Kuaförü': ['kuaför', 'güzellik'],
+      'Oto Detailing': ['oto yıkama', 'oto kuaför'],
+      'Güzellik Merkezi': ['güzellik merkezi', 'estetik'],
+      'Kafe & Kahveci': ['kafe', 'cafe'],
+      'Diş Kliniği': ['diş kliniği', 'diş']
+    };
+    const keywords = keywordMap[sec] || [sec];
+    const results = [];
+
+    for (const kw of keywords) {
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&extratags=1&limit=10&countrycodes=tr&q=${encodeURIComponent(kw + ' ' + loc)}`;
+        const r = await fetch(url, {
+          headers: { 'User-Agent': 'DemoCraftStudio/1.0 (Samsun Local)' }
+        });
+        if (!r.ok) continue;
+        const arr = await r.json();
+        if (Array.isArray(arr)) {
+          arr.forEach(item => {
+            if (item.name) {
+              results.push({
+                tags: {
+                  name: item.name,
+                  website: item.extratags?.website || item.extratags?.['contact:website'] || '',
+                  phone: item.extratags?.phone || item.extratags?.['contact:phone'] || '',
+                  'addr:street': item.address?.road || '',
+                  'addr:neighbourhood': item.address?.suburb || item.address?.neighbourhood || '',
+                  'addr:district': item.address?.town || item.address?.county || ''
+                }
+              });
+            }
+          });
+        }
+        if (results.length >= 6) break;
+      } catch {
+        // devam
+      }
+    }
+    return results;
   }
 
   const SOCIAL_DOMAINS = ['instagram.com', 'facebook.com', 'fb.com', 'tiktok.com', 'youtube.com', 'twitter.com', 'x.com', 'google.com'];
@@ -137,11 +174,15 @@ export default async function handler(req, res) {
   }
 
   try {
-    const geo = await geocodeLocation(location);
-    const radius = geo.isNeighborhood ? 2200 : 6500;
-    const elements = await fetchOverpass(buildOverpassQuery(sector, geo.lat, geo.lon, radius));
+    const geo = getCoords(location);
+    let elements = await fetchOverpassFast(buildFastOverpassQuery(sector, geo.lat, geo.lon));
 
-    // Gerçek, ismi olan ve web sitesi OLMAYAN işletmeleri filtrele
+    // Overpass boş dönerse Nominatim ile destekle
+    if (elements.length < 3) {
+      const nomElements = await fetchNominatimPOIs(sector, location);
+      elements = [...elements, ...nomElements];
+    }
+
     const seen = new Set();
     let places = [];
 
@@ -156,17 +197,14 @@ export default async function handler(req, res) {
       seen.add(key);
 
       const phone = (tags.phone || tags['contact:phone'] || tags.mobile || '').trim() || 'Belirtilmemiş';
-      const address = formatAddress(tags, location);
-
       places.push({
         name,
-        address,
+        address: formatAddress(tags, location),
         phone,
         hasPhone: phone !== 'Belirtilmemiş'
       });
     }
 
-    // Telefonu kayıtlı olanları öne al, en fazla 8 işletme seç
     places.sort((a, b) => Number(b.hasPhone) - Number(a.hasPhone));
     places = places.slice(0, 8);
 
@@ -174,7 +212,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ leads: [], verified: true, sourcesCount: 0 });
     }
 
-    // 3. Gemini ile sadece şablon önerisi ve WhatsApp mesajı üret (Google Arama kapalı - Kota dostu)
     let aiMap = {};
     if (GEMINI_KEY) {
       try {
@@ -183,15 +220,8 @@ export default async function handler(req, res) {
           Şablonlar SADECE şunlar olabilir: ["Modern Minimal", "Klasik Lüks", "Prestige Dark", "Hızlı Randevu", "Sıcak Butik"].
           İşletmeler: ${JSON.stringify(places.map(p => ({ name: p.name, address: p.address })))}
 
-          Yanıtı SADECE JSON dizisi olarak ver, başka yazı ekleme:
-          [
-            {
-              "name": "İşletme Adı (birebir aynı)",
-              "recommendedTemplate": "Şablon Adı",
-              "reason": "1 kısa cümleyle neden bu şablon?",
-              "whatsappMessage": "Merhaba [İşletme Adı] ekibi, Samsun'da web tasarım yapıyorum..."
-            }
-          ]
+          Yanıtı SADECE JSON dizisi olarak ver:
+          [{"name": "İşletme Adı", "recommendedTemplate": "Şablon Adı", "reason": "1 kısa cümle", "whatsappMessage": "Kısa satış mesajı"}]
         `;
 
         const r = await fetch(
@@ -201,10 +231,7 @@ export default async function handler(req, res) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ parts: [{ text: aiPrompt }] }],
-              generationConfig: {
-                temperature: 0.4,
-                responseMimeType: 'application/json'
-              }
+              generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
             })
           }
         );
@@ -220,7 +247,7 @@ export default async function handler(req, res) {
           }
         }
       } catch {
-        // Gemini yanıt vermezse aşağıdaki varsayılan metinler devreye girer
+        // Varsayılan metinler kullanılır
       }
     }
 
@@ -239,11 +266,7 @@ export default async function handler(req, res) {
       };
     });
 
-    return res.status(200).json({
-      leads,
-      verified: true,
-      sourcesCount: elements.length
-    });
+    return res.status(200).json({ leads, verified: true, sourcesCount: elements.length });
   } catch (error) {
     return res.status(500).json({ error: `Harita arama hatası: ${error.message}` });
   }
