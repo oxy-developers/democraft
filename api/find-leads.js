@@ -14,21 +14,29 @@ export default async function handler(req, res) {
   }
 
   const prompt = `
-    "${location}" bölgesindeki gerçek "${sector}" işletmelerini bul.
-    Özellikle kendi resmi web sitesi OLMAYAN 5 işletme listele.
+    Google Arama kullanarak "${location}" bölgesindeki gerçek "${sector}" işletmelerini araştır.
+
+    GÖREVİN VE KATI KURALLAR:
+    1. Önce bu bölgede yaklaşık 10-15 gerçek yerel işletme tespit et.
+    2. Her bir işletmenin kendi resmi web sitesi (.com, .com.tr, .net, .org, .ist vb.) olup olmadığını Google'da kontrol et.
+    3. Kendi resmi web sitesi OLAN büyük/kurumsal veya zincir işletmeleri KESİNLİKLE ELEME LİSTESİNE AL VE SONUCA EKLEME.
+    4. SADECE kendi resmi web sitesi OLMAYAN (yalnızca Google Haritalar kaydı, Instagram/Facebook sayfası veya rehber kaydı bulunan) 5 gerçek yerel işletmeyi seç.
+    5. Eğer bir işletmenin web sitesi olduğundan şüpheleniyorsan onu listeye alma, yerine web sitesi olmayan başka bir yerel işletme bul.
+
     Elimdeki şablonlar SADECE şunlardır: ["Modern Minimal", "Klasik Lüks", "Prestige Dark", "Hızlı Randevu", "Sıcak Butik"].
 
-    KURALLAR:
+    FORMAT KURALLARI:
     - Yanıtı SADECE geçerli bir JSON dizisi olarak ver, başka hiçbir yazı veya markdown ekleme.
     - Metinlerin içinde kesinlikle çift tırnak (") veya alt satıra geçiş (Enter) kullanma, gerekirse tek tırnak (') kullan.
-    - Mesajları kısa ve tek paragraf tut.
 
     [
       {
         "name": "İşletme Adı",
-        "address": "Adres",
+        "address": "Açık Adres",
         "phone": "Telefon veya Belirtilmemiş",
         "rating": "4.8",
+        "hasWebsite": false,
+        "onlinePresence": "Sadece Google Haritalar / Sadece Instagram",
         "recommendedTemplate": "Modern Minimal",
         "reason": "1 kısa cümleyle neden bu şablon?",
         "whatsappMessage": "Kısa, samimi WhatsApp satış mesajı"
@@ -40,7 +48,7 @@ export default async function handler(req, res) {
     const body = {
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
-        temperature: 0.4,
+        temperature: 0.2,
         maxOutputTokens: 4096
       }
     };
@@ -72,13 +80,11 @@ export default async function handler(req, res) {
       cleaned = cleaned.substring(0, endIndex + 1);
     }
 
-    // Satır sonu/kontrol karakterlerini temizle
     cleaned = cleaned.replace(/[\r\n]+/g, ' ');
 
     try {
       return JSON.parse(cleaned);
     } catch {
-      // Yanıt yarıda kesildiyse tamamlanmış son objeye kadar kurtar
       const lastObjEnd = cleaned.lastIndexOf('}');
       if (lastObjEnd !== -1) {
         return JSON.parse(cleaned.substring(0, lastObjEnd + 1) + ']');
@@ -99,7 +105,10 @@ export default async function handler(req, res) {
     }
 
     const textResult = result.data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
-    const leads = safeParseLeads(textResult);
+    let leads = safeParseLeads(textResult);
+
+    // Ek güvenlik: hasWebsite true dönen veya metinde web sitesi olanları ele
+    leads = leads.filter(lead => lead && lead.hasWebsite !== true);
 
     return res.status(200).json({ leads });
   } catch (error) {
