@@ -13,7 +13,6 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Sektör ve konum bilgisi zorunludur.' });
   }
 
-  // Samsun 17 ilçe hazır koordinatları (Nominatim beklemesini sıfırlar)
   const DISTRICT_COORDS = {
     'atakum': [41.3320, 36.2715],
     'ilkadım': [41.2867, 36.3300],
@@ -37,127 +36,115 @@ export default async function handler(req, res) {
   function getCoords(loc) {
     const lower = loc.toLowerCase();
     for (const [dist, coords] of Object.entries(DISTRICT_COORDS)) {
-      if (lower.includes(dist)) {
-        return { lat: coords[0], lon: coords[1] };
-      }
+      if (lower.includes(dist)) return { lat: coords[0], lon: coords[1], dist };
     }
-    return { lat: 41.2867, lon: 36.3300 };
+    return { lat: 41.2867, lon: 36.3300, dist: 'samsun' };
   }
 
-  // Hızlı tag tabanlı Overpass sorgusu (yavaş regex yok)
-  function buildFastOverpassQuery(sec, lat, lon) {
-    const d = 0.045; // ~5 km kutu
-    const bbox = `${(lat - d).toFixed(4)},${(lon - d).toFixed(4)},${(lat + d).toFixed(4)},${(lon + d).toFixed(4)}`;
+  function isNear(lat1, lon1, lat2, lon2, maxKm = 25) {
+    if (!lat2 || !lon2) return true;
+    const dLat = (lat2 - lat1) * 111;
+    const dLon = (lon2 - lon1) * 85;
+    return Math.sqrt(dLat * dLat + dLon * dLon) <= maxKm;
+  }
 
+  // 1. Photon API (Vercel'den çok hızlı ve engelsiz çalışır)
+  async function fetchPhoton(sec, geo) {
+    const kwMap = {
+      'Berber': ['berber', 'erkek kuaförü', 'kuaför'],
+      'Evden Eve Nakliyat': ['nakliyat', 'nakliye'],
+      'Kadın Kuaförü': ['kuaför', 'güzellik'],
+      'Oto Detailing': ['oto yıkama', 'oto kuaför', 'oto bakım'],
+      'Güzellik Merkezi': ['güzellik merkezi', 'estetik'],
+      'Kafe & Kahveci': ['cafe', 'kafe', 'kahve'],
+      'Diş Kliniği': ['diş', 'dent']
+    };
+    const keywords = kwMap[sec] || [sec];
+    const items = [];
+
+    await Promise.all(keywords.map(async (kw) => {
+      try {
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(kw + ' Samsun')}&lat=${geo.lat}&lon=${geo.lon}&limit=12`;
+        const r = await fetch(url, { headers: { 'User-Agent': 'DemoCraftStudio/1.0' } });
+        if (!r.ok) return;
+        const data = await r.json();
+        (data.features || []).forEach(f => {
+          const p = f.properties || {};
+          const coords = f.geometry?.coordinates || [];
+          const lon = coords[0], lat = coords[1];
+          if (!p.name) return;
+          if (!isNear(geo.lat, geo.lon, lat, lon, 25)) return;
+
+          const addrParts = [p.street, p.housenumber ? `No:${p.housenumber}` : '', p.district || p.locality, p.city || 'Samsun'].filter(Boolean);
+          items.push({
+            name: p.name,
+            address: addrParts.join(', '),
+            phone: 'Belirtilmemiş',
+            website: ''
+          });
+        });
+      } catch { /* devam */ }
+    }));
+
+    return items;
+  }
+
+  // 2. Overpass API (Alternatif hızlı aynalarla)
+  async function fetchOverpass(sec, geo) {
+    const d = 0.065;
+    const bbox = `${(geo.lat - d).toFixed(4)},${(geo.lon - d).toFixed(4)},${(geo.lat + d).toFixed(4)},${(geo.lon + d).toFixed(4)}`;
     const tagMap = {
       'Berber': [`nwr["shop"="hairdresser"](${bbox});`],
       'Kadın Kuaförü': [`nwr["shop"="hairdresser"](${bbox});`, `nwr["shop"="beauty"](${bbox});`],
-      'Evden Eve Nakliyat': [`nwr["office"="moving_company"](${bbox});`, `nwr["office"="logistics"](${bbox});`, `nwr["shop"="storage_rental"](${bbox});`],
+      'Evden Eve Nakliyat': [`nwr["office"="moving_company"](${bbox});`, `nwr["office"="logistics"](${bbox});`],
       'Oto Detailing': [`nwr["amenity"="car_wash"](${bbox});`, `nwr["shop"="car_repair"](${bbox});`],
-      'Güzellik Merkezi': [`nwr["shop"="beauty"](${bbox});`, `nwr["shop"="cosmetics"](${bbox});`],
-      'Kafe & Kahveci': [`nwr["amenity"="cafe"](${bbox});`, `nwr["shop"="coffee"](${bbox});`],
+      'Güzellik Merkezi': [`nwr["shop"="beauty"](${bbox});`],
+      'Kafe & Kahveci': [`nwr["amenity"="cafe"](${bbox});`],
       'Diş Kliniği': [`nwr["amenity"="dentist"](${bbox});`, `nwr["healthcare"="dentist"](${bbox});`]
     };
-
-    const filters = tagMap[sec] || [`nwr["shop"](${bbox});`];
-    return `[out:json][timeout:8];(${filters.join('')});out center 30;`;
-  }
-
-  async function fetchOverpassFast(query) {
+    const query = `[out:json][timeout:8];(${(tagMap[sec] || [`nwr["shop"](${bbox});`]).join('')});out center 25;`;
     const endpoints = [
-      'https://overpass-api.de/api/interpreter',
-      'https://overpass.kumi.systems/api/interpreter'
+      'https://overpass.private.coffee/api/interpreter',
+      'https://overpass-api.de/api/interpreter'
     ];
+
     for (const ep of endpoints) {
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 5500);
+        const t = setTimeout(() => controller.abort(), 5000);
         const r = await fetch(ep, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-            'User-Agent': 'DemoCraftStudio/1.0'
-          },
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'DemoCraftStudio/1.0' },
           body: `data=${encodeURIComponent(query)}`,
           signal: controller.signal
         });
-        clearTimeout(timer);
-        if (r.ok) {
-          const data = await r.json();
-          if (data && Array.isArray(data.elements) && data.elements.length > 0) {
-            return data.elements;
-          }
+        clearTimeout(t);
+        if (!r.ok) continue;
+        const data = await r.json();
+        if (Array.isArray(data.elements) && data.elements.length > 0) {
+          return data.elements.map(el => {
+            const tags = el.tags || {};
+            const addrParts = [tags['addr:street'], tags['addr:neighbourhood'] || tags['addr:suburb'], tags['addr:district'] || 'Samsun'].filter(Boolean);
+            return {
+              name: (tags.name || '').trim(),
+              address: addrParts.length ? addrParts.join(', ') : location,
+              phone: (tags.phone || tags['contact:phone'] || tags.mobile || '').trim() || 'Belirtilmemiş',
+              website: (tags.website || tags['contact:website'] || tags.url || '').trim()
+            };
+          });
         }
-      } catch {
-        // Sıradaki sunucuya geç
-      }
+      } catch { /* sıradaki ayna */ }
     }
     return [];
   }
 
-  // Yedek: Nominatim doğrudan işletme araması (çok hızlı)
-  async function fetchNominatimPOIs(sec, loc) {
-    const keywordMap = {
-      'Berber': ['berber', 'kuaför'],
-      'Evden Eve Nakliyat': ['nakliyat', 'nakliye'],
-      'Kadın Kuaförü': ['kuaför', 'güzellik'],
-      'Oto Detailing': ['oto yıkama', 'oto kuaför'],
-      'Güzellik Merkezi': ['güzellik merkezi', 'estetik'],
-      'Kafe & Kahveci': ['kafe', 'cafe'],
-      'Diş Kliniği': ['diş kliniği', 'diş']
-    };
-    const keywords = keywordMap[sec] || [sec];
-    const results = [];
-
-    for (const kw of keywords) {
-      try {
-        const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&extratags=1&limit=10&countrycodes=tr&q=${encodeURIComponent(kw + ' ' + loc)}`;
-        const r = await fetch(url, {
-          headers: { 'User-Agent': 'DemoCraftStudio/1.0 (Samsun Local)' }
-        });
-        if (!r.ok) continue;
-        const arr = await r.json();
-        if (Array.isArray(arr)) {
-          arr.forEach(item => {
-            if (item.name) {
-              results.push({
-                tags: {
-                  name: item.name,
-                  website: item.extratags?.website || item.extratags?.['contact:website'] || '',
-                  phone: item.extratags?.phone || item.extratags?.['contact:phone'] || '',
-                  'addr:street': item.address?.road || '',
-                  'addr:neighbourhood': item.address?.suburb || item.address?.neighbourhood || '',
-                  'addr:district': item.address?.town || item.address?.county || ''
-                }
-              });
-            }
-          });
-        }
-        if (results.length >= 6) break;
-      } catch {
-        // devam
-      }
-    }
-    return results;
-  }
-
   const SOCIAL_DOMAINS = ['instagram.com', 'facebook.com', 'fb.com', 'tiktok.com', 'youtube.com', 'twitter.com', 'x.com', 'google.com'];
 
-  function hasRealWebsite(tags) {
-    const url = String(tags.website || tags['contact:website'] || tags.url || '').trim().toLowerCase();
+  function hasRealWebsite(urlStr) {
+    const url = String(urlStr || '').trim().toLowerCase();
     if (!url) return false;
     if (SOCIAL_DOMAINS.some(d => url.includes(d))) return false;
     return url.includes('.');
-  }
-
-  function formatAddress(tags, fallbackLoc) {
-    const parts = [
-      tags['addr:street'],
-      tags['addr:housenumber'] ? `No:${tags['addr:housenumber']}` : '',
-      tags['addr:neighbourhood'] || tags['addr:suburb'],
-      tags['addr:district']
-    ].filter(Boolean);
-    return parts.length > 0 ? `${parts.join(', ')}, Samsun` : fallbackLoc;
   }
 
   function defaultTemplateForSector(sec) {
@@ -175,33 +162,26 @@ export default async function handler(req, res) {
 
   try {
     const geo = getCoords(location);
-    let elements = await fetchOverpassFast(buildFastOverpassQuery(sector, geo.lat, geo.lon));
+    const [overpassRes, photonRes] = await Promise.all([
+      fetchOverpass(sector, geo),
+      fetchPhoton(sector, geo)
+    ]);
 
-    // Overpass boş dönerse Nominatim ile destekle
-    if (elements.length < 3) {
-      const nomElements = await fetchNominatimPOIs(sector, location);
-      elements = [...elements, ...nomElements];
-    }
-
+    const combined = [...overpassRes, ...photonRes];
     const seen = new Set();
     let places = [];
 
-    for (const el of elements) {
-      const tags = el.tags || {};
-      const name = (tags.name || '').trim();
-      if (!name || name.length < 2) continue;
-      if (hasRealWebsite(tags)) continue;
-
-      const key = name.toLowerCase();
+    for (const item of combined) {
+      if (!item.name || item.name.length < 2) continue;
+      if (hasRealWebsite(item.website)) continue;
+      const key = item.name.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
-
-      const phone = (tags.phone || tags['contact:phone'] || tags.mobile || '').trim() || 'Belirtilmemiş';
       places.push({
-        name,
-        address: formatAddress(tags, location),
-        phone,
-        hasPhone: phone !== 'Belirtilmemiş'
+        name: item.name,
+        address: item.address || location,
+        phone: item.phone || 'Belirtilmemiş',
+        hasPhone: item.phone && item.phone !== 'Belirtilmemiş'
       });
     }
 
@@ -219,11 +199,9 @@ export default async function handler(req, res) {
           Aşağıdaki gerçek Samsun "${sector}" işletmeleri için en uygun şablonu seç ve kısa, samimi bir WhatsApp satış mesajı yaz.
           Şablonlar SADECE şunlar olabilir: ["Modern Minimal", "Klasik Lüks", "Prestige Dark", "Hızlı Randevu", "Sıcak Butik"].
           İşletmeler: ${JSON.stringify(places.map(p => ({ name: p.name, address: p.address })))}
-
           Yanıtı SADECE JSON dizisi olarak ver:
           [{"name": "İşletme Adı", "recommendedTemplate": "Şablon Adı", "reason": "1 kısa cümle", "whatsappMessage": "Kısa satış mesajı"}]
         `;
-
         const r = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_KEY}`,
           {
@@ -235,20 +213,15 @@ export default async function handler(req, res) {
             })
           }
         );
-
         if (r.ok) {
           const gData = await r.json();
           const raw = gData.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
           const parsed = JSON.parse(raw.replace(/```json/gi, '').replace(/```/g, '').trim());
           if (Array.isArray(parsed)) {
-            parsed.forEach(item => {
-              if (item && item.name) aiMap[item.name.toLowerCase()] = item;
-            });
+            parsed.forEach(item => { if (item && item.name) aiMap[item.name.toLowerCase()] = item; });
           }
         }
-      } catch {
-        // Varsayılan metinler kullanılır
-      }
+      } catch { /* varsayılan metinler kullanılır */ }
     }
 
     const fallbackTpl = defaultTemplateForSector(sector);
@@ -259,14 +232,14 @@ export default async function handler(req, res) {
         address: p.address,
         phone: p.phone,
         rating: 'Harita Kayıtlı',
-        foundOn: 'OpenStreetMap (Gerçek Kayıt)',
+        foundOn: 'Açık Harita (Gerçek Kayıt)',
         recommendedTemplate: ai.recommendedTemplate || fallbackTpl,
         reason: ai.reason || `${sector} sektörü için modern ve müşteri odaklı tasarım.`,
         whatsappMessage: ai.whatsappMessage || `Merhaba ${p.name} ekibi, Samsun'da işletmelere özel modern web siteleri hazırlıyorum. Sizin için hazırladığım ücretsiz örnek demoyu paylaşmak isterim, incelemek ister misiniz?`
       };
     });
 
-    return res.status(200).json({ leads, verified: true, sourcesCount: elements.length });
+    return res.status(200).json({ leads, verified: true, sourcesCount: combined.length });
   } catch (error) {
     return res.status(500).json({ error: `Harita arama hatası: ${error.message}` });
   }
