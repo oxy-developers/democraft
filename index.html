@@ -20,22 +20,29 @@
     .auth-head .brand-icon { margin:0 auto 12px; width:46px; height:46px; font-size:1.25rem; border-radius:15px; }
     .auth-error { display:none; background:rgba(239,68,68,0.16); border:1px solid rgba(239,68,68,0.38); color:#fca5a5; padding:10px; border-radius:12px; font-size:0.83rem; text-align:center; }
     .auth-error.show { display:block; }
-    .modal-backdrop { position:fixed; inset:0; z-index:400; background:rgba(0,0,0,0.72); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); display:none; align-items:center; justify-content:center; padding:20px; }
+    .modal-backdrop { position:fixed; inset:0; z-index:400; background:rgba(0,0,0,0.74); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); display:none; align-items:center; justify-content:center; padding:18px; }
     .modal-backdrop.open { display:flex; }
-    .modal-card { width:100%; max-width:500px; max-height:92vh; overflow-y:auto; background:#121620; border:1px solid rgba(255,255,255,0.18); border-radius:24px; padding:24px; display:flex; flex-direction:column; gap:16px; box-shadow:0 28px 70px rgba(0,0,0,0.65); }
+    .modal-card { width:100%; max-width:520px; max-height:92vh; overflow-y:auto; background:#121620; border:1px solid rgba(255,255,255,0.18); border-radius:24px; padding:22px; display:flex; flex-direction:column; gap:14px; box-shadow:0 28px 70px rgba(0,0,0,0.68); }
     .modal-header { display:flex; align-items:center; justify-content:space-between; gap:10px; }
     .modal-close { background:rgba(255,255,255,0.08); border:none; color:#fff; width:34px; height:34px; border-radius:10px; font-size:1.15rem; cursor:pointer; flex-shrink:0; }
     .user-list { display:flex; flex-direction:column; gap:10px; margin-top:6px; }
     .user-row { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
     .user-row-top, .user-row-actions { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
 
-    /* QR MODAL */
-    .qr-preview-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; background:rgba(0,0,0,0.34); border:1px solid var(--border); border-radius:18px; padding:16px; }
-    .qr-preview-wrap canvas { width:100%; max-width:310px; height:auto; border-radius:16px; box-shadow:0 16px 38px rgba(0,0,0,0.5); display:block; }
+    /* QR, QUOTE & OBJECTION MODALS */
+    .qr-preview-wrap { display:flex; flex-direction:column; align-items:center; gap:10px; background:rgba(0,0,0,0.34); border:1px solid var(--border); border-radius:18px; padding:14px; }
+    .qr-preview-wrap canvas { width:100%; max-width:320px; height:auto; border-radius:14px; box-shadow:0 16px 38px rgba(0,0,0,0.5); display:block; }
+    .quote-canvas-wrap canvas { max-width:460px; }
     .qr-fallback-img { width:240px; height:240px; border-radius:14px; background:#fff; padding:10px; display:none; }
     .qr-url-row { display:flex; gap:8px; align-items:center; }
     .qr-url-row input { font-size:0.8rem; color:#93c5fd; background:rgba(59,130,246,0.1); border-color:rgba(59,130,246,0.3); }
     .qr-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .quote-price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    @media(max-width:480px){ .quote-price-grid { grid-template-columns:1fr; } }
+    .obj-card { background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .obj-q { font-size:0.88rem; font-weight:700; color:#fcd34d; }
+    .obj-a { font-size:0.82rem; color:#e2e8f0; line-height:1.5; background:rgba(0,0,0,0.24); padding:10px 12px; border-radius:11px; border:1px solid rgba(255,255,255,0.08); }
+    .obj-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 
     /* ADMIN UI */
     .topbar { position:sticky; top:0; z-index:50; backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); background:rgba(11,14,20,0.82); border-bottom:1px solid var(--border); padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
@@ -47,6 +54,7 @@
     .nav-tab { border:none; background:transparent; color:var(--muted); padding:8px 15px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; transition:0.2s; display:inline-flex; align-items:center; gap:6px; }
     .nav-tab.active { background:rgba(255,255,255,0.94); color:#0b0e14; }
     .tab-badge { background:var(--accent); color:#fff; font-size:0.7rem; font-weight:800; padding:1px 7px; border-radius:999px; }
+    .tab-badge.alert { background:#f59e0b; color:#0b0e14; }
     .nav-tab.active .tab-badge { background:#0b0e14; color:#fff; }
     .container { max-width:1380px; margin:0 auto; padding:26px 20px 60px; }
     .glass-card { background:var(--glass); border:1px solid var(--border); backdrop-filter:blur(20px); border-radius:22px; padding:24px; }
@@ -84,6 +92,7 @@
     .btn-primary { background:#fff; color:#0b0e14; }
     .btn-accent { background:var(--accent); color:#fff; }
     .btn-whatsapp { background:var(--wa); color:#052e16; font-weight:700; }
+    .btn-amber { background:rgba(245,158,11,0.18); color:#fcd34d; border:1px solid rgba(245,158,11,0.38); }
     .btn-danger { background:rgba(239,68,68,0.16); color:#fca5a5; border:1px solid rgba(239,68,68,0.3); }
     .btn-ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
     .status-banner { margin-top:16px; padding:12px 16px; border-radius:13px; font-size:0.86rem; display:none; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
@@ -104,24 +113,29 @@
     .badge-rating { background:rgba(250,204,21,0.16); color:#fde047; border:1px solid rgba(250,204,21,0.3); }
     .badge-verified { background:rgba(34,197,94,0.15); color:#86efac; border:1px solid rgba(34,197,94,0.3); display:inline-block; margin-top:6px; }
     .verify-row, .lead-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .lead-actions .btn { height:auto; padding:10px 10px; font-size:0.82rem; }
+    .lead-actions .btn { height:auto; padding:10px 10px; font-size:0.81rem; }
     .ai-box { background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.25); border-radius:13px; padding:10px 12px; font-size:0.83rem; }
     .wa-check-row { display:flex; align-items:center; gap:8px; font-size:0.79rem; color:#86efac; cursor:pointer; }
     .wa-check-row input { width:15px; height:15px; accent-color:var(--wa); }
 
     /* MINI CRM VIEW */
-    .crm-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:20px; }
-    .kpi-card { background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:18px; padding:16px 18px; }
-    .kpi-lbl { font-size:0.75rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.04em; }
-    .kpi-val { font-size:1.55rem; font-weight:800; margin-top:4px; line-height:1.15; }
+    .crm-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:20px; }
+    .kpi-card { background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:18px; padding:15px 17px; }
+    .kpi-card.warn-kpi { border-color:rgba(245,158,11,0.45); background:rgba(245,158,11,0.08); }
+    .kpi-lbl { font-size:0.73rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.04em; }
+    .kpi-val { font-size:1.5rem; font-weight:800; margin-top:4px; line-height:1.15; }
     .crm-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
     .crm-filters { display:flex; gap:7px; flex-wrap:wrap; }
     .crm-pill { border:1px solid var(--border); background:rgba(255,255,255,0.05); color:var(--muted); padding:7px 13px; border-radius:999px; font-family:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; transition:0.15s; }
     .crm-pill.active { background:#fff; color:#0b0e14; border-color:#fff; }
+    .crm-pill.warn-pill { border-color:rgba(245,158,11,0.45); color:#fcd34d; }
+    .crm-pill.warn-pill.active { background:#f59e0b; color:#0b0e14; border-color:#f59e0b; }
     .crm-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .crm-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:16px; margin-top:16px; }
     @media(max-width:480px){ .crm-grid { grid-template-columns:1fr; } }
     .crm-card { background:rgba(255,255,255,0.055); border:1px solid var(--border); border-radius:20px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    .crm-card.overdue { border-color:rgba(245,158,11,0.58); background:rgba(245,158,11,0.05); }
+    .overdue-bar { background:rgba(245,158,11,0.18); border:1px solid rgba(245,158,11,0.42); color:#fde68a; font-size:0.76rem; font-weight:700; padding:7px 11px; border-radius:11px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .st-pill { padding:4px 10px; border-radius:999px; font-size:0.72rem; font-weight:700; white-space:nowrap; }
     .st-sent { background:rgba(59,130,246,0.18); color:#93c5fd; border:1px solid rgba(59,130,246,0.35); }
     .st-replied { background:rgba(245,158,11,0.18); color:#fcd34d; border:1px solid rgba(245,158,11,0.35); }
@@ -139,7 +153,7 @@
     .tpl-btn.active { background:#fff; color:#0b0e14; border-color:#fff; }
     .tpl-btn span { display:block; font-size:0.68rem; font-weight:500; opacity:0.72; margin-top:2px; }
     .agency-config-box { background:rgba(37,211,102,0.08); border:1px solid rgba(37,211,102,0.28); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:8px; }
-    .builder-share-row { display:grid; grid-template-columns:1fr auto; gap:8px; }
+    .builder-share-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .preview-shell { background:var(--glass); border:1px solid var(--border); border-radius:22px; padding:16px; display:flex; flex-direction:column; gap:12px; }
     .preview-toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .device-toggle { display:flex; gap:5px; background:rgba(255,255,255,0.06); padding:4px; border-radius:10px; }
@@ -186,37 +200,19 @@
       display:grid; place-items:center; flex-shrink:0;
     }
     .dm-ag-close:hover { background:rgba(255,255,255,0.2); color:#fff; }
-
-    .dm-theme-strip {
-      display:flex; align-items:center; gap:6px; overflow-x:auto; padding-bottom:2px;
-      scrollbar-width:none; -ms-overflow-style:none;
-    }
+    .dm-theme-strip { display:flex; align-items:center; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; -ms-overflow-style:none; }
     .dm-theme-strip::-webkit-scrollbar { display:none; }
     .dm-ts-lbl { font-size:0.67rem; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.06em; white-space:nowrap; margin-right:2px; }
-    .dm-ts-btn {
-      border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#cbd5e1;
-      padding:4px 10px; border-radius:999px; font-family:inherit; font-size:0.71rem; font-weight:600;
-      cursor:pointer; white-space:nowrap; transition:0.15s;
-    }
+    .dm-ts-btn { border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#cbd5e1; padding:4px 10px; border-radius:999px; font-family:inherit; font-size:0.71rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:0.15s; }
     .dm-ts-btn:hover { background:rgba(255,255,255,0.15); color:#fff; }
     .dm-ts-btn.active { background:#ffffff; color:#0b0e14; border-color:#ffffff; font-weight:700; }
-
-    .dm-agency-foot {
-      max-width:840px; margin:18px auto 14px; padding:18px; border-radius:20px;
-      background:linear-gradient(135deg,#0f172a,#1e293b); border:1px solid rgba(255,255,255,0.14);
-      color:#f8fafc; font-family:'Inter',sans-serif;
-      display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
-      box-shadow:0 14px 32px rgba(0,0,0,0.22);
-    }
+    .dm-agency-foot { max-width:840px; margin:18px auto 14px; padding:18px; border-radius:20px; background:linear-gradient(135deg,#0f172a,#1e293b); border:1px solid rgba(255,255,255,0.14); color:#f8fafc; font-family:'Inter',sans-serif; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; box-shadow:0 14px 32px rgba(0,0,0,0.22); }
     .dm-agency-foot-wrap { padding:0 16px; }
 
     /* LIVE GOOGLE MAP EMBED CARD */
     .dm-map-card { padding:14px !important; display:flex; flex-direction:column; gap:10px; }
     .dm-map-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    .dm-map-dir {
-      text-decoration:none; font-size:0.74rem; font-weight:700; padding:6px 12px; border-radius:999px;
-      background:var(--sec-accent); color:#fff; white-space:nowrap;
-    }
+    .dm-map-dir { text-decoration:none; font-size:0.74rem; font-weight:700; padding:6px 12px; border-radius:999px; background:var(--sec-accent); color:#fff; white-space:nowrap; }
     .dm-map-frame { width:100%; height:220px; border-radius:14px; overflow:hidden; border:1px solid rgba(128,128,128,0.22); background:rgba(128,128,128,0.1); }
     .dm-map-frame iframe { width:100%; height:100%; border:0; display:block; }
 
@@ -224,7 +220,6 @@
     .dm-shell { min-height:100%; position:relative; padding-bottom:96px; overflow-x:hidden; }
     .dm-pulse { width:7px; height:7px; border-radius:50%; background:#22c55e; display:inline-block; box-shadow:0 0 0 0 rgba(34,197,94,0.7); animation:pulseG 2s infinite; }
     @keyframes pulseG { 0%{box-shadow:0 0 0 0 rgba(34,197,94,0.7)} 70%{box-shadow:0 0 0 7px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
-
     .dm-widget { border-radius:18px; padding:18px; position:relative; overflow:hidden; }
     .dm-widget-bar { position:absolute; top:0; left:0; right:0; height:3.5px; background:linear-gradient(90deg,var(--sec-accent),#25d366); }
     .dm-w-lbl { font-size:0.71rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; opacity:0.68; margin-bottom:7px; display:block; }
@@ -233,18 +228,15 @@
     .dm-chip.active { background:var(--sec-accent); color:#fff; border-color:var(--sec-accent); box-shadow:0 4px 12px rgba(0,0,0,0.16); }
     .dm-wa-btn { width:100%; border:none; border-radius:12px; background:#25d366; color:#052e16; font-family:inherit; font-weight:800; font-size:0.86rem; padding:13px 16px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; box-shadow:0 8px 20px rgba(37,211,102,0.28); }
     .dm-wa-btn:hover { filter:brightness(1.05); }
-
     .dm-steps { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
     @container(min-width:620px){ .dm-steps { grid-template-columns:repeat(4,1fr); } }
     .dm-step { padding:13px; border-radius:14px; display:flex; flex-direction:column; gap:4px; }
     .dm-menu-grid { display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; }
     @container(min-width:560px){ .dm-menu-grid { grid-template-columns:1fr 1fr; } }
     .dm-menu-row { padding:11px 13px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
-
     .dm-wa-fab { position:fixed; bottom:84px; right:18px; z-index:60; width:52px; height:52px; border-radius:50%; background:#25d366; color:#fff; display:grid; place-items:center; text-decoration:none; box-shadow:0 12px 28px rgba(37,211,102,0.45); animation:waB 2.8s infinite; }
     body:not(.customer-mode) .dm-wa-fab { position:sticky; float:right; margin-right:16px; margin-bottom:-52px; bottom:82px; }
     @keyframes waB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
-
     .dm-dock { position:sticky; bottom:12px; z-index:45; margin:0 14px; padding:7px; border-radius:16px; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); display:grid; grid-template-columns:1fr 1.45fr; gap:8px; max-width:520px; box-shadow:0 14px 34px rgba(0,0,0,0.28); }
     @container(min-width:560px){ .dm-dock { margin:0 auto; } }
     .dm-dock a { text-decoration:none; padding:11px 12px; border-radius:11px; font-weight:700; font-size:0.82rem; display:flex; align-items:center; justify-content:center; gap:6px; }
@@ -387,6 +379,53 @@
     </div>
   </div>
 
+  <!-- BRANDED PROPOSAL / QUOTE CARD MODAL -->
+  <div id="quoteModal" class="modal-backdrop" onclick="if(event.target===this) closeQuoteModal()">
+    <div class="modal-card" style="max-width:600px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="quoteModalTitle" style="font-size:1.12rem; font-weight:700;">Markalı Fiyat Teklifi Kartı</h2>
+          <p style="font-size:0.78rem; color:var(--muted);">Fiyatlarını düzenle — kart anlık güncellenir ve ayarların kaydedilir.</p>
+        </div>
+        <button class="modal-close" onclick="closeQuoteModal()">×</button>
+      </div>
+      <div class="quote-price-grid">
+        <div><label>Başlangıç Paket</label><input type="text" id="qPrice1" oninput="updateQuoteSettings()" /></div>
+        <div><label>Profesyonel (Önerilen)</label><input type="text" id="qPrice2" oninput="updateQuoteSettings()" /></div>
+        <div><label>VIP Kurumsal</label><input type="text" id="qPrice3" oninput="updateQuoteSettings()" /></div>
+      </div>
+      <div><label>Ödeme & Geçerlilik Notu</label><input type="text" id="qNote" oninput="updateQuoteSettings()" /></div>
+      <div class="qr-preview-wrap quote-canvas-wrap">
+        <canvas id="quoteCanvas" width="900" height="1140"></canvas>
+      </div>
+      <div class="qr-actions">
+        <button class="btn btn-primary" onclick="downloadQuotePng()">Teklif Kartı İndir (PNG)</button>
+        <button class="btn btn-ghost" onclick="printQuotePdf()">PDF Olarak Kaydet / Yazdır</button>
+      </div>
+      <button class="btn btn-whatsapp" style="width:100%;" onclick="sendQuoteViaWhatsApp()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+        WhatsApp'ta Teklif Özeti Gönder (CRM: Teklif Verildi)
+      </button>
+    </div>
+  </div>
+
+  <!-- OBJECTION REPLIES MODAL -->
+  <div id="objModal" class="modal-backdrop" onclick="if(event.target===this) closeObjModal()">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="objModalTitle" style="font-size:1.12rem; font-weight:700;">Hazır İtiraz Cevapları</h2>
+          <p id="objModalSub" style="font-size:0.78rem; color:var(--muted);">Esnaf itirazlarına doğal, ikna edici tek tık cevaplar.</p>
+        </div>
+        <button class="modal-close" onclick="closeObjModal()">×</button>
+      </div>
+      <div id="objList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- HIDDEN JSON IMPORT INPUT -->
+  <input type="file" id="crmImportFile" accept=".json" class="hidden" onchange="importCrmJson(event)" />
+
   <!-- TOPBAR -->
   <header class="topbar">
     <div class="brand"><div class="brand-icon">D</div><span>DemoCraft Studio</span></div>
@@ -407,7 +446,7 @@
     <section id="adminView">
       <div class="glass-card" style="overflow:visible;">
         <h1 class="section-title">Samsun'da Web Sitesi Olmayan İşletmeleri Bul</h1>
-        <p class="section-sub">Sektör ve ilçe/mahalle seç; gerçek işletmeleri listele, kısa link veya QR kodla 5 tasarımlı canlı demo sun.</p>
+        <p class="section-sub">Sektör ve ilçe/mahalle seç; gerçek işletmeleri listele, 5 tasarımlı canlı demo, QR kart ve fiyat teklifi üret.</p>
         <div class="search-grid">
           <div>
             <label>Sektör Seç</label>
@@ -447,7 +486,7 @@
       <div class="builder-grid">
         <aside class="glass-card builder-sidebar">
           <h2 class="section-title" style="font-size:1.12rem;">Sektörel Demo Stüdyosu</h2>
-          <p class="section-sub" style="margin-bottom:12px;">Canlı Google Harita, 5 temayı gezme çubuğu, kısa link ve QR sunum kartı.</p>
+          <p class="section-sub" style="margin-bottom:12px;">Canlı Google Harita, 5 temayı gezme çubuğu, QR kart ve fiyat teklifi.</p>
           <div class="form-stack">
             <div class="agency-config-box">
               <label style="color:#86efac; margin-bottom:2px;">Senin Ajans WhatsApp Numaran ("Yayına Al" Butonu)</label>
@@ -476,9 +515,10 @@
             <div><label>Çalışma Saatleri</label><input type="text" id="bHours" value="Her Gün 09:00 - 21:00" oninput="schedulePreview()" /></div>
             <div><label>Hizmetler (Virgülle ayır)</label><textarea id="bServices" rows="2" oninput="schedulePreview()">Modern Saç Kesimi & Fön, Sakal Tasarımı & Sıcak Havlu, Siyah Maske & Cilt Bakımı, Damat Tıraşı VIP Paketi</textarea></div>
             <div><label>Kapak Fotoğrafı Yükle (İsteğe Bağlı)</label><input type="file" id="bPhoto" accept="image/*" onchange="handlePhotoUpload(event)" style="color:var(--muted); font-size:0.83rem;" /></div>
+            <button class="btn btn-accent" onclick="copyCustomerLink()">Kısa Demo Linkini Kopyala</button>
             <div class="builder-share-row">
-              <button class="btn btn-accent" onclick="copyCustomerLink()">Kısa Demo Linkini Kopyala</button>
-              <button class="btn btn-ghost" style="padding:0 14px;" title="QR Kod Sunum Kartı" onclick="openQrModalForBuilder()">QR Kod</button>
+              <button class="btn btn-ghost" onclick="openQrModalForBuilder()">QR Kart Göster</button>
+              <button class="btn btn-amber" onclick="openQuoteModalForBuilder()">Fiyat Teklifi Kartı</button>
             </div>
             <button class="btn btn-whatsapp" onclick="sendBuilderViaWhatsApp()">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
@@ -507,11 +547,14 @@
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
           <div>
             <h1 class="section-title">Müşteri Takip & Satış Paneli (CRM)</h1>
-            <p class="section-sub" style="margin-bottom:0;">WhatsApp'tan yazdığın veya + CRM'e Ekle dediğin işletmeler buraya kaydedilir. Durumları, tekliflerini ve satış cironu tek ekrandan takip et.</p>
+            <p class="section-sub" style="margin-bottom:0;">3 gün yanıt gelmeyenler otomatik alarmla en üste çıkar; hazır itiraz cevapları, teklif kartı ve JSON yedekleme elinin altında.</p>
           </div>
           <div class="crm-controls">
-            <button class="btn btn-accent btn-sm" onclick="toggleManualCrmForm()">+ Manuel Müşteri Ekle</button>
-            <button class="btn btn-ghost btn-sm" onclick="exportCrmCsv()">Excel (CSV) İndir</button>
+            <button class="btn btn-accent btn-sm" onclick="toggleManualCrmForm()">+ Manuel Ekle</button>
+            <button class="btn btn-amber btn-sm" onclick="openObjModalGeneric()">İtiraz Rehberi</button>
+            <button class="btn btn-ghost btn-sm" onclick="exportCrmCsv()">CSV (Excel)</button>
+            <button class="btn btn-ghost btn-sm" onclick="exportCrmJson()">Yedek İndir (JSON)</button>
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('crmImportFile').click()">Yedek Yükle</button>
           </div>
         </div>
 
@@ -529,6 +572,7 @@
         <div class="crm-toolbar">
           <div class="crm-filters" id="crmFilters">
             <button class="crm-pill active" data-st="Tümü" onclick="setCrmFilter('Tümü')">Tümü</button>
+            <button class="crm-pill warn-pill" id="pillOverdue" data-st="Takip Zamanı" onclick="setCrmFilter('Takip Zamanı')">⏰ Takip Zamanı (0)</button>
             <button class="crm-pill" data-st="Mesaj Atıldı" onclick="setCrmFilter('Mesaj Atıldı')">Mesaj Atıldı</button>
             <button class="crm-pill" data-st="Geri Döndü" onclick="setCrmFilter('Geri Döndü')">Geri Döndü</button>
             <button class="crm-pill" data-st="Teklif Verildi" onclick="setCrmFilter('Teklif Verildi')">Teklif Verildi</button>
@@ -550,7 +594,7 @@
   <script>
     const ADMIN_USER = 'admin', ADMIN_PASS = 'samsun55';
     const DEFAULT_AGENCY_PHONE = '0551 098 63 67';
-    const USERS_KEY = 'democraft_users_v1', SESSION_KEY = 'democraft_session_v1', CRM_KEY = 'democraft_crm_v1', AGENCY_KEY = 'democraft_agency_phone_v1';
+    const USERS_KEY = 'democraft_users_v1', SESSION_KEY = 'democraft_session_v1', CRM_KEY = 'democraft_crm_v1', AGENCY_KEY = 'democraft_agency_phone_v1', QUOTE_KEY = 'democraft_quote_cfg_v1';
     const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const TPL_KEYS = ['Modern Minimal','Klasik Lüks','Prestige Dark','Hızlı Randevu','Sıcak Butik'];
     const TPL_SHORT = { 'Modern Minimal':'1. Minimal', 'Klasik Lüks':'2. Lüks', 'Prestige Dark':'3. Dark VIP', 'Hızlı Randevu':'4. Hızlı', 'Sıcak Butik':'5. Butik' };
@@ -566,14 +610,12 @@
 
     function toUrlB64(obj) {
       const bytes = new TextEncoder().encode(JSON.stringify(obj));
-      let bin = '';
-      bytes.forEach(b => bin += String.fromCharCode(b));
+      let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
       return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
     function fromUrlB64(str) {
       try {
-        let s = str.replace(/-/g, '+').replace(/_/g, '/');
-        while (s.length % 4) s += '=';
+        let s = str.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
         const bin = atob(s), bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         return JSON.parse(new TextDecoder().decode(bytes));
@@ -583,29 +625,16 @@
     let currentAgencyPhone = localStorage.getItem(AGENCY_KEY) || DEFAULT_AGENCY_PHONE;
     let agencyBarDismissed = false;
     let activeQrMeta = { name:'', url:'' };
+    let activeQuoteCtx = { name:'', sector:'Berber', phone:'', crmId:null };
+    let activeObjCtx = { name:'', phone:'', crmId:null };
     let previewDebounceTimer = null;
 
-    function schedulePreview() {
-      clearTimeout(previewDebounceTimer);
-      previewDebounceTimer = setTimeout(renderPreview, 250);
-    }
-    function onAgencyPhoneChange(val) {
-      currentAgencyPhone = val.trim() || DEFAULT_AGENCY_PHONE;
-      localStorage.setItem(AGENCY_KEY, currentAgencyPhone);
-      schedulePreview();
-    }
-    function toggleAgencyBarPref() {
-      agencyBarDismissed = false;
-      renderPreview();
-    }
-    function dismissAgencyBar(btn) {
-      agencyBarDismissed = true;
-      const bar = btn.closest('.dm-agency-bar');
-      if (bar) bar.remove();
-    }
+    function schedulePreview() { clearTimeout(previewDebounceTimer); previewDebounceTimer = setTimeout(renderPreview, 250); }
+    function onAgencyPhoneChange(val) { currentAgencyPhone = val.trim() || DEFAULT_AGENCY_PHONE; localStorage.setItem(AGENCY_KEY, currentAgencyPhone); schedulePreview(); }
+    function toggleAgencyBarPref() { agencyBarDismissed = false; renderPreview(); }
+    function dismissAgencyBar(btn) { agencyBarDismissed = true; const bar = btn.closest('.dm-agency-bar'); if (bar) bar.remove(); }
     function reopenAgencyBar() {
-      agencyBarDismissed = false;
-      renderPreview();
+      agencyBarDismissed = false; renderPreview();
       if (document.body.classList.contains('customer-mode')) window.scrollTo({ top:0, behavior:'smooth' });
       else { const f = document.getElementById('previewFrame'); if (f) f.scrollTo({ top:0, behavior:'smooth' }); }
     }
@@ -642,8 +671,7 @@
       if (document.body.classList.contains('customer-mode')) return;
       const raw = localStorage.getItem(SESSION_KEY), gate = document.getElementById('authGate'), btnC = document.getElementById('btnCreateUser'), pill = document.getElementById('sessionInfo');
       if (!raw) { gate.classList.remove('hidden'); return; }
-      let s;
-      try { s = JSON.parse(raw); } catch { localStorage.removeItem(SESSION_KEY); gate.classList.remove('hidden'); return; }
+      let s; try { s = JSON.parse(raw); } catch { localStorage.removeItem(SESSION_KEY); gate.classList.remove('hidden'); return; }
       if (!s || !s.role) { localStorage.removeItem(SESSION_KEY); gate.classList.remove('hidden'); return; }
       if (s.role === 'user' && s.exp && Date.now() > s.exp) { logout('Üyelik süreniz doldu.'); return; }
       gate.classList.add('hidden'); pill.classList.remove('hidden');
@@ -798,7 +826,19 @@
     let currentBuilderSector = 'Berber', currentTemplate = 'Modern Minimal', uploadedPhotoUrl = '', currentLeads = [];
     let widgetState = {}, activeCafeCat = 'Sıcak Kahveler', crmFilter = 'Tümü';
 
-    /* ==================== QR KOD & SUNUM KARTI MOTORU ==================== */
+    /* ==================== 1. MARKALI FİYAT TEKLİFİ KARTI MOTORU ==================== */
+    const DEFAULT_QUOTE_CFG = {
+      p1: '4.500 ₺',
+      p2: '7.500 ₺',
+      p3: '12.500 ₺',
+      note: 'Teklif 7 gün geçerlidir • 24-48 saatte teslim • %50 başlangıç, %50 teslimde ödeme'
+    };
+    function getQuoteCfg() {
+      try { return { ...DEFAULT_QUOTE_CFG, ...JSON.parse(localStorage.getItem(QUOTE_KEY) || '{}') }; }
+      catch { return { ...DEFAULT_QUOTE_CFG }; }
+    }
+    function saveQuoteCfg(cfg) { localStorage.setItem(QUOTE_KEY, JSON.stringify(cfg)); }
+
     function drawRoundedRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -810,19 +850,295 @@
     }
     function wrapCanvasText(ctx, text, maxWidth, maxLines = 2) {
       const words = String(text || '').split(/\s+/);
-      const lines = [];
-      let line = '';
+      const lines = []; let line = '';
       for (const word of words) {
         const test = line ? line + ' ' + word : word;
         if (ctx.measureText(test).width > maxWidth && line) {
-          lines.push(line);
-          line = word;
+          lines.push(line); line = word;
           if (lines.length === maxLines - 1) break;
         } else line = test;
       }
       if (line) lines.push(line);
       return lines.slice(0, maxLines);
     }
+
+    function openQuoteModal({ name, sector, phone, crmId = null }) {
+      activeQuoteCtx = { name: name || 'İşletmeniz', sector: sector || 'Berber', phone: phone || '', crmId };
+      const cfg = getQuoteCfg();
+      document.getElementById('quoteModalTitle').textContent = `${activeQuoteCtx.name} — Fiyat Teklifi`;
+      document.getElementById('qPrice1').value = cfg.p1;
+      document.getElementById('qPrice2').value = cfg.p2;
+      document.getElementById('qPrice3').value = cfg.p3;
+      document.getElementById('qNote').value = cfg.note;
+      drawQuoteCanvas();
+      document.getElementById('quoteModal').classList.add('open');
+    }
+    function closeQuoteModal() { document.getElementById('quoteModal').classList.remove('open'); }
+    function updateQuoteSettings() {
+      const cfg = {
+        p1: document.getElementById('qPrice1').value.trim() || DEFAULT_QUOTE_CFG.p1,
+        p2: document.getElementById('qPrice2').value.trim() || DEFAULT_QUOTE_CFG.p2,
+        p3: document.getElementById('qPrice3').value.trim() || DEFAULT_QUOTE_CFG.p3,
+        note: document.getElementById('qNote').value.trim() || DEFAULT_QUOTE_CFG.note
+      };
+      saveQuoteCfg(cfg);
+      drawQuoteCanvas();
+    }
+    function openQuoteModalForBuilder() {
+      openQuoteModal({ name:document.getElementById('bName').value.trim(), sector:currentBuilderSector, phone:document.getElementById('bPhone').value.trim() });
+    }
+    function openQuoteModalForLead(idx) {
+      const { lead, phone } = getLeadPayload(idx);
+      openQuoteModal({ name:lead.name, sector:selectedSector, phone:phone!=='Belirtilmemiş'?phone:'' });
+    }
+    function openQuoteModalForCrm(id) {
+      const item = getCrm().find(x => x.id === id); if (!item) return;
+      openQuoteModal({ name:item.name, sector:item.sector, phone:item.phone, crmId:item.id });
+    }
+
+    function drawQuoteCanvas() {
+      const canvas = document.getElementById('quoteCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const cfg = getQuoteCfg();
+      const preset = SECTOR_PRESETS[activeQuoteCtx.sector] || SECTOR_PRESETS['Berber'];
+      const accent = preset.accent || '#3b82f6';
+      const todayStr = new Date().toLocaleDateString('tr-TR', { day:'2-digit', month:'long', year:'numeric' });
+
+      // Background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#090c12');
+      bg.addColorStop(1, '#131a29');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Accent top glow
+      const glow = ctx.createRadialGradient(W/2, 0, 20, W/2, 0, 520);
+      glow.addColorStop(0, accent + '48');
+      glow.addColorStop(1, 'transparent');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, 420);
+
+      // Outer border
+      ctx.strokeStyle = 'rgba(255,255,255,0.13)';
+      ctx.lineWidth = 3;
+      drawRoundedRect(ctx, 22, 22, W - 44, H - 44, 30);
+      ctx.stroke();
+
+      // Top Header Row
+      ctx.fillStyle = accent;
+      drawRoundedRect(ctx, 56, 56, 260, 36, 18);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 15px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ÖZEL WEB TASARIM TEKLİFİ', 186, 80);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 17px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`Tarih: ${todayStr}`, W - 56, 80);
+
+      // Business Title
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 40px Inter, sans-serif';
+      const nameLines = wrapCanvasText(ctx, activeQuoteCtx.name, W - 112, 2);
+      nameLines.forEach((ln, i) => ctx.fillText(ln, 56, 150 + i * 46, W - 112));
+
+      const subY = 150 + nameLines.length * 46 + 4;
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 19px Inter, sans-serif';
+      ctx.fillText(`${activeQuoteCtx.sector} Sektörü  •  Mobil Uyumlu, Hızlı & WhatsApp Entegreli Web Sitesi`, 56, subY, W - 112);
+
+      // 3 Package Cards
+      const pkgs = [
+        {
+          title: 'BAŞLANGIÇ PAKETİ', price: cfg.p1, highlight: false, badge: 'Hızlı Başlangıç',
+          items: [
+            'Mobil & masaüstü uyumlu modern tek sayfa tasarım',
+            'Tek tıkla WhatsApp randevu / iletişim butonları',
+            'Canlı Google Harita & Yol Tarifi entegrasyonu',
+            'Hizmet listesi, fotoğraf galerisi & çalışma saatleri',
+            '24 saat içinde hızlı kurulum ve yayın'
+          ]
+        },
+        {
+          title: 'PROFESYONEL PAKET', price: cfg.p2, highlight: true, badge: '★ EN ÇOK TERCİH EDİLEN',
+          items: [
+            'Başlangıç paketindeki tüm özellikler dahil',
+            'Sektöre özel interaktif randevu / fiyat teklifi modülü',
+            '1 Yıl .com / .com.tr Alan Adı + Hızlı SSL Hosting',
+            'Google Haritalar & yerel SEO temel optimizasyonu',
+            'İşletmeye özel QR Kod sunum kartı hediye'
+          ]
+        },
+        {
+          title: 'VIP KURUMSAL PAKET', price: cfg.p3, highlight: false, badge: 'Tam Kapsamlı',
+          items: [
+            'Profesyonel paketteki tüm özellikler dahil',
+            'Özel fotoğraf/içerik yerleşimi & dijital menü/katalog',
+            '1 yıl boyunca ücretsiz içerik ve fiyat güncelleme desteği',
+            'Google İşletme Profili kurulum & vitrin düzenlemesi',
+            'Öncelikli birebir WhatsApp teknik destek'
+          ]
+        }
+      ];
+
+      let curY = 266;
+      pkgs.forEach(pkg => {
+        const cardH = 222;
+        ctx.fillStyle = pkg.highlight ? 'rgba(59,130,246,0.14)' : 'rgba(255,255,255,0.045)';
+        drawRoundedRect(ctx, 56, curY, W - 112, cardH, 22);
+        ctx.fill();
+
+        ctx.strokeStyle = pkg.highlight ? '#3b82f6' : 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = pkg.highlight ? 3 : 1.5;
+        drawRoundedRect(ctx, 56, curY, W - 112, cardH, 22);
+        ctx.stroke();
+
+        // Package badge & title
+        ctx.fillStyle = pkg.highlight ? '#60a5fa' : '#94a3b8';
+        ctx.font = '800 14px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(pkg.badge.toUpperCase(), 84, curY + 34);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 25px Inter, sans-serif';
+        ctx.fillText(pkg.title, 84, curY + 66);
+
+        // Price on top right
+        ctx.textAlign = 'right';
+        ctx.fillStyle = pkg.highlight ? '#4ade80' : '#f8fafc';
+        ctx.font = '800 34px Inter, sans-serif';
+        ctx.fillText(pkg.price, W - 84, curY + 62);
+
+        // Divider
+        ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(84, curY + 84); ctx.lineTo(W - 84, curY + 84); ctx.stroke();
+
+        // Feature items
+        ctx.textAlign = 'left';
+        ctx.font = '500 16px Inter, sans-serif';
+        pkg.items.forEach((it, idx) => {
+          const yPos = curY + 112 + idx * 24;
+          ctx.fillStyle = '#4ade80';
+          ctx.fillText('✓', 84, yPos);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillText(it, 108, yPos, W - 200);
+        });
+
+        curY += cardH + 18;
+      });
+
+      // Bottom Footer Box
+      const footY = curY + 8;
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      drawRoundedRect(ctx, 56, footY, W - 112, 110, 18);
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 16px Inter, sans-serif';
+      ctx.fillText(cfg.note, W / 2, footY + 42, W - 140);
+
+      ctx.fillStyle = '#4ade80';
+      ctx.font = '800 20px Inter, sans-serif';
+      ctx.fillText(`DemoCraft Studio  •  Onay & Bilgi İçin WhatsApp: ${currentAgencyPhone || DEFAULT_AGENCY_PHONE}`, W / 2, footY + 82, W - 140);
+    }
+
+    function downloadQuotePng() {
+      const canvas = document.getElementById('quoteCanvas');
+      const slug = normTr(activeQuoteCtx.name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'teklif';
+      const a = document.createElement('a');
+      a.download = `${slug}-fiyat-teklifi.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('Markalı fiyat teklifi kartı PNG olarak indirildi!');
+    }
+    function printQuotePdf() {
+      const dataUrl = document.getElementById('quoteCanvas').toDataURL('image/png');
+      const win = window.open('', '_blank');
+      if (!win) return showToast('Tarayıcı açılır pencereyi engelledi, lütfen izin verin.');
+      win.document.write(`<!DOCTYPE html><html><head><title>${esc(activeQuoteCtx.name)} — Fiyat Teklifi</title><style>body{margin:0;background:#090c12;display:flex;justify-content:center;align-items:center;min-height:100vh;}img{max-width:100%;max-height:98vh;display:block;}@media print{body{background:#fff;}img{width:100%;max-height:100vh;object-fit:contain;}}</style></head><body><img src="${dataUrl}" onload="setTimeout(()=>window.print(),300)" /></body></html>`);
+      win.document.close();
+    }
+    function sendQuoteViaWhatsApp() {
+      const cfg = getQuoteCfg();
+      const msg = `Merhaba ${activeQuoteCtx.name} ekibi, web siteniz için hazırladığımız 3 paketli teklif özeti aşağıdadır:\n\n• *Başlangıç Paketi:* ${cfg.p1} (Mobil uyumlu site, WhatsApp butonları, canlı harita, 24 saatte teslim)\n• *Profesyonel Paket (Önerilen):* ${cfg.p2} (1 yıl alan adı & hosting, sektöre özel interaktif modül, QR kart hediye)\n• *VIP Kurumsal:* ${cfg.p3} (1 yıl ücretsiz güncelleme & Google İşletme düzenlemesi)\n\n${cfg.note}\n\nHangi paketle ilerlemek istersiniz?`;
+      if (activeQuoteCtx.crmId) {
+        updateCrmField(activeQuoteCtx.crmId, 'status', 'Teklif Verildi');
+      } else if (activeQuoteCtx.name) {
+        upsertCrm({ name:activeQuoteCtx.name, phone:activeQuoteCtx.phone, sector:activeQuoteCtx.sector, status:'Teklif Verildi' });
+        if (currentLeads.length) renderLeads();
+      }
+      launchWhatsApp(activeQuoteCtx.phone, msg);
+      showToast('CRM "Teklif Verildi" yapıldı, WhatsApp açılıyor...');
+    }
+
+    /* ==================== 2. HAZIR İTİRAZ CEVAPLARI MOTORU ==================== */
+    const OBJECTIONS = [
+      {
+        q: '“Instagram sayfam var, web sitesine gerek yok.”',
+        build: n => `Haklısınız, Instagram mevcut takipçiler için çok iyi. Ama Samsun'da yeni bir müşteri ihtiyacında ilk önce Google'a ve Haritalar'a bakıyor; Instagram'ı olmayan ya da sizi henüz tanımayan kişiler Google'da web sitesi olan rakipleri seçiyor. Web sitesi Instagram'ın yerine değil, Google'dan hazır müşteri çekmek için yanına kuruluyor.${n ? ` ${n} için hazırladığım demo da tam buna odaklanıyor.` : ''}`
+      },
+      {
+        q: '“Fiyat biraz yüksek geldi / Şu an bütçem yok.”',
+        build: n => `Anlıyorum, gereksiz masraf yapmamanız çok normal. İsterseniz en sade *Başlangıç Paketi* ile başlayabiliriz; ekstra özellik olmadan sadece işletmenizi Google'da profesyonel gösterecek ve WhatsApp'tan doğrudan müşteri getirecek şekilde kurarız. Tek 1-2 yeni müşteriyle site kendi maliyetini fazlasıyla çıkarıyor.`
+      },
+      {
+        q: '“Şu an yoğunum, sonra bakarız.”',
+        build: n => `Hiç sorun değil, işleriniz yoğun olsun. Sizin zamanınızı almamak için taslağı zaten hazır hale getirdim; akşam müsait bir 2 dakikanızda linkten telefondan bakmanız yeterli. Haftaya uygun olduğunuz bir gün kısaca hatırlatmamı ister misiniz?`
+      },
+      {
+        q: '“Yıllık hosting / alan adı ücreti veya gizli masraf var mı?”',
+        build: n => `Hiçbir gizli ücret yok. İlk yıl alan adınız (.com / .com.tr) ve hızlı sunucu kurulumu pakete dahil oluyor. Sonraki yıllarda ise sadece yıllık çok cüzi alan adı yenilemesi oluyor, onun dışında aylık aidat veya komisyon ödemiyorsunuz; site tamamen sizin mülkiyetinizde kalıyor.`
+      },
+      {
+        q: '“Müşterilerim beni zaten tanıyor / Google Haritalar\'da varım.”',
+        build: n => `Haritalar'da olmanız çok büyük avantaj. Google Haritalar profiline resmi web sitesi eklendiğinde hem harita sıralamanız yükseliyor hem de profilinize bakan kişiler hizmetlerinizi, fotoğraflarınızı ve tek tıkla randevu butonunu görünce rakiplere geçmeden direkt sizi arıyor.`
+      }
+    ];
+
+    function openObjModal({ name = '', phone = '', crmId = null }) {
+      activeObjCtx = { name, phone, crmId };
+      document.getElementById('objModalTitle').textContent = name ? `${name} — İtiraz Cevapları` : 'Hazır Satış İtiraz Rehberi';
+      document.getElementById('objModalSub').textContent = name ? 'Müşterinin itirazına uygun cevabı tek tıkla WhatsApp\'tan gönder.' : 'İtiraza uygun cevabı tek tıkla kopyala veya WhatsApp\'ta aç.';
+      const listEl = document.getElementById('objList');
+      listEl.innerHTML = OBJECTIONS.map((o, i) => {
+        const text = o.build(name);
+        return `
+          <div class="obj-card">
+            <div class="obj-q">${esc(o.q)}</div>
+            <div class="obj-a">${esc(text)}</div>
+            <div class="obj-btns">
+              <button class="btn btn-whatsapp btn-sm" onclick="sendObjWa(${i})">${WA_SVG} WhatsApp'ta Gönder</button>
+              <button class="btn btn-ghost btn-sm" onclick="copyObjText(${i})">Cevabı Kopyala</button>
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('objModal').classList.add('open');
+    }
+    function closeObjModal() { document.getElementById('objModal').classList.remove('open'); }
+    function openObjModalGeneric() { openObjModal({}); }
+    function openObjModalForCrm(id) {
+      const item = getCrm().find(x => x.id === id); if (!item) return;
+      openObjModal({ name:item.name, phone:item.phone, crmId:item.id });
+    }
+    function copyObjText(i) {
+      const text = OBJECTIONS[i].build(activeObjCtx.name);
+      navigator.clipboard.writeText(text);
+      showToast('İtiraz cevabı kopyalandı!');
+    }
+    function sendObjWa(i) {
+      const text = OBJECTIONS[i].build(activeObjCtx.name);
+      if (activeObjCtx.crmId) updateCrmField(activeObjCtx.crmId, 'lastContact', Date.now());
+      launchWhatsApp(activeObjCtx.phone, text);
+      showToast('İtiraz cevabı WhatsApp\'ta açılıyor...');
+    }
+
+    /* ==================== QR KOD & SUNUM KARTI MOTORU ==================== */
     function openQrModal({ name, sector, tpl, url }) {
       activeQrMeta = { name: name || 'İşletme Demosu', url };
       document.getElementById('qrModalTitle').textContent = `${activeQrMeta.name} — QR Kart`;
@@ -830,85 +1146,52 @@
       document.getElementById('qrShortUrlInput').value = url;
       document.getElementById('qrOpenDemoBtn').href = url;
 
-      const canvas = document.getElementById('qrCanvas');
-      const fallbackImg = document.getElementById('qrFallbackImg');
-      const preset = SECTOR_PRESETS[sector] || SECTOR_PRESETS['Berber'];
-      const accent = preset.accent || '#3b82f6';
+      const canvas = document.getElementById('qrCanvas'), fallbackImg = document.getElementById('qrFallbackImg');
+      const preset = SECTOR_PRESETS[sector] || SECTOR_PRESETS['Berber'], accent = preset.accent || '#3b82f6';
 
       if (typeof window.qrcode === 'function') {
-        canvas.style.display = 'block';
-        fallbackImg.style.display = 'none';
-        const ctx = canvas.getContext('2d');
-        const W = canvas.width, H = canvas.height;
-
+        canvas.style.display = 'block'; fallbackImg.style.display = 'none';
+        const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
         const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, '#0b0e14');
-        grad.addColorStop(1, '#151c2c');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
+        grad.addColorStop(0, '#0b0e14'); grad.addColorStop(1, '#151c2c');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
 
-        const glow = ctx.createRadialGradient(W / 2, 0, 10, W / 2, 0, 420);
-        glow.addColorStop(0, accent + '55');
-        glow.addColorStop(1, 'transparent');
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, W, 420);
+        const glow = ctx.createRadialGradient(W/2, 0, 10, W/2, 0, 420);
+        glow.addColorStop(0, accent + '55'); glow.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, 420);
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-        ctx.lineWidth = 3;
-        drawRoundedRect(ctx, 20, 20, W - 40, H - 40, 32);
-        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 3;
+        drawRoundedRect(ctx, 20, 20, W - 40, H - 40, 32); ctx.stroke();
 
-        ctx.fillStyle = accent;
-        drawRoundedRect(ctx, W / 2 - 140, 56, 280, 38, 19);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 17px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('CANLI WEB SİTESİ DEMOSU', W / 2, 81);
+        ctx.fillStyle = accent; drawRoundedRect(ctx, W/2 - 140, 56, 280, 38, 19); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.font = '800 17px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('CANLI WEB SİTESİ DEMOSU', W/2, 81);
 
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 38px Inter, sans-serif';
+        ctx.fillStyle = '#ffffff'; ctx.font = '800 38px Inter, sans-serif';
         const lines = wrapCanvasText(ctx, activeQrMeta.name, W - 110, 2);
-        lines.forEach((ln, i) => ctx.fillText(ln, W / 2, 146 + i * 44, W - 96));
+        lines.forEach((ln, i) => ctx.fillText(ln, W/2, 146 + i * 44, W - 96));
 
-        const subY = 146 + lines.length * 44 + 6;
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '600 20px Inter, sans-serif';
-        ctx.fillText(`${sector}  •  ${tpl}`, W / 2, subY, W - 96);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 20px Inter, sans-serif';
+        ctx.fillText(`${sector}  •  ${tpl}`, W/2, 146 + lines.length * 44 + 6, W - 96);
 
-        const boxSize = 440, boxX = (W - boxSize) / 2, boxY = 264;
-        ctx.fillStyle = '#ffffff';
-        drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 28);
-        ctx.fill();
+        const boxSize = 440, boxX = (W - boxSize)/2, boxY = 264;
+        ctx.fillStyle = '#ffffff'; drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 28); ctx.fill();
 
-        const qr = window.qrcode(0, 'M');
-        qr.addData(url);
-        qr.make();
-        const count = qr.getModuleCount();
-        const pad = 28;
-        const cell = (boxSize - pad * 2) / count;
+        const qr = window.qrcode(0, 'M'); qr.addData(url); qr.make();
+        const count = qr.getModuleCount(), pad = 28, cell = (boxSize - pad * 2) / count;
         ctx.fillStyle = '#0b0e14';
-        for (let r = 0; r < count; r++) {
-          for (let c = 0; c < count; c++) {
-            if (qr.isDark(r, c)) {
-              ctx.fillRect(Math.floor(boxX + pad + c * cell), Math.floor(boxY + pad + r * cell), Math.ceil(cell), Math.ceil(cell));
-            }
-          }
+        for (let r = 0; r < count; r++) for (let c = 0; c < count; c++) if (qr.isDark(r, c)) {
+          ctx.fillRect(Math.floor(boxX + pad + c * cell), Math.floor(boxY + pad + r * cell), Math.ceil(cell), Math.ceil(cell));
         }
 
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = '700 23px Inter, sans-serif';
-        ctx.fillText('Telefonunuzun kamerasıyla okutun', W / 2, 766);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '500 18px Inter, sans-serif';
-        ctx.fillText('İşletmenize özel 5 farklı tasarım anında açılır', W / 2, 800);
-
-        ctx.fillStyle = '#4ade80';
-        ctx.font = '700 18px Inter, sans-serif';
-        ctx.fillText(`DemoCraft Studio  •  WhatsApp: ${currentAgencyPhone || DEFAULT_AGENCY_PHONE}`, W / 2, 854, W - 80);
+        ctx.fillStyle = '#f8fafc'; ctx.font = '700 23px Inter, sans-serif';
+        ctx.fillText('Telefonunuzun kamerasıyla okutun', W/2, 766);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '500 18px Inter, sans-serif';
+        ctx.fillText('İşletmenize özel 5 farklı tasarım anında açılır', W/2, 800);
+        ctx.fillStyle = '#4ade80'; ctx.font = '700 18px Inter, sans-serif';
+        ctx.fillText(`DemoCraft Studio  •  WhatsApp: ${currentAgencyPhone || DEFAULT_AGENCY_PHONE}`, W/2, 854, W - 80);
       } else {
-        canvas.style.display = 'none';
-        fallbackImg.style.display = 'block';
+        canvas.style.display = 'none'; fallbackImg.style.display = 'block';
         fallbackImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(url)}`;
       }
       document.getElementById('qrModal').classList.add('open');
@@ -922,13 +1205,8 @@
       const a = document.createElement('a'); a.download = `${slug}-qr-kart.png`; a.href = canvas.toDataURL('image/png'); a.click();
       showToast('QR sunum kartı PNG olarak indirildi!');
     }
-    function openQrModalForBuilder() {
-      openQrModal({ name:document.getElementById('bName').value.trim() || 'İşletme Adı', sector:currentBuilderSector, tpl:currentTemplate, url:getBuilderShareUrl() });
-    }
-    function openQrModalForLead(idx) {
-      const { lead, tpl, demoUrl } = getLeadPayload(idx);
-      openQrModal({ name:lead.name, sector:selectedSector, tpl, url:demoUrl });
-    }
+    function openQrModalForBuilder() { openQrModal({ name:document.getElementById('bName').value.trim() || 'İşletme Adı', sector:currentBuilderSector, tpl:currentTemplate, url:getBuilderShareUrl() }); }
+    function openQrModalForLead(idx) { const { lead, tpl, demoUrl } = getLeadPayload(idx); openQrModal({ name:lead.name, sector:selectedSector, tpl, url:demoUrl }); }
     function openQrModalForCrm(id) {
       const item = getCrm().find(x => x.id === id); if (!item) return;
       const sec = SECTOR_PRESETS[item.sector] ? item.sector : 'Berber', p = SECTOR_PRESETS[sec];
@@ -936,11 +1214,27 @@
       openQrModal({ name:item.name, sector:sec, tpl:item.tpl || p.defaultTpl, url });
     }
 
-    /* ==================== MINI CRM ENGINE ==================== */
+    /* ==================== MINI CRM ENGINE (ALARM + JSON YEDEK) ==================== */
     const CRM_STATUSES = ['Mesaj Atıldı', 'Geri Döndü', 'Teklif Verildi', 'Satış Yapıldı', 'İlgilenmiyor'];
+    const OVERDUE_DAYS = 3;
+
     function getCrm() { try { return JSON.parse(localStorage.getItem(CRM_KEY) || '[]'); } catch { return []; } }
     function saveCrm(list) { localStorage.setItem(CRM_KEY, JSON.stringify(list)); updateCrmBadge(); }
-    function updateCrmBadge() { const b = document.getElementById('crmCountBadge'); if (b) b.textContent = String(getCrm().length); }
+    function getDaysSince(ts) { return ts ? Math.floor((Date.now() - ts) / 86400000) : 0; }
+    function isOverdue(item) {
+      return ['Mesaj Atıldı', 'Geri Döndü', 'Teklif Verildi'].includes(item.status) && getDaysSince(item.lastContact) >= OVERDUE_DAYS;
+    }
+    function updateCrmBadge() {
+      const list = getCrm();
+      const overdueCount = list.filter(isOverdue).length;
+      const b = document.getElementById('crmCountBadge');
+      if (b) {
+        b.textContent = overdueCount > 0 ? `${list.length} • ⏰${overdueCount}` : String(list.length);
+        b.classList.toggle('alert', overdueCount > 0);
+      }
+      const pill = document.getElementById('pillOverdue');
+      if (pill) pill.textContent = `⏰ Takip Zamanı (${overdueCount})`;
+    }
     function findCrmRecord(name, phone) {
       const list = getCrm(), nKey = normTr(name), pKey = cleanPhoneWA(phone);
       return list.find(x => (nKey && normTr(x.name) === nKey) || (pKey && cleanPhoneWA(x.phone) === pKey));
@@ -949,7 +1243,16 @@
       const list = getCrm(), nKey = normTr(entry.name), pKey = cleanPhoneWA(entry.phone);
       const idx = list.findIndex(x => (nKey && normTr(x.name) === nKey) || (pKey && cleanPhoneWA(x.phone) === pKey));
       if (idx !== -1) {
-        list[idx] = { ...list[idx], phone:entry.phone||list[idx].phone, address:entry.address||list[idx].address, sector:entry.sector||list[idx].sector, tpl:entry.tpl||list[idx].tpl, demoUrl:entry.demoUrl||list[idx].demoUrl, lastContact:Date.now() };
+        list[idx] = {
+          ...list[idx],
+          phone: entry.phone || list[idx].phone,
+          address: entry.address || list[idx].address,
+          sector: entry.sector || list[idx].sector,
+          tpl: entry.tpl || list[idx].tpl,
+          demoUrl: entry.demoUrl || list[idx].demoUrl,
+          status: entry.status || list[idx].status,
+          lastContact: Date.now()
+        };
       } else {
         list.unshift({ id:'c_'+Date.now()+'_'+Math.floor(Math.random()*999), name:entry.name, phone:entry.phone||'', sector:entry.sector||selectedSector, address:entry.address||selectedLocation, tpl:entry.tpl||'Modern Minimal', demoUrl:entry.demoUrl||'', status:entry.status||'Mesaj Atıldı', price:entry.price||'', note:entry.note||'', createdAt:Date.now(), lastContact:Date.now() });
       }
@@ -977,8 +1280,8 @@
       item[field] = val;
       if (field === 'status') item.lastContact = Date.now();
       saveCrm(list);
-      if (field === 'status' || field === 'price') renderCrmKpis();
-      if (field === 'status') renderCrm();
+      if (field === 'status' || field === 'price' || field === 'lastContact') renderCrmKpis();
+      if (field === 'status' || field === 'lastContact') renderCrm();
     }
     function deleteCrmItem(id) { saveCrm(getCrm().filter(x => x.id !== id)); renderCrm(); showToast('Kayıt CRM\'den silindi.'); }
     function sendCrmFollowUp(id) {
@@ -1008,26 +1311,106 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'democraft-crm-musteriler.csv'; a.click();
       showToast('CRM listesi CSV (Excel) olarak indirildi!');
     }
+
+    /* 3. JSON YEDEKLEME & CİHAZLAR ARASI AKTARMA */
+    function exportCrmJson() {
+      const backup = {
+        app: 'DemoCraftStudio',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        agencyPhone: currentAgencyPhone,
+        quoteCfg: getQuoteCfg(),
+        crm: getCrm()
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type:'application/json' });
+      const dateTag = new Date().toISOString().slice(0, 10);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `democraft-yedek-${dateTag}.json`;
+      a.click();
+      showToast(`${backup.crm.length} kayıt ve ayarlar JSON olarak yedeklendi!`);
+    }
+    function importCrmJson(e) {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.crm) ? parsed.crm : null);
+          if (!incoming) return showToast('Geçersiz yedek dosyası.');
+
+          const existing = getCrm();
+          let added = 0, updated = 0;
+          incoming.forEach(item => {
+            if (!item || !item.name) return;
+            const nKey = normTr(item.name), pKey = cleanPhoneWA(item.phone);
+            const idx = existing.findIndex(x => (item.id && x.id === item.id) || (nKey && normTr(x.name) === nKey) || (pKey && cleanPhoneWA(x.phone) === pKey));
+            if (idx !== -1) {
+              if ((item.lastContact || 0) >= (existing[idx].lastContact || 0)) {
+                existing[idx] = { ...existing[idx], ...item };
+                updated++;
+              }
+            } else {
+              existing.push({ ...item, id: item.id || ('c_' + Date.now() + '_' + Math.floor(Math.random()*9999)) });
+              added++;
+            }
+          });
+
+          existing.sort((a, b) => (b.lastContact || 0) - (a.lastContact || 0));
+          saveCrm(existing);
+
+          if (parsed.agencyPhone) {
+            currentAgencyPhone = parsed.agencyPhone;
+            localStorage.setItem(AGENCY_KEY, currentAgencyPhone);
+            document.getElementById('bAgencyPhone').value = currentAgencyPhone;
+          }
+          if (parsed.quoteCfg) saveQuoteCfg({ ...DEFAULT_QUOTE_CFG, ...parsed.quoteCfg });
+
+          renderCrm();
+          showToast(`Yedek yüklendi: ${added} yeni eklendi, ${updated} güncellendi!`);
+        } catch {
+          showToast('JSON dosyası okunamadı.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
     function renderCrmKpis() {
       const list = getCrm(), wonList = list.filter(x => x.status === 'Satış Yapıldı');
+      const overdueCount = list.filter(isOverdue).length;
       const revenue = wonList.reduce((acc, x) => acc + (Number(String(x.price||'').replace(/\D/g,'')) || 0), 0);
       document.getElementById('crmKpis').innerHTML = `
         <div class="kpi-card"><div class="kpi-lbl">Toplam Kayıt</div><div class="kpi-val">${list.length}</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Mesaj Atıldı</div><div class="kpi-val" style="color:#93c5fd;">${list.filter(x => x.status==='Mesaj Atıldı').length}</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Geri Döndü / Teklif</div><div class="kpi-val" style="color:#fcd34d;">${list.filter(x => x.status==='Geri Döndü'||x.status==='Teklif Verildi').length}</div></div>
+        <div class="kpi-card ${overdueCount ? 'warn-kpi' : ''}" style="cursor:pointer;" onclick="setCrmFilter('Takip Zamanı')"><div class="kpi-lbl">⏰ Takip Bekleyen</div><div class="kpi-val" style="color:#fcd34d;">${overdueCount}</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Geri Döndü / Teklif</div><div class="kpi-val" style="color:#93c5fd;">${list.filter(x => x.status==='Geri Döndü'||x.status==='Teklif Verildi').length}</div></div>
         <div class="kpi-card"><div class="kpi-lbl">Satış Yapıldı</div><div class="kpi-val" style="color:#86efac;">${wonList.length}</div></div>
         <div class="kpi-card"><div class="kpi-lbl">Toplam Satış</div><div class="kpi-val" style="color:#4ade80;">${revenue.toLocaleString('tr-TR')} ₺</div></div>`;
     }
     function renderCrm() {
+      updateCrmBadge();
       renderCrmKpis();
       const q = normTr(document.getElementById('crmSearch')?.value || '');
       let list = getCrm();
-      if (crmFilter !== 'Tümü') list = list.filter(x => x.status === crmFilter);
+      if (crmFilter === 'Takip Zamanı') list = list.filter(isOverdue);
+      else if (crmFilter !== 'Tümü') list = list.filter(x => x.status === crmFilter);
       if (q) list = list.filter(x => normTr(x.name).includes(q) || normTr(x.phone).includes(q) || normTr(x.note).includes(q) || normTr(x.sector).includes(q));
+
+      // 3+ gün takip bekleyenleri otomatik en üste çıkar
+      list.sort((a, b) => Number(isOverdue(b)) - Number(isOverdue(a)) || (b.lastContact || 0) - (a.lastContact || 0));
+
       const c = document.getElementById('crmList');
-      if (!list.length) { c.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:42px 20px; color:var(--muted); border:1px dashed var(--border); border-radius:18px;">Bu filtrede henüz müşteri kaydı yok. AI Satış Asistanı'ndan <strong>+ CRM'e Ekle</strong> veya <strong>WhatsApp'ta Aç</strong> dediğinde buraya kaydedilir.</div>`; return; }
-      c.innerHTML = list.map(item => `
-        <div class="crm-card">
+      if (!list.length) {
+        c.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:42px 20px; color:var(--muted); border:1px dashed var(--border); border-radius:18px;">Bu filtrede kayıt bulunmuyor.</div>`;
+        return;
+      }
+      c.innerHTML = list.map(item => {
+        const overdue = isOverdue(item);
+        const days = getDaysSince(item.lastContact);
+        return `
+        <div class="crm-card ${overdue ? 'overdue' : ''}">
+          ${overdue ? `<div class="overdue-bar"><span>⏰ ${days} gündür yanıt yok — Takip zamanı!</span><button class="btn btn-whatsapp btn-sm" style="height:27px;padding:0 10px;font-size:0.73rem;" onclick="sendCrmFollowUp('${item.id}')">Hatırlat</button></div>` : ''}
           <div class="lead-header">
             <div><div class="lead-name">${esc(item.name)}</div><div class="lead-meta">${esc(item.sector)} • ${esc(item.address)}</div><div class="lead-meta">Son İşlem: ${formatDateShort(item.lastContact)}</div></div>
             <span class="st-pill ${statusClass(item.status)}">${esc(item.status)}</span>
@@ -1040,11 +1423,14 @@
           <div><label>Görüşme Notu</label><textarea rows="2" placeholder="Örn: Salı günü tekrar ara, fiyatı beğendi..." oninput="updateCrmField('${item.id}','note',this.value)">${esc(item.note)}</textarea></div>
           <div class="lead-actions">
             <button class="btn btn-whatsapp" onclick="sendCrmFollowUp('${item.id}')">${WA_SVG} Takip Mesajı</button>
+            <button class="btn btn-amber" onclick="openQuoteModalForCrm('${item.id}')">Teklif Kartı</button>
+            <button class="btn btn-ghost" onclick="openObjModalForCrm('${item.id}')">İtiraz Cevabı</button>
             <button class="btn btn-primary" onclick="openCrmDemoInBuilder('${item.id}')">Demoyu Aç</button>
-            <button class="btn btn-ghost" onclick="openQrModalForCrm('${item.id}')">QR Kart Göster</button>
+            <button class="btn btn-ghost" onclick="openQrModalForCrm('${item.id}')">QR Kart</button>
             <button class="btn btn-danger" onclick="deleteCrmItem('${item.id}')">Kaydı Sil</button>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     /* ==================== DROPDOWNS & TABS ==================== */
@@ -1102,7 +1488,7 @@
     function selectLocationOption(fl) { selectedLocation = fl; expandedDistrict = null; document.getElementById('locationSelectedText').textContent = fl; document.getElementById('locationDropdown').classList.remove('open'); }
     document.addEventListener('click', e => { if (!e.target.closest('.custom-dropdown')) document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open')); });
 
-    function showToast(m) { const t = document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2500); }
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2600); }
     function switchTab(tab) {
       document.getElementById('adminView').classList.toggle('hidden', tab!=='admin');
       document.getElementById('builderView').classList.toggle('hidden', tab!=='builder');
@@ -1156,7 +1542,6 @@
       if (showBar && !showBar.checked) payload.b = 0;
       return `${location.origin}${location.pathname}?d=${toUrlB64(payload)}`;
     }
-
     function getBuilderShareUrl() {
       return buildDemoUrl({
         preset:currentBuilderSector, tpl:currentTemplate,
@@ -1172,17 +1557,12 @@
     function copyCustomerLink() { navigator.clipboard.writeText(getBuilderShareUrl()); showToast('Temiz kısa demo linki kopyalandı!'); }
     function saveBuilderToCrm() {
       const name = document.getElementById('bName').value.trim(); if (!name) return showToast('İşletme adı girin.');
-      const phone = document.getElementById('bPhone').value.trim();
-      const address = document.getElementById('bAddress').value.trim();
-      const url = getBuilderShareUrl();
+      const phone = document.getElementById('bPhone').value.trim(), address = document.getElementById('bAddress').value.trim(), url = getBuilderShareUrl();
       upsertCrm({ name, phone:phone!=='0555 000 00 00'?phone:'', sector:currentBuilderSector, address, tpl:currentTemplate, demoUrl:url, status:'Mesaj Atıldı' });
       showToast(`${name} CRM'e kaydedildi!`);
     }
     function sendBuilderViaWhatsApp() {
-      const name = document.getElementById('bName').value.trim() || 'İşletmeniz';
-      const phone = document.getElementById('bPhone').value.trim();
-      const address = document.getElementById('bAddress').value.trim();
-      const url = getBuilderShareUrl();
+      const name = document.getElementById('bName').value.trim() || 'İşletmeniz', phone = document.getElementById('bPhone').value.trim(), address = document.getElementById('bAddress').value.trim(), url = getBuilderShareUrl();
       const msg = `Merhaba ${name} ekibi, Samsun'da yerel işletmelere özel modern web siteleri hazırlıyorum. İşletmeniz için 5 farklı tasarımla hazırladığım ücretsiz canlı demoyu incelemek ister misiniz?\n\n${url}`;
       upsertCrm({ name, phone:phone!=='0555 000 00 00'?phone:'', sector:currentBuilderSector, address, tpl:currentTemplate, demoUrl:url, status:'Mesaj Atıldı' });
       launchWhatsApp(phone, msg);
@@ -1210,10 +1590,7 @@
       } finally { btn.disabled = false; btn.textContent = 'İşletmeleri Bul & Analiz Et'; }
     }
 
-    function syncLeadInput(idx, field, val) {
-      if (currentLeads[idx]) currentLeads[idx][field] = val;
-    }
-
+    function syncLeadInput(idx, field, val) { if (currentLeads[idx]) currentLeads[idx][field] = val; }
     function getLeadPayload(idx) {
       const lead = currentLeads[idx], preset = SECTOR_PRESETS[selectedSector] || SECTOR_PRESETS['Berber'];
       const phone = document.getElementById(`phone-${idx}`)?.value?.trim() || lead.phone || '';
@@ -1286,9 +1663,10 @@
           <div class="lead-actions">
             <button class="btn btn-primary" onclick="createQuickDemo(${idx})">Demoyu Düzenle</button>
             <button class="btn btn-whatsapp" onclick="openWhatsApp(${idx})">${WA_SVG} WhatsApp'ta Aç</button>
-            <button class="btn btn-ghost" onclick="openQrModalForLead(${idx})">QR Kart Göster</button>
+            <button class="btn btn-ghost" onclick="openQrModalForLead(${idx})">QR Kart</button>
+            <button class="btn btn-amber" onclick="openQuoteModalForLead(${idx})">Teklif Kartı</button>
             <button class="btn btn-ghost" onclick="copyMessage(${idx})">Mesajı Kopyala</button>
-            <button class="btn ${crmRec ? 'btn-ghost' : 'btn-accent'}" style="grid-column:1/-1;" onclick="saveLeadToCrm(${idx})">${crmRec ? '✓ CRM\'de Kayıtlı (Bilgileri Güncelle)' : '+ CRM\'e Ekle'}</button>
+            <button class="btn ${crmRec ? 'btn-ghost' : 'btn-accent'}" onclick="saveLeadToCrm(${idx})">${crmRec ? '✓ CRM Güncelle' : '+ CRM\'e Ekle'}</button>
           </div>`;
         g.appendChild(c);
       });
@@ -1339,8 +1717,7 @@
       launchWhatsApp(phone, text);
     }
     function pickCafeTabIdx(idx) {
-      const p = SECTOR_PRESETS[currentBuilderSector];
-      if (!p?.cafeMenu) return;
+      const p = SECTOR_PRESETS[currentBuilderSector]; if (!p?.cafeMenu) return;
       const cats = Object.keys(p.cafeMenu);
       if (cats[idx]) { activeCafeCat = cats[idx]; renderPreview(); }
     }
@@ -1445,9 +1822,7 @@
       const heroImg = uploadedPhotoUrl || p.hero;
       const mono = name.charAt(0).toUpperCase();
 
-      if (document.body.classList.contains('customer-mode')) {
-        document.title = `${name} — ${sector}`;
-      }
+      if (document.body.classList.contains('customer-mode')) document.title = `${name} — ${sector}`;
 
       const waLink = waUrl(phone, p.waText);
       const svcWa = s => waLinkAttrs(waUrl(phone, `Merhaba ${name}, *${s}* hakkında bilgi ve fiyat alabilir miyim?`));
